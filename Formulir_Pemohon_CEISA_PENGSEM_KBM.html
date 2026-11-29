@@ -3685,6 +3685,32 @@
                                 </div>
                             </div>
 
+                            <!-- Peran akun ditentukan saat registrasi agar tidak ditanyakan ulang di formulir. -->
+                            <div class="landing-form-group" style="margin-bottom:10px;">
+                                <label class="landing-form-label">Daftar sebagai:</label>
+                                <div id="landingRegAccountType" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">
+                                    <label id="landingRegRolePemohon" style="border:1.5px solid #005FAC;background:#EFF6FF;border-radius:8px;padding:8px 9px;display:flex;align-items:flex-start;gap:7px;cursor:pointer;">
+                                        <input type="radio" name="landingRegRole" value="pemohon" checked onchange="selectLandingRegRole('pemohon')" style="margin-top:2px;accent-color:#005FAC;">
+                                        <span><strong style="display:block;font-size:.78rem;color:#0F172A;">Saya sebagai Pemohon</strong><small style="display:block;font-size:.65rem;color:#64748B;line-height:1.25;">Mengurus permohonan sendiri.</small></span>
+                                    </label>
+                                    <label id="landingRegRoleKuasa" style="border:1.5px solid #CBD5E1;background:#FFFFFF;border-radius:8px;padding:8px 9px;display:flex;align-items:flex-start;gap:7px;cursor:pointer;">
+                                        <input type="radio" name="landingRegRole" value="kuasa" onchange="selectLandingRegRole('kuasa')" style="margin-top:2px;accent-color:#005FAC;">
+                                        <span><strong style="display:block;font-size:.78rem;color:#0F172A;">Saya sebagai Kuasa Pemohon</strong><small style="display:block;font-size:.65rem;color:#64748B;line-height:1.25;">Dapat mengurus lebih dari satu pemohon.</small></span>
+                                    </label>
+                                </div>
+                                <div id="landingRegKuasaCapacity" style="display:none;margin-top:6px;padding:7px 9px;border:1px dashed #93C5FD;border-radius:7px;background:#F8FAFC;font-size:.68rem;color:#475569;">
+                                    <label for="landingRegMaxApplicants" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                                        <span>Jumlah pemohon yang dapat diurus pada akun ini</span>
+                                        <input id="landingRegMaxApplicants" type="number" min="2" max="20" value="2" style="width:54px;padding:4px 5px;border:1px solid #CBD5E1;border-radius:5px;text-align:center;font-weight:700;">
+                                    </label>
+                                    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
+                                        <span style="font-weight:700;">Hubungan dengan pemohon:</span>
+                                        <label><input type="radio" name="landingRegKuasaRelation" value="keluarga_inti"> Keluarga inti (KK)</label>
+                                        <label><input type="radio" name="landingRegKuasaRelation" value="bukan_keluarga" checked> Bukan keluarga (Surat Kuasa)</label>
+                                    </div>
+                                </div>
+                            </div>
+
                             <!-- ================= SYARAT & KETENTUAN PERNYATAAN INTEGRITAS LAYANAN ================= -->
                             <div class="landing-terms-box" style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:8px 12px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
                                 <div style="display:flex; align-items:flex-start; gap:8px;">
@@ -4352,7 +4378,7 @@
                         Berdasarkan kombinasi status yang Anda pilih, berikut daftar berkas fisik dan pindaian yang wajib disiapkan sebelum mengisi formulir:
                     </p>
                 </div>
-                <button type="button" class="btn btn-secondary" onclick="backToOnboardingStep2()" style="font-size:0.72rem; padding:5px 10px;">
+                <button type="button" class="btn btn-secondary" id="btnEditOnboardingStatus" onclick="backToOnboardingStep2()" style="font-size:0.72rem; padding:5px 10px;">
                     Ubah Status Pengurusan
                 </button>
             </div>
@@ -4949,8 +4975,8 @@
                                     <svg class="flat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
                                     Status Dokumen Kendaraan (Kesesuaian BPKB / STNK)
                                 </div>
-                                <div style="font-size:0.70rem; color:var(--text-muted); margin-top:2px;">
-                                    Sesuai <strong>IK No: 001/KPUB.02/2025</strong>, status pengurusan &amp; kepemilikan telah ditentukan di awal.
+                                <div id="narasiStatusPengurusan" style="font-size:0.70rem; color:var(--text-muted); margin-top:2px;">
+                                    Sesuai <strong>IK No: 001/KPUB.02/2025</strong>, status pengurusan dan kepemilikan telah ditentukan di awal.
                                 </div>
                             </div>
                             <span id="badgeKesesuaianNama" style="font-size:0.68rem; background:#DCFCE7; color:#166534; font-weight:800; padding:2px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:4px;">
@@ -6771,6 +6797,10 @@
         let uploadedKtpWakilDataUrl = '';
         let uploadedSuratKuasaDataUrl = '';
 
+        function hasFixedRegisteredRole() {
+            return !!(currentAuthSession && currentAuthSession.user && (currentAuthSession.user.account_type === 'pemohon' || currentAuthSession.user.account_type === 'kuasa'));
+        }
+
         function selectPengurusanMode(mode) {
             onboardingState.pengurusan = mode;
             const cardSendiri = document.getElementById('cardPengurusanSendiri');
@@ -6853,6 +6883,12 @@
             const s2 = document.getElementById('onboardingStep2');
             const dg = document.getElementById('onboardingDocGuide');
             const container = document.querySelector('#viewFormulir .main-container');
+            if (hasFixedRegisteredRole()) {
+                if (container) container.classList.remove('onboarding-combined');
+                if (s1) s1.style.display = 'none';
+                if (s2) s2.style.display = 'block';
+                return;
+            }
             if (container) container.classList.add('onboarding-combined');
             if (s2) s2.style.display = 'none';
             if (dg) dg.style.display = 'none';
@@ -6949,8 +6985,13 @@
             const dg = document.getElementById('onboardingDocGuide');
             if (dg) dg.style.display = 'none';
             const container = document.querySelector('#viewFormulir .main-container');
-            if (container) container.classList.add('onboarding-combined');
-            if (s1) s1.style.display = 'block';
+            if (hasFixedRegisteredRole()) {
+                if (container) container.classList.remove('onboarding-combined');
+                if (s1) s1.style.display = 'none';
+            } else {
+                if (container) container.classList.add('onboarding-combined');
+                if (s1) s1.style.display = 'block';
+            }
             if (s2) {
                 s2.style.display = 'block';
             }
@@ -7085,10 +7126,12 @@
             }));
 
             if (subTitle) {
-                const textPengurusan = onboardingState.pengurusan === 'sendiri' ? 'Diurus Sendiri Secara Langsung' : `Dikuasakan (${onboardingState.kuasaTipe === 'keluarga_inti' ? 'Keluarga Inti' : 'Bukan Keluarga'})`;
+                const textPengurusan = onboardingState.pengurusan === 'sendiri' ? 'Anda sebagai Pemohon (mengurus sendiri)' : `Anda sebagai Kuasa Pemohon (${onboardingState.kuasaTipe === 'keluarga_inti' ? 'keluarga inti' : 'bukan keluarga'})`;
                 const textKepemilikan = onboardingState.kepemilikan === 'milik_sendiri' ? `Milik Sendiri (${onboardingState.balikNama === 'ya' ? 'Belum Balik Nama' : 'Sudah Balik Nama'})` : 'Sewa / Rental';
                 subTitle.innerHTML = `Status Anda: <strong>${textPengurusan}</strong> • Kepemilikan: <strong>${textKepemilikan}</strong>. Total <strong>${items.length} berkas</strong> wajib disiapkan:`;
             }
+            const editStatusBtn = document.getElementById('btnEditOnboardingStatus');
+            if (editStatusBtn) editStatusBtn.textContent = hasFixedRegisteredRole() ? 'Ubah Kepemilikan' : 'Ubah Status Pengurusan';
         }
 
 
@@ -7185,10 +7228,16 @@
 
         function updateOnboardingSummaryBanner() {
             const txt = document.getElementById('onboardingSummaryText');
-            if (!txt) return;
             const textPengurusan = onboardingState.pengurusan === 'sendiri' ? 'Diurus Sendiri' : `Dikuasakan (${onboardingState.kuasaTipe === 'keluarga_inti' ? 'Keluarga Inti' : 'Bukan Keluarga'})`;
             const textKepemilikan = onboardingState.kepemilikan === 'milik_sendiri' ? `Milik Sendiri (${onboardingState.balikNama === 'ya' ? 'Belum Balik Nama' : 'Sudah Balik Nama'})` : 'Sewa / Rental';
-            txt.innerText = `${textPengurusan} • ${textKepemilikan}`;
+            if (txt) txt.innerText = `${textPengurusan} • ${textKepemilikan}`;
+            const narrative = document.getElementById('narasiStatusPengurusan');
+            if (narrative) {
+                const kuasaCapacity = Number(currentAuthSession?.user?.max_represented_applicants || 2);
+                narrative.innerHTML = onboardingState.pengurusan === 'kuasa'
+                    ? `Anda terdaftar sebagai <strong>Kuasa Pemohon</strong>. Isi data pemohon yang diwakili pada setiap pengajuan; satu akun dapat menangani hingga <strong>${Math.max(2, Math.min(20, kuasaCapacity))} pemohon aktif</strong>.`
+                    : 'Anda terdaftar sebagai <strong>Pemohon</strong> dan mengurus permohonan sendiri.';
+            }
         }
 
         function editOnboardingAnswers() {
@@ -15714,6 +15763,19 @@
                 // Bersihkan bersih total semua sisa state formulir & memori sesi sebelumnya (Anti-Leak)
                 resetAllFormDataAndState();
 
+                // Peran pengurusan ditetapkan saat registrasi; jangan tanyakan kembali pada onboarding.
+                const registeredAccountType = user && user.account_type === 'kuasa' ? 'kuasa' : 'sendiri';
+                onboardingState.pengurusan = registeredAccountType;
+                onboardingState.kuasaTipe = registeredAccountType === 'kuasa' ? (user.kuasa_tipe || 'bukan_keluarga') : '';
+                selectPengurusanMode(registeredAccountType);
+                if (registeredAccountType === 'kuasa') selectKuasaSubTipe(onboardingState.kuasaTipe);
+                const onboardingContainer = document.querySelector('#viewFormulir .main-container');
+                const onboardingStep1 = document.getElementById('onboardingStep1');
+                const onboardingStep2 = document.getElementById('onboardingStep2');
+                if (onboardingContainer) onboardingContainer.classList.remove('onboarding-combined');
+                if (onboardingStep1) onboardingStep1.style.display = 'none';
+                if (onboardingStep2) onboardingStep2.style.display = 'block';
+
                 if (nav) nav.style.setProperty('display', 'none', 'important');
                 const officerTabs = document.querySelectorAll('#portalOfficerTabs .portal-tab-btn');
                 officerTabs.forEach(t => t.style.display = 'none');
@@ -15880,6 +15942,21 @@
 
         // ================= 2. REGISTRASI PEMOHON (KHUSUS PEMOHON) =================
         let landingRegPendingPassword = '';
+        let landingRegAccountType = 'pemohon';
+        let landingRegMaxApplicants = 1;
+
+        function selectLandingRegRole(type) {
+            landingRegAccountType = type === 'kuasa' ? 'kuasa' : 'pemohon';
+            landingRegMaxApplicants = landingRegAccountType === 'kuasa'
+                ? Math.max(2, Math.min(20, Number(document.getElementById('landingRegMaxApplicants')?.value || 2)))
+                : 1;
+            const pemohon = document.getElementById('landingRegRolePemohon');
+            const kuasa = document.getElementById('landingRegRoleKuasa');
+            const capacity = document.getElementById('landingRegKuasaCapacity');
+            if (pemohon) { pemohon.style.borderColor = landingRegAccountType === 'pemohon' ? '#005FAC' : '#CBD5E1'; pemohon.style.background = landingRegAccountType === 'pemohon' ? '#EFF6FF' : '#FFFFFF'; }
+            if (kuasa) { kuasa.style.borderColor = landingRegAccountType === 'kuasa' ? '#005FAC' : '#CBD5E1'; kuasa.style.background = landingRegAccountType === 'kuasa' ? '#EFF6FF' : '#FFFFFF'; }
+            if (capacity) capacity.style.display = landingRegAccountType === 'kuasa' ? 'block' : 'none';
+        }
 
         function updateLandingRegButtonState() {
             const termsAgree = document.getElementById('landingRegTermsAgree')?.checked;
@@ -15898,6 +15975,9 @@
             const password = (document.getElementById('landingRegPassword')?.value || '').trim();
             const confirmPassword = (document.getElementById('landingRegConfirmPassword')?.value || '').trim();
             const termsAgree = document.getElementById('landingRegTermsAgree')?.checked;
+            landingRegAccountType = document.querySelector('input[name="landingRegRole"]:checked')?.value === 'kuasa' ? 'kuasa' : 'pemohon';
+            landingRegMaxApplicants = landingRegAccountType === 'kuasa' ? Math.max(2, Math.min(20, Number(document.getElementById('landingRegMaxApplicants')?.value || 2))) : 1;
+            const landingRegKuasaRelation = document.querySelector('input[name="landingRegKuasaRelation"]:checked')?.value || 'bukan_keluarga';
             const btn = document.getElementById('btnLandingRegSubmit');
             const nik = '';
 
@@ -15956,7 +16036,7 @@
                 const res = await fetch(`${API_BASE_URL}/api/auth/request-otp`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ nik, nama, phone: rawPhone, email, password })
+                    body: JSON.stringify({ nik, nama, phone: rawPhone, email, password, account_type: landingRegAccountType, kuasa_tipe: landingRegAccountType === 'kuasa' ? landingRegKuasaRelation : '', max_represented_applicants: landingRegMaxApplicants })
                 });
                 const data = await res.json();
                 if (res.ok && data.status === 'ok') {
@@ -16956,6 +17036,7 @@
             const tabTextDash = document.getElementById('tabTextDashboard');
             const tabForm = document.getElementById('tabBtnFormulir');
             
+            const isMultiKuasa = user && user.account_type === 'kuasa';
             let userPermohonan = null;
             try {
                 let token = '';
@@ -16965,7 +17046,7 @@
                 const res = await fetch(`${API_BASE_URL}/api/permohonan`, { headers });
                 if (res.ok) {
                     const list = await res.json();
-                    userPermohonan = list.find(p => 
+                    userPermohonan = isMultiKuasa ? null : list.find(p => 
                         (user.nik && String(p.nik).trim() === String(user.nik).trim()) || 
                         (user.phone && (String(p.no_wa_pemohon || '').includes(String(user.phone)) || String(p.no_wa_pengirim || '').includes(String(user.phone))))
                     );

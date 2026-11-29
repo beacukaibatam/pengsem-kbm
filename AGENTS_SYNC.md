@@ -114,6 +114,7 @@
 | 2026-11-29 22:05 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, server.py, AGENTS_SYNC.md | Perbarui label tangan pertama dan ubah cabang Keluarga Inti menjadi unggah KK tanpa Surat Kuasa, dengan pencocokan KTP Kuasa Pemohon terhadap anggota KK. | Uji sintaks lulus, siap rilis |
 | 2026-11-29 22:30 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Ringkas kartu pilihan agar tidak memanjang mengikuti kartu lain, perbaiki teks rental menjadi foto/hasil pindai KTP penyewa, dan membakukan istilah pindai serta beberapa kalimat agar sesuai kaidah Bahasa Indonesia. | Siap rilis |
 | 2026-11-29 22:42 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Gabungkan dua pertanyaan onboarding dalam satu layar, rapatkan kartu dan kontrol pada desktop/ponsel, serta arahkan satu tombol lanjut ke panduan dokumen untuk mengurangi area kosong. | Uji sintaks lulus, siap rilis |
+| 2026-11-29 23:20 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, server.py, AGENTS_SYNC.md | Pindahkan status pengurusan ke registrasi dengan pilihan Pemohon atau Kuasa Pemohon, dukung kapasitas beberapa pemohon pada akun kuasa, serta sesuaikan narasi dan akses pengajuan berulang. | Uji sintaks lulus, siap rilis |
 | 2026-11-29 20:52 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html | Pulihkan unggah KTP, pertahankan pratinjau identitas, ringkas judul dan badge, serta aktifkan seleksi teks pada judul KTP. | Uji lokal lulus, rilis melalui main |
 | 2026-11-29 20:27 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html | Perbaiki Kembali pada panel pertama. Tahap 1 kembali ke pertanyaan awal, tahap berikutnya ke panel terakhir tahap sebelumnya. | Uji lokal lulus, rilis melalui main |
 | 2026-11-29 20:04 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, server.py | Siapkan backend lebih dulu dengan kompatibilitas formulir lama, lalu rilis alur mockup terakhir ke GitHub Pages. | Rilis melalui main |
@@ -437,3 +438,5 @@
   - **✅ SELESAI (28 Nov 2026 ~20:50 WIB)**: Implementasi tuntas — akordion vertikal progresif (Tahap 1/2/4), eliminasi NPWP ganda + field `wakil_nama`/`wakil_nik`, standardisasi istilah Opsi 1, autosave reaktif + tombol "💾 Simpan Draf" + smart resume. `diff -u`=0, `node --check` OK, `py_compile server.py database.py` OK.
 
 - [x] Dua pertanyaan onboarding ditampilkan dalam satu layar gabungan dengan tata letak rapat desktop/ponsel.
+
+- [x] Peran Pemohon/Kuasa Pemohon dipilih saat registrasi dan kuasa dapat membuat beberapa pengajuan aktif sesuai kapasitas akun.
