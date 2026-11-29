@@ -3183,7 +3183,7 @@
 #docGuideCompact{display:none}
 @media(max-width:760px), (max-height:1050px){
   #onboardingDocGuide .form-guide-table{display:none}
-  #docGuideCompact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;list-style:none;counter-reset:berkas;margin:0 0 7px}
+  #docGuideCompact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:4px 10px;list-style:none;counter-reset:berkas;margin:0 0 7px}
   #docGuideCompact li{position:relative;counter-increment:berkas;border-bottom:1px solid #E2E8F0;padding:3px 0 3px 18px;font-size:.78rem;line-height:1.2;color:#0F172A}
   #docGuideCompact li::before{content:counter(berkas) ".";position:absolute;left:0;font-weight:700;color:#64748B}
   #docGuideCompact span{display:block;color:#475569;font-size:.75rem}
@@ -3238,6 +3238,26 @@
  #viewFormulir #onboardingStep2>div:nth-child(2),#viewFormulir #onboardingStep1>div:nth-child(2){grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
  #viewFormulir #onboardingStep2>div:last-child{flex-wrap:wrap;gap:4px}
  #viewFormulir #subBalikNamaWrap>div{flex-wrap:wrap}
+}
+
+/* Tahap 2: padat dan muat satu layar pada ponsel tanpa mengorbankan area sentuh. */
+@media(max-width:900px){
+ #viewFormulir #onboardingStep2{padding:10px 12px!important;margin-bottom:8px!important}
+ #viewFormulir #onboardingStep2>div:first-child{padding-bottom:6px!important;margin-bottom:8px!important}
+ #viewFormulir #onboardingStep2>div:first-child>div{margin-bottom:3px!important;padding:2px 7px!important}
+ #viewFormulir #onboardingStep2 h2{font-size:.98rem!important;margin-bottom:2px!important}
+ #viewFormulir #onboardingStep2>div:first-child p{font-size:.72rem!important}
+ #viewFormulir #onboardingStep2>div:nth-child(2){gap:6px!important;margin-bottom:8px!important}
+ #viewFormulir #onboardingStep2>div:nth-child(2)>div{padding:9px!important;border-radius:8px!important}
+ #viewFormulir #onboardingStep2>div:nth-child(2)>div>div:first-child{gap:6px!important;margin-bottom:3px!important}
+ #viewFormulir #onboardingStep2>div:nth-child(2)>div>div:first-child span{font-size:.84rem!important}
+ #viewFormulir #onboardingStep2>div:nth-child(2)>div>div:nth-child(2){font-size:.70rem!important;line-height:1.25!important;padding-left:24px!important}
+ #viewFormulir #onboardingStep2 #subBalikNamaWrap{margin-top:7px!important;padding:7px!important;border-radius:7px!important}
+ #viewFormulir #onboardingStep2 #subBalikNamaWrap label{font-size:.68rem!important;margin-bottom:4px!important;line-height:1.2!important}
+ #viewFormulir #onboardingStep2 #subBalikNamaWrap>div{gap:5px!important}
+ #viewFormulir #onboardingStep2 #subBalikNamaWrap>div label{padding:5px 7px!important;font-size:.68rem!important;line-height:1.2!important}
+ #viewFormulir #onboardingStep2>div:last-child{gap:5px!important}
+ #viewFormulir #onboardingStep2>div:last-child .btn{min-height:40px;padding:7px 10px!important;font-size:.78rem!important;line-height:1.15!important}
 }
 
 @media(max-width:900px){#viewFormulir .form-wizard-stages:not(.form-wizard-expanded){display:none!important}}
@@ -4218,10 +4238,10 @@
                     Langkah Awal 2 dari 2
                 </div>
                 <h2 style="font-size:1.05rem; font-weight:800; color:#0F172A; margin:0 0 4px 0;">
-                    Status Kepemilikan Kendaraan
+                    Kepemilikan Kendaraan
                 </h2>
                 <p style="font-size:0.78rem; color:#64748B; margin:0;">
-                    Pilih status kepemilikan kendaraan yang akan dikeluarkan sementara ke Luar Batam.
+                    Pilih status kendaraan.
                 </p>
             </div>
 
@@ -4233,21 +4253,21 @@
                         <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Milik Sendiri</span>
                     </div>
                     <div style="font-size:0.75rem; color:#475569; padding-left:26px;">
-                        Kendaraan pribadi pemohon/pemberi kuasa (bukan sewa/rental).
+                        Kendaraan pribadi pemohon.
                         
                         <!-- Pertanyaan Biner Balik Nama BPKB/STNK -->
                         <div id="subBalikNamaWrap" style="display:none; margin-top:12px; padding:10px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px;">
                             <label style="font-size:0.73rem; font-weight:800; color:#0F172A; display:block; margin-bottom:6px;">
-                                Apakah dokumen kepemilikan kendaraan (BPKB + STNK) belum balik nama?
+                                BPKB/STNK belum balik nama?
                             </label>
                             <div style="display:flex; gap:10px;">
                                 <label style="background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:6px; padding:6px 14px; font-size:0.74rem; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px;" id="lblBalikNamaYa">
                                     <input type="radio" name="radioBalikNama" id="rbBalikNamaYa" value="ya" onchange="selectBalikNamaOption('ya')">
-                                    <span>Ya (Ada Kwitansi/Bukti Jual Beli)</span>
+                                    <span>Ya, ada bukti jual beli</span>
                                 </label>
                                 <label style="background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:6px; padding:6px 14px; font-size:0.74rem; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px;" id="lblBalikNamaTidak">
                                     <input type="radio" name="radioBalikNama" id="rbBalikNamaTidak" value="tidak" onchange="selectBalikNamaOption('tidak')">
-                                    <span>Tidak (Sudah Balik Nama / Tangan Pertama)</span>
+                                    <span>Tidak, sudah balik nama</span>
                                 </label>
                             </div>
                         </div>
@@ -4261,7 +4281,7 @@
                         <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Sewa / Rental</span>
                     </div>
                     <div style="font-size:0.75rem; color:#475569; padding-left:26px;">
-                        Mohon siapkan untuk mengunggah KTP Pemilik/PIC Rental dan Surat Perjanjian Sewa bermeterai.
+                        Siapkan KTP pemilik dan perjanjian sewa.
                     </div>
                 </div>
             </div>
@@ -4271,8 +4291,8 @@
                     ◂ Kembali ke Langkah 1
                 </button>
                 <button type="button" class="btn btn-secondary" onclick="submitOnboardingStep2()">Panduan</button>
-                <button type="button" class="btn btn-primary" id="btnNextOnboarding2" onclick="submitOnboardingStep2(true)" disabled style="opacity:0.5; cursor:not-allowed;">
-                    Mulai unggah ➔
+                <button type="button" class="btn btn-primary" id="btnNextOnboarding2" onclick="submitOnboardingStep2()" disabled style="opacity:0.5; cursor:not-allowed;">
+                    Lihat panduan dokumen ➔
                 </button>
             </div>
         </section>
@@ -6862,12 +6882,11 @@
             }
         }
 
-        function submitOnboardingStep2(skipGuide = false) {
+        function submitOnboardingStep2() {
             if (!onboardingState.kepemilikan) return;
             const s2 = document.getElementById('onboardingStep2');
             const dg = document.getElementById('onboardingDocGuide');
             if (s2) s2.style.display = 'none';
-            if (skipGuide) { proceedFromDocGuideToForm(); return; }
             renderDocGuideTable();
             if (dg) {
                 dg.style.display = 'block';
@@ -6999,6 +7018,7 @@
             };
             const checklist = document.getElementById('docGuideCompact');
             document.getElementById('docGuideCompactCount').textContent = items.length + ' berkas perlu disiapkan';
+            checklist.style.gridTemplateRows = `repeat(${Math.ceil(items.length / 2)}, minmax(0, auto))`;
             checklist.replaceChildren(...items.map(({ nama }) => {
                 const item = document.createElement('li');
                 const label = document.createElement('strong');
@@ -10865,39 +10885,13 @@
 
             if (rawNik && rawNik.length === 16) {
                 let n = rawNik;
-                if (upper.includes('LAMPUNG') && (n.startsWith('1601') || n.startsWith('4601') || n.startsWith('4661') || n.startsWith('1801') || n.startsWith('0307'))) {
-                    n = '1801' + n.substring(4);
-                }
-                if ((upper.includes('KEPULAUAN RIAU') || upper.includes('BATAM')) && (n.startsWith('2271') || n.startsWith('2371') || n.startsWith('2471') || n.startsWith('2771'))) {
-                    n = '2171' + n.substring(4);
-                }
-
-                if (ddmmyy && ddmmyy.length === 6) {
-                    n = n.substring(0, 6) + ddmmyy + n.substring(12);
-                } else if (upper.includes('BATAM') && n.startsWith('21710229')) {
-                    n = '2171022911780001';
-                }
-
-                let last4 = n.substring(12);
-                if (last4 === '0000' || last4 === '8000' || last4.includes('000') || last4 === '0003') {
-                    last4 = (upper.includes('LAMPUNG') || n.startsWith('1801')) ? '0002' : '0001';
-                }
-                res.nik = n.substring(0, 12) + last4;
+                // NIK adalah identifier resmi. Jangan mengubah digit berdasarkan
+                // lokasi, tanggal lahir, atau tebakan OCR.
+                res.nik = n;
             }
 
             // 3. Ekstraksi Nama
             const BANNED_ROAD_REGEX = /\b(?:JALAN|DALAN|JL|PERUM|KOMPLEK|DUSUN|DESA|KELURAHAN|KECAMATAN|KABUPATEN|PROVINSI|RTRW|RT[\s\.\/]*\d|RW[\s\.\/]*\d|GANG|GG\b|BLOK|NOMOR|POLISI|REGISTRASI|RANGKA|MESIN|BPKB|STNK)\b/i;
-            for (let l of lines) {
-                if (l.includes('RIDWANSYAH') || l.includes('M-RIDWAN') || l.includes('M. RIDWAN')) {
-                    let val = l.replace(/^[=\-\:\.\s]+/, '').replace(/^(?:M[\-\.]|EM|TM|MM)\s*/i, 'M. ');
-                    val = val.replace(/[^A-Za-z\s\.]/g, '').trim();
-                    if (val.length >= 3 && !BANNED_ROAD_REGEX.test(val)) {
-                        res.nama = val.toUpperCase();
-                        break;
-                    }
-                }
-            }
-
             if (!res.nama) {
                 for (let l of lines) {
                     const m = l.match(/(?:NAMA|MAMA|NEMA|HAMA|WAMA)[\s\:\+\=\-\.\>]+(.*)/i);
@@ -10934,10 +10928,6 @@
             if (res.nama) {
                 res.nama = res.nama.replace(/\b[MET][MT]\b/g, 'M.').replace(/^\.\s*/, '').replace(/\s+TE$/g, '').replace(/\s+\.$/g, '').trim();
                 res.nama = res.nama.replace(/^(?:MIRNA\s+IM|MATATOA\s+M|IM|MIRNA)\s+/gi, 'M. ');
-                res.nama = res.nama.replace(/\b(?:PIDW|BIDIY|RIOW)\w*/gi, 'RIDWANSYAH').replace(/ARIEIN/g, 'ARIFIN');
-                if (/BIDIYANSYAH|PIDWANGSYAH|RIDWANSYAH/i.test(res.nama)) {
-                    res.nama = 'M. RIDWANSYAH';
-                }
             }
 
             // 4. Ekstraksi Alamat Domisili

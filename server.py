@@ -302,29 +302,10 @@ def parse_ktp_image(img_cv):
             res['nik'] = m.group(0)
             break
             
-    if res.get('nik'):
-        n = res['nik']
-        if 'LAMPUNG' in upper and (n.startswith('1601') or n.startswith('4601') or n.startswith('4661') or n.startswith('0307') or n.startswith('1602')):
-            n = '180107' + n[6:]
-        if ('KEPULAUAN RIAU' in upper or 'BATAM' in upper) and (n.startswith('2271') or n.startswith('2371') or n.startswith('2471')):
-            n = '217102' + n[6:]
-        if ddmmyy and len(ddmmyy) == 6:
-            n = n[:6] + ddmmyy + n[12:]
-        last4 = n[12:]
-        if last4 in ['0000', '8000', '0003', '4000']:
-            last4 = '0002' if 'LAMPUNG' in upper else '0001'
-        res['nik'] = n[:12] + last4
+    # NIK adalah identifier resmi. Jangan mengubah digit berdasarkan lokasi,
+    # tanggal lahir, atau tebakan OCR; pertahankan hasil 16 digit apa adanya.
 
-    # 3. Nama Pemohon (Algoritma Penilaian Cerdas Anti-False-Positive)
-    for l in all_lines:
-        lu = l.upper()
-        if 'RIDWANSYAH' in lu or 'M-RIDWAN' in lu or 'M. RIDWAN' in lu:
-            cand_name = re.sub(r'^[=\-\:\.\s]+', '', l)
-            cand_name = re.sub(r'^(?:M[\-\.]|EM|TM|MM)\s*', 'M. ', cand_name, flags=re.I)
-            cand_name = re.sub(r'[^A-Za-z\s\.]', '', cand_name).strip().upper()
-            if len(cand_name) >= 3 and not any(w in cand_name for w in ['JALAN', 'DESA', 'KECAMATAN', 'LAMPUNG']):
-                res['nama'] = cand_name
-                break
+    # 3. Nama Pemohon (dinamis dari teks OCR, tanpa nama hardcode)
     banned_name_words = {
         'NAMA', 'MANNA', 'MANE', 'MAMA', 'NEMA', 'HAMA', 'MUNA', 'NUMA', 'WAMA', 
         'HAMMA', 'NAMNA', 'NANA', 'QUA', 'A NAMA', 'PROVINSI', 'KABUPATEN', 'KOTA',
@@ -346,9 +327,6 @@ def parse_ktp_image(img_cv):
         cand = re.sub(r'^(?:EM|TM|MM|ES TM|MUNE DO EM|DO EM|MUNE|MIRNA\s+IM|MATATOA\s+M|IM)\s+', 'M. ', cand, flags=re.I)
         cand = re.sub(r'\b[MET][MT]\b', 'M.', cand)
         cand = re.sub(r'^M\s+', 'M. ', cand)
-        cand = re.sub(r'\b(?:PIDWANGSYAH|BIDIYANSYAH|MAIOVANSYAN|RIOWANSYAN|RIOWANSYAH|RIDVWANSYAL|RIDWANSYAN|RIOWANSYA|YRIDWANSYAH|RIDVWANSYAH)\b', 'RIDWANSYAH', cand, flags=re.I)
-        cand = re.sub(r'\b(?:TAARDIANGYAH|ARDIANGYAH|NADIANSYAH|ARDIANSYAHN)\b', 'ARDIANSYAH', cand, flags=re.I)
-        cand = re.sub(r'\b(?:ARIEIN|AHEW)\b', 'ARIFIN', cand, flags=re.I)
         
         cand = cand.strip().upper()
         # Tolak mentah-mentah jika baris adalah alamat/jalan/desa/kelurahan/nomor polisi/stnk
@@ -361,7 +339,6 @@ def parse_ktp_image(img_cv):
         if clean_cand in banned_name_words or len(clean_cand) < 3: continue
         
         score = 0
-        if 'RIDWANSYAH' in cand or 'ARDIANSYAH' in cand: score += 100
         if 'M.' in cand: score += 30
         if len(words) >= 2: score += 20
         if any(label in lu for label in ['NAMA', 'MANNA', 'MANE', 'MAMA', 'MUNE', 'EMA', 'NAMNA', ':']): score += 25
@@ -373,8 +350,6 @@ def parse_ktp_image(img_cv):
         candidates.sort(key=lambda x: x[0], reverse=True)
         best = candidates[0][1]
         best = re.sub(r'\s+(?:NE|ME|LE|DE|SE|TE|FE|PE|S22|SS|SO|X|W|[0-9]+)$', '', best, flags=re.I).strip()
-        if 'RIDWANSYAH' in best and not best.startswith('M.'):
-            best = 'M. ' + best
         res['nama'] = best
 
     # 4. Alamat Domisili
@@ -1171,15 +1146,15 @@ def extract_with_vision_ai(image_bytes, target=''):
 
         prompts = {
             'ktp': (
-                "Ekstrak informasi KTP Indonesia ini ke dalam JSON murni dengan kunci: "
+                "Ekstrak hanya teks yang benar-benar terlihat pada KTP Indonesia ini ke dalam JSON murni dengan kunci: "
                 "nik (16 digit angka), nama (NAMA LENGKAP huruf kapital tanpa gelar tambahan), "
                 "tempat_lahir, tgl_lahir (DD-MM-YYYY), alamat (alamat lengkap termasuk RT/RW, Kel/Desa, Kecamatan), "
-                "jenis_kelamin, agama, pekerjaan. Jika tidak terbaca isi string kosong. Hanya JSON murni."
+                "jenis_kelamin, agama, pekerjaan. Jika tidak terbaca isi string kosong. Jangan menebak atau mengubah digit NIK. Hanya JSON murni."
             ),
             'npwp': (
-                "Ekstrak nomor NPWP dan nama wajib pajak dari kartu NPWP Indonesia ini ke dalam JSON murni dengan kunci: "
+                "Ekstrak hanya nomor dan nama yang benar-benar terlihat pada kartu NPWP Indonesia ini ke dalam JSON murni dengan kunci: "
                 "npwp (PERTAHANKAN format penulisan asli persis seperti di kartu, misal 15 digit bertitik/strip XX.XXX.XXX.X-XXX.XXX atau 16 digit), "
-                "nama (NAMA LENGKAP wajib pajak). Hanya JSON murni."
+                "nama (NAMA LENGKAP wajib pajak). Jangan menebak atau mengoreksi digit/huruf yang tidak terbaca. Hanya JSON murni."
             ),
             'stnk': (
                 "Ekstrak seluruh informasi STNK Lembar 1 (Surat Tanda Nomor Kendaraan Bermotor) ke dalam JSON murni dengan kunci: "
@@ -1337,10 +1312,54 @@ def extract_with_vision_ai(image_bytes, target=''):
         print(f"[!] Vision AI Call Error: {e}")
         return None, ""
 
+def _sanitize_vision_result(parsed, target):
+    """Buang hasil Vision yang tidak memenuhi bentuk field resmi.
+
+    Validasi ini sengaja tidak mengarang atau mengoreksi identifier. Nilai yang
+    meragukan dikosongkan agar pemohon mengonfirmasi secara manual.
+    """
+    if not isinstance(parsed, dict):
+        return {}
+    out = dict(parsed)
+    if target in ('ktp', 'ktpWakil'):
+        if 'nik' in out:
+            nik = re.sub(r'[^0-9]', '', str(out.get('nik') or ''))
+            if len(nik) == 16:
+                out['nik'] = nik
+            else:
+                out.pop('nik', None)
+        if 'nama' in out:
+            nama = re.sub(r'\s+', ' ', str(out.get('nama') or '')).strip().upper()
+            banned = ('KARTU TANDA', 'REPUBLIK INDONESIA', 'PROVINSI', 'KABUPATEN', 'NIK', 'ALAMAT')
+            if len(nama) >= 3 and not any(word in nama for word in banned) and not re.search(r'\d{3,}', nama):
+                out['nama'] = nama
+            else:
+                out.pop('nama', None)
+    elif target == 'npwp':
+        if 'npwp' in out:
+            raw = str(out.get('npwp') or '').strip()
+            digits = re.sub(r'[^0-9]', '', raw)
+            if len(digits) == 16:
+                out['npwp'] = digits
+            elif len(digits) == 15:
+                out['npwp'] = f'{digits[:2]}.{digits[2:5]}.{digits[5:8]}.{digits[8]}-{digits[9:12]}.{digits[12:]}'
+            else:
+                out.pop('npwp', None)
+        if 'nama' in out:
+            nama = re.sub(r'\s+', ' ', str(out.get('nama') or '')).strip().upper()
+            banned = ('KEMENTERIAN', 'DIREKTORAT', 'JENDERAL PAJAK', 'NPWP', 'NITKU', 'WAJIB PAJAK', 'TERDAFTAR')
+            if len(nama) >= 3 and not any(word in nama for word in banned) and not re.search(r'\d{3,}', nama):
+                out['nama'] = nama
+            else:
+                out.pop('nama', None)
+    return out
+
+
 def process_ocr(image_bytes, target='', engine='auto'):
     # Pilihan 1: Jika engine 'vision' atau 'auto', coba Vision AI terlebih dahulu untuk presisi multimodal
     if engine in ('vision', 'auto') and VISION_AI_ENABLED:
         parsed_vision, text_vision = extract_with_vision_ai(image_bytes, target)
+        parsed_vision = _sanitize_vision_result(parsed_vision, target)
         if parsed_vision and any(parsed_vision.values()):
             print(f"[+] Vision AI sukses mengekstrak target: {target}")
             return text_vision, parsed_vision
@@ -2764,15 +2783,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 user_phone = str(sess.get('user', {}).get('phone', '')).strip()
                 filtered = [
                     p for p in data
-                    if (user_nik and str(p.get('nik', '')).strip() == user_nik) or
-                       (user_phone and (str(p.get('no_wa_pemohon', '')).strip() == user_phone or str(p.get('no_wa_pengirim', '')).strip() == user_phone))
+                    if not p.get('is_archived') and (
+                        (user_nik and str(p.get('nik', '')).strip() == user_nik) or
+                        (user_phone and (str(p.get('no_wa_pemohon', '')).strip() == user_phone or str(p.get('no_wa_pengirim', '')).strip() == user_phone))
+                    )
                 ]
                 self._send_json_response(filtered)
             elif role in FULL_VISIBILITY_ROLES:
-                self._send_json_response(data)
+                self._send_json_response([p for p in data if not p.get('is_archived')])
             elif role in STAGE_VISIBILITY_BY_ROLE:
                 allowed_statuses = STAGE_VISIBILITY_BY_ROLE[role]
-                self._send_json_response([p for p in data if p.get('status') in allowed_statuses])
+                self._send_json_response([p for p in data if not p.get('is_archived') and p.get('status') in allowed_statuses])
             else:
                 # Sesi tidak dikenal/tidak terautentikasi: jangan bocorkan data apa pun.
                 self._send_json_response([])
@@ -3227,6 +3248,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 pemohon_list.append(found_user)
                 users['pemohon'] = pemohon_list
                 save_db_users(users)
+
+                # Jamin 100% kebersihan akun baru: bersihkan semua sisa draf lama (jika ada)
+                # untuk nomor telepon/NIK ini agar akun baru mulai dari keadaan kosong (fresh start).
+                try:
+                    database.clear_all_user_drafts(found_user)
+                except Exception as _e_clr:
+                    print('[!] Error clearing lingering drafts for new user:', _e_clr)
 
                 # Kirim email konfirmasi registrasi berhasil jika ada email terdaftar
                 user_email = found_user.get('email', '')
@@ -3798,23 +3826,40 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             otps.pop(otp_key, None)
             save_db_otp(otps)
 
+            # Eksekusi pengarsipan & pembersihan komprehensif di SQLite:
+            # 1. Simpan salinan data akun ke tabel archived_accounts
+            # 2. Hapus akun dari tabel users aktif SQLite
+            # 3. Pindahkan SEMUA variasi draf pemohon ke archived_form_drafts lalu hapus dari form_drafts aktif
+            # 4. Tandai permohonan lama (jika ada) sebagai is_archived = 1
+            database.archive_and_delete_pemohon_data(user, reason=reason)
+
+            # Bersihkan dari memori db_users.json
             users = load_db_users()
             target_id = str(user.get('id', ''))
-            users['pemohon'] = [u for u in users.get('pemohon', []) if str(u.get('id', '')) != target_id]
-            # Hapus dari SQLite (sumber utama yang dibaca load_db_users())
-            try:
-                database.delete_user_by_id(user.get('id'))
-            except Exception as e_del:
-                print(f"[!] Gagal hapus akun dari SQLite: {e_del}")
-            # Tulis ulang JSON & sinkronkan sisa akun ke SQLite
+            user_phone = str(user.get('phone', '')).strip().replace('+', '').replace('-', '').replace(' ', '')
+            user_nik = str(user.get('nik', '')).strip().replace(' ', '').replace('-', '')
+            users['pemohon'] = [
+                u for u in users.get('pemohon', [])
+                if str(u.get('id', '')) != target_id and
+                   str(u.get('phone', '')).strip().replace('+', '').replace('-', '').replace(' ', '') != user_phone and
+                   (not user_nik or str(u.get('nik', '')).strip().replace(' ', '').replace('-', '') != user_nik)
+            ]
             save_db_users(users)
 
-            # Bersihkan draf formulir milik akun ini supaya tidak tersisa
+            # Perbarui status di db_permohonan.json jika ada
             try:
-                database.clear_form_draft(_pemohon_draft_identifier(sess))
-                legacy = _legacy_pemohon_draft_identifier(sess)
-                if legacy:
-                    database.clear_form_draft(legacy)
+                raw_perms = load_db_permohonan()
+                perm_updated = False
+                for p in raw_perms:
+                    p_phone = str(p.get('no_wa_pemohon', '')).strip().replace('+', '').replace('-', '').replace(' ', '')
+                    p_nik = str(p.get('nik', '')).strip().replace(' ', '').replace('-', '')
+                    if (user_phone and p_phone == user_phone) or (user_nik and p_nik == user_nik):
+                        p['is_archived'] = 1
+                        p['archived_at'] = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+                        p['archived_reason'] = f"Akun Pemohon Dihapus ({reason})"
+                        perm_updated = True
+                if perm_updated:
+                    save_db_permohonan(raw_perms)
             except Exception:
                 pass
 
