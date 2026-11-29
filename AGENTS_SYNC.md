@@ -443,3 +443,4 @@
 
 | 2026-11-29 23:42 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, mockup_registrasi_peran_3opsi.html, AGENTS_SYNC.md | Hilangkan label Daftar sebagai, buat persetujuan satu baris, dan bedakan narasi Pemohon serta Kuasa Pemohon secara eksplisit. | Uji sintaks lulus |
 | 2026-11-29 23:48 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, mockup_registrasi_peran_3opsi.html, AGENTS_SYNC.md | Seragamkan dua pilihan peran menjadi Pemohon dan Kuasa Pemohon dengan keterangan singkat sesuai arahan. | Uji sintaks lulus |
+| 2026-11-29 23:55 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Pindahkan tombol Hapus Akun ke dalam kotak profil Pemohon di bawah nama akun agar header lebih ringkas. | Uji sintaks lulus |
