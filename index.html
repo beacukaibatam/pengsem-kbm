@@ -3263,6 +3263,37 @@
 /* Kartu pilihan mengikuti isi masing-masing, bukan tinggi kartu terpanjang. */
 #viewFormulir #onboardingStep1>div:nth-child(2),
 #viewFormulir #onboardingStep2>div:nth-child(2){align-items:start!important}
+/* Onboarding gabungan: dua pertanyaan berada dalam satu layar agar alur lebih singkat. */
+#viewFormulir .main-container.onboarding-combined{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px}
+#viewFormulir .main-container.onboarding-combined #onboardingStep1,
+#viewFormulir .main-container.onboarding-combined #onboardingStep2{display:block!important;margin:0!important;min-width:0}
+#viewFormulir .main-container.onboarding-combined #onboardingStep1>div:last-child{display:none!important}
+#viewFormulir .main-container.onboarding-combined #onboardingStep2>div:last-child button:first-child{display:none!important}
+#viewFormulir .main-container.onboarding-combined #onboardingStep2>div:last-child{justify-content:flex-end!important}
+#viewFormulir .main-container.onboarding-combined #onboardingStep1>div:first-child,
+#viewFormulir .main-container.onboarding-combined #onboardingStep2>div:first-child{margin-bottom:8px!important;padding-bottom:7px!important}
+#viewFormulir .main-container.onboarding-combined #onboardingStep1>div:nth-child(2),
+#viewFormulir .main-container.onboarding-combined #onboardingStep2>div:nth-child(2){margin-bottom:8px!important}
+#viewFormulir .main-container.onboarding-combined #onboardingStep1>div:nth-child(2)>div,
+#viewFormulir .main-container.onboarding-combined #onboardingStep2>div:nth-child(2)>div{padding:10px!important}
+@media(max-width:900px){
+ #viewFormulir .main-container.onboarding-combined{grid-template-columns:1fr;gap:6px;padding-top:calc(var(--stepper-height,68px) + 6px)!important}
+ #viewFormulir .main-container.onboarding-combined #onboardingStep1,
+ #viewFormulir .main-container.onboarding-combined #onboardingStep2{padding:8px 10px!important}
+ #viewFormulir .main-container.onboarding-combined #onboardingStep1>div:first-child,
+ #viewFormulir .main-container.onboarding-combined #onboardingStep2>div:first-child{margin-bottom:6px!important;padding-bottom:5px!important}
+ #viewFormulir .main-container.onboarding-combined #onboardingStep1 h2,
+ #viewFormulir .main-container.onboarding-combined #onboardingStep2 h2{font-size:.94rem!important}
+ #viewFormulir .main-container.onboarding-combined #onboardingStep1>div:nth-child(2),
+ #viewFormulir .main-container.onboarding-combined #onboardingStep2>div:nth-child(2){gap:5px!important;margin-bottom:5px!important}
+ #viewFormulir .main-container.onboarding-combined #onboardingStep1>div:nth-child(2)>div,
+ #viewFormulir .main-container.onboarding-combined #onboardingStep2>div:nth-child(2)>div{padding:7px!important}
+ #viewFormulir .main-container.onboarding-combined #onboardingStep1>div:nth-child(2)>div>div:first-child,
+ #viewFormulir .main-container.onboarding-combined #onboardingStep2>div:nth-child(2)>div>div:first-child{margin-bottom:2px!important}
+ #viewFormulir .main-container.onboarding-combined #onboardingStep1>div:nth-child(2)>div>div:nth-child(2),
+ #viewFormulir .main-container.onboarding-combined #onboardingStep2>div:nth-child(2)>div>div:nth-child(2){font-size:.68rem!important;line-height:1.18!important}
+ #viewFormulir .main-container.onboarding-combined #onboardingStep2>div:last-child .btn{min-height:36px!important;padding:6px 10px!important}
+}
 @media(min-width:901px){
  #viewFormulir #onboardingStep1,#viewFormulir #onboardingStep2{padding:14px 18px!important;margin-bottom:10px!important}
  #viewFormulir #onboardingStep1>div:first-child,#viewFormulir #onboardingStep2>div:first-child{padding-bottom:8px!important;margin-bottom:10px!important}
@@ -6809,10 +6840,11 @@
             if (!onboardingState.pengurusan) return;
             const s1 = document.getElementById('onboardingStep1');
             const s2 = document.getElementById('onboardingStep2');
-            if (s1) s1.style.display = 'none';
+            const container = document.querySelector('#viewFormulir .main-container');
+            if (container) container.classList.add('onboarding-combined');
+            if (s1) s1.style.display = 'block';
             if (s2) {
                 s2.style.display = 'block';
-                window.scrollTo({ top: 0, behavior: 'instant' });
             }
         }
 
@@ -6820,12 +6852,14 @@
             const s1 = document.getElementById('onboardingStep1');
             const s2 = document.getElementById('onboardingStep2');
             const dg = document.getElementById('onboardingDocGuide');
+            const container = document.querySelector('#viewFormulir .main-container');
+            if (container) container.classList.add('onboarding-combined');
             if (s2) s2.style.display = 'none';
             if (dg) dg.style.display = 'none';
             if (s1) {
                 s1.style.display = 'block';
-                window.scrollTo({ top: 0, behavior: 'instant' });
             }
+            if (s2) s2.style.display = 'block';
         }
 
         function selectKepemilikanMode(mode) {
@@ -6896,8 +6930,12 @@
         function submitOnboardingStep2() {
             if (!onboardingState.kepemilikan) return;
             const s2 = document.getElementById('onboardingStep2');
+            const s1 = document.getElementById('onboardingStep1');
             const dg = document.getElementById('onboardingDocGuide');
             if (s2) s2.style.display = 'none';
+            if (s1) s1.style.display = 'none';
+            const container = document.querySelector('#viewFormulir .main-container');
+            if (container) container.classList.remove('onboarding-combined');
             renderDocGuideTable();
             if (dg) {
                 dg.style.display = 'block';
@@ -6907,11 +6945,14 @@
 
         function backToOnboardingStep2() {
             const s2 = document.getElementById('onboardingStep2');
+            const s1 = document.getElementById('onboardingStep1');
             const dg = document.getElementById('onboardingDocGuide');
             if (dg) dg.style.display = 'none';
+            const container = document.querySelector('#viewFormulir .main-container');
+            if (container) container.classList.add('onboarding-combined');
+            if (s1) s1.style.display = 'block';
             if (s2) {
                 s2.style.display = 'block';
-                window.scrollTo({ top: 0, behavior: 'instant' });
             }
         }
 
@@ -7163,10 +7204,13 @@
             if (dg) dg.style.display = 'none';
 
             const s1 = document.getElementById('onboardingStep1');
+            const onboardingContainer = document.querySelector('#viewFormulir .main-container');
+            if (onboardingContainer) onboardingContainer.classList.add('onboarding-combined');
             if (s1) {
                 s1.style.display = 'block';
                 window.scrollTo({ top: 0, behavior: 'instant' });
             }
+            if (s2) s2.style.display = 'block';
 
             selectPengurusanMode(onboardingState.pengurusan || 'sendiri');
             if (onboardingState.pengurusan === 'kuasa' && onboardingState.kuasaTipe) {
@@ -9337,8 +9381,10 @@
             const s1 = document.getElementById('onboardingStep1');
             const s2 = document.getElementById('onboardingStep2');
             const dg = document.getElementById('onboardingDocGuide');
+            const onboardingContainer = document.querySelector('#viewFormulir .main-container');
+            if (onboardingContainer) onboardingContainer.classList.add('onboarding-combined');
             if (s1) s1.style.display = 'block';
-            if (s2) s2.style.display = 'none';
+            if (s2) s2.style.display = 'block';
             if (dg) dg.style.display = 'none';
 
             // Sembunyikan wizard stepper (1-4) dan nonaktifkan semua halaman form sampai onboarding selesai
@@ -9982,6 +10028,8 @@
                     const s1 = document.getElementById('onboardingStep1');
                     const s2 = document.getElementById('onboardingStep2');
                     const dg = document.getElementById('onboardingDocGuide');
+                    const onboardingContainer = document.querySelector('#viewFormulir .main-container');
+                    if (onboardingContainer) onboardingContainer.classList.remove('onboarding-combined');
                     if (s1) s1.style.display = 'none';
                     if (s2) s2.style.display = 'none';
                     if (dg) dg.style.display = 'none';
@@ -16948,7 +16996,11 @@
                         if (pageEl) pageEl.classList.remove('active');
                     }
                     const s1 = document.getElementById('onboardingStep1');
+                    const s2 = document.getElementById('onboardingStep2');
+                    const onboardingContainer = document.querySelector('#viewFormulir .main-container');
+                    if (onboardingContainer) onboardingContainer.classList.add('onboarding-combined');
                     if (s1) s1.style.display = 'block';
+                    if (s2) s2.style.display = 'block';
                 } else {
                     try { setStepActive(1); } catch(e){}
                 }
