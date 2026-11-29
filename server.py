@@ -2678,6 +2678,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                         draft['fields'].pop('pemohon_nik', None)
                         draft['fields'].pop('pemohon_npwp', None)
                         draft['fields'].pop('pemohon_alamat', None)
+                        draft['fields'].pop('pemohon_alamat_npwp', None)
                     if 'images' in draft and isinstance(draft['images'], dict):
                         draft['images'].pop('imgKtpPreview', None)
                         draft['images'].pop('imgNpwpPreview', None)
@@ -3992,6 +3993,20 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     self.wfile.write(resp)
                     return
 
+                berkas_pemohon = body.get("berkas_pemohon") or {}
+                # Formulir lama dapat tetap mengirim selama transisi GitHub Pages.
+                if sumber == "PORTAL_WEB" and "jumlah_hari" in body:
+                    jumlah_hari = body.get("jumlah_hari")
+                    if type(jumlah_hari) is not int or not 1 <= jumlah_hari <= 45:
+                        self._send_json_error(400, "Jumlah hari yang diajukan harus antara 1 dan 45.")
+                        return
+                    if not isinstance(berkas_pemohon, dict) or not all(
+                        isinstance(berkas_pemohon.get(key), str) and berkas_pemohon[key].startswith("data:image/")
+                        for key in ("foto_rangka", "foto_mesin")
+                    ):
+                        self._send_json_error(400, "Foto nomor rangka dan foto nomor mesin wajib diunggah terpisah.")
+                        return
+
                 db = load_db_permohonan()
                 new_id = f"KBM-2026-{str(len(db) + 1).zfill(3)}"
                 new_record = {
@@ -4009,6 +4024,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     "merek_tipe": body.get("merek_tipe", "Sedang Diproses"),
                     "no_stnk": body.get("no_stnk", ""),
                     "no_bpkb": body.get("no_bpkb", ""),
+                    "no_surat_leasing": body.get("no_surat_leasing", ""),
+                    "alamat_ktp": body.get("alamat_ktp", ""),
+                    "alamat_npwp": body.get("alamat_npwp", ""),
+                    "tgl_keluar": body.get("tgl_keluar", ""),
+                    "tgl_kembali": body.get("tgl_kembali", ""),
+                    "jumlah_hari": body.get("jumlah_hari"),
+                    "keperluan": body.get("keperluan", ""),
                     "no_rangka": body.get("no_rangka", ""),
                     "no_mesin": body.get("no_mesin", ""),
                     "tahun_warna": body.get("tahun_warna", ""),
@@ -4033,7 +4055,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                         new_record["archived_files"].append(meta_bm)
 
                 # Simpan & arsipkan berkas asli pemohon (KTP, NPWP, STNK 1 & 2, BPKB, pendukung, 6 foto fisik) ke disk + Google Drive
-                berkas_pemohon = body.get("berkas_pemohon") or {}
                 if isinstance(berkas_pemohon, dict):
                     _label_map = [
                         ("ktp", "01_KTP"),
@@ -4041,6 +4062,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                         ("stnk", "03a_STNK_Lembar1"),
                         ("stnk_2", "03b_STNK_Lembar2_TBPKP"),
                         ("bpkb", "04_BPKB"),
+                        ("surat_leasing", "04g_Surat_Keterangan_Leasing"),
+                        ("perjanjian_kredit", "04h_Perjanjian_Kredit"),
+                        ("ktp_wakil", "05e_KTP_Kuasa_Pemohon"),
+                        ("sim", "10_SIM_Pengemudi"),
                         ("bpkb_2", "04b_BPKB_atau_Leasing_Halaman2"),
                         ("bpkb_3", "04c_BPKB_atau_Leasing_Halaman3"),
                         ("bpkb_4", "04d_BPKB_atau_Leasing_Halaman4"),
@@ -4057,6 +4082,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                         ("foto_rangka", "11e_Foto_Nomor_Rangka"),
                         ("foto_mesin", "11f_Foto_Nomor_Mesin"),
                     ]
+                    _label_map.extend(
+                        (f"surat_leasing_{page}", f"04g_Surat_Keterangan_Leasing_Lembar{page}")
+                        for page in range(2, 12)
+                    )
                     for key, label in _label_map:
                         val = berkas_pemohon.get(key)
                         if val:
