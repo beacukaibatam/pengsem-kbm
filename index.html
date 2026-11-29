@@ -7209,14 +7209,22 @@
                 formPanelControls.set(page, nav);
             }
             nav.hidden = false;
-            nav.firstElementChild.disabled = formPanelIndex === 0;
             nav.children[1].textContent = `${formPanelIndex + 1} / ${panels.length}`;
             nav.children[1].setAttribute('aria-expanded', String(!!document.querySelector('.form-wizard-expanded')));
             nav.lastElementChild.hidden = formPanelIndex === panels.length - 1;
         }
 
         function moveApplicantFormPanel(direction) {
-            formPanelIndex += direction;
+            if (direction < 0 && formPanelIndex === 0) {
+                if (currentPage === 1) {
+                    editOnboardingAnswers();
+                    return;
+                }
+                goToPage(currentPage - 1);
+                formPanelIndex = applicantFormPanels(currentPage).length - 1;
+            } else {
+                formPanelIndex += direction;
+            }
             renderApplicantFormPanel();
             window.scrollTo({ top: 0, behavior: 'instant' });
         }

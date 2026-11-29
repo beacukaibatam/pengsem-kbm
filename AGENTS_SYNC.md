@@ -108,6 +108,7 @@
 
 | Waktu (WIB) | Agen Pelaksana | Berkas yang Dimodifikasi | Rincian Pembaruan | Status Deployment |
 |---|---|---|---|---|
+| 2026-11-29 20:27 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html | Perbaiki Kembali pada panel pertama. Tahap 1 kembali ke pertanyaan awal, tahap berikutnya ke panel terakhir tahap sebelumnya. | Uji lokal lulus, rilis melalui main |
 | 2026-11-29 20:04 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, server.py | Siapkan backend lebih dulu dengan kompatibilitas formulir lama, lalu rilis alur mockup terakhir ke GitHub Pages. | Rilis melalui main |
 | 2026-11-29 16:45 | Claude | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html | Diperbarui teks panduan unggah dokumen rental dari "Kendaraan rental resmi..." menjadi "Mohon siapkan untuk mengunggah..." | Selesai |
 | 2026-11-29 16:37 | Codex | `index.html`, `Formulir_Pemohon_CEISA_PENGSEM_KBM.html`, `dashboard_pegawai.html` | Seragamkan label Kwitansi/Bukti Jual Beli pada status kepemilikan, persyaratan, unggah, validasi, dan dashboard pegawai. Kedua HTML zero-diff dan `python3 -m py_compile server.py database.py` lulus. | Rilis GitHub Pages melalui main |
