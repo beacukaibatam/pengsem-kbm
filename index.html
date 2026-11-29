@@ -4038,7 +4038,7 @@
                             <div style="display:flex; gap:10px;">
                                 <label style="background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:6px; padding:6px 14px; font-size:0.74rem; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px;" id="lblBalikNamaYa">
                                     <input type="radio" name="radioBalikNama" id="rbBalikNamaYa" value="ya" onchange="selectBalikNamaOption('ya')">
-                                    <span>Ya (Ada Kwitansi Jual Beli)</span>
+                                    <span>Ya (Ada Kwitansi/Bukti Jual Beli)</span>
                                 </label>
                                 <label style="background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:6px; padding:6px 14px; font-size:0.74rem; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px;" id="lblBalikNamaTidak">
                                     <input type="radio" name="radioBalikNama" id="rbBalikNamaTidak" value="tidak" onchange="selectBalikNamaOption('tidak')">
@@ -4710,11 +4710,11 @@
                             </div>
                             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px;">
                                 <div style="background:#FFFFFF; border:1px solid #FCD34D; border-radius:6px; padding:8px;">
-                                    <div style="font-size:0.72rem; font-weight:700; color:#92400E; margin-bottom:4px;">1. Kwitansi Jual Beli (Bermeterai)</div>
+                                    <div style="font-size:0.72rem; font-weight:700; color:#92400E; margin-bottom:4px;">1. Kwitansi/Bukti Jual Beli (Bermeterai)</div>
                                     <div class="preview-box" id="previewKwitansiBox" onclick="openUploadSourceModal('kwitansi')" style="display:none; aspect-ratio:1.58/1; margin-bottom:4px; cursor:pointer;">
-                                        <img decoding="async" id="imgKwitansiPreview" src="" alt="Pratinjau Kwitansi">
+                                        <img decoding="async" id="imgKwitansiPreview" src="" alt="Pratinjau Kwitansi/Bukti Jual Beli">
                                     </div>
-                                    <button type="button" class="btn btn-outline" style="width:100%; justify-content:center; font-size:0.70rem;" onclick="openUploadSourceModal('kwitansi')">Pilih Berkas Kwitansi</button>
+                                    <button type="button" class="btn btn-outline" style="width:100%; justify-content:center; font-size:0.70rem;" onclick="openUploadSourceModal('kwitansi')">Pilih Berkas Kwitansi/Bukti Jual Beli</button>
                                     <input type="file" id="fileKwitansiInput" accept="image/*,application/pdf,.pdf" style="display:none;" onchange="onSupportingDocSelected(event, 'kwitansi')">
                                 </div>
                                 <div style="background:#FFFFFF; border:1px solid #FCD34D; border-radius:6px; padding:8px;">
@@ -6736,7 +6736,7 @@
             if (onboardingState.kepemilikan === 'milik_sendiri' && onboardingState.balikNama === 'ya') {
                 items.push({
                     nama: 'Bukti Peralihan Hak',
-                    ket: 'Kwitansi Jual Beli bermeterai Rp 10.000 (+ Fotokopi KTP Pemilik lama sesuai BPKB/STNK)',
+                    ket: 'Kwitansi/Bukti Jual Beli bermeterai Rp 10.000 (+ Fotokopi KTP Pemilik lama sesuai BPKB/STNK)',
                     sifat: 'Belum Balik Nama'
                 });
             } else if (onboardingState.kepemilikan === 'sewa') {
@@ -7006,7 +7006,7 @@
                     }
                 } else if (currentStatusKepemilikan === 'jual_beli') {
                     if (!supportingDocsUploaded.kwitansi) {
-                        missing.push('Unggah Kwitansi / Surat Jual Beli Bermeterai (IK Bagian 5.a.2.e)');
+                        missing.push('Unggah Kwitansi/Bukti Jual Beli Bermeterai (IK Bagian 5.a.2.e)');
                         if (!firstId) firstId = 'fileKwitansiInput';
                     }
                 } else if (currentStatusKepemilikan === 'sewa') {
@@ -8374,7 +8374,7 @@
                 'stnk_2': 'STNK Lembar 2 (TBPKP)',
                 'bukuNikah': 'Buku Nikah / Kartu Keluarga',
                 'ktpPasangan': 'KTP Pemilik Asli (Sesuai STNK)',
-                'kwitansi': 'Kwitansi / Bukti Jual Beli',
+                'kwitansi': 'Kwitansi/Bukti Jual Beli',
                 'ktpPenjual': 'KTP Penjual Kendaraan',
                 'suratSewa': 'Surat Perjanjian Sewa / Rental',
                 'ktpRental': 'KTP Pemilik Rental',
@@ -14306,7 +14306,7 @@
             const item = allPermohonan.find(p => p.id === id);
             if (!item) return;
 
-            showAppPrompt('Dokumen yang diminta (misal: Kwitansi Jual Beli Asli / Surat Kuasa Khusus):', '', async function(dokumenDiminta) {
+            showAppPrompt('Dokumen yang diminta (misal: Kwitansi/Bukti Jual Beli Asli / Surat Kuasa Khusus):', '', async function(dokumenDiminta) {
                 if (!dokumenDiminta || !dokumenDiminta.trim()) {
                     showAppAlert('Rincian dokumen yang diminta wajib diisi.', 'warning');
                     return;
