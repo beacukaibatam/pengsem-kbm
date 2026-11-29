@@ -3461,21 +3461,15 @@
                                 <button type="button" id="btnLandingRegResend" onclick="submitLandingRegisterOtp()" disabled style="background:none; border:none; color:var(--primary); font-weight:700; cursor:pointer; text-decoration:underline;">Kirim Ulang WA</button>
                             </div>
 
-                            <!-- BANTUAN JIKA WA TIDAK MASUK (Buka Jendela 24 Jam Bot WA + Kirim Email + Petugas) -->
+                            <!-- BANTUAN JIKA WA TIDAK MASUK (Kirim Email) -->
                             <div style="background:#F0F9FF; border:1px solid #BAE6FD; border-radius:8px; padding:10px 12px; margin-bottom:16px; text-align:center;">
-                                <div style="font-size:0.74rem; color:#0369A1; font-weight:600; margin-bottom:7px;">
-                                    ⚠️ Belum menerima kode di WhatsApp? Pilih kirim ke Email atau sapa Bot WA:
+                                <div style="font-size:0.74rem; color:#0369A1; font-weight:600; margin-bottom:8px; line-height:1.4;">
+                                    <svg class="flat-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-2px; margin-right:4px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>Belum menerima kode di WhatsApp? Pilih kirim ke Email:
                                 </div>
-                                <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
-                                    <button type="button" id="btnLandingSendEmailOtp" onclick="submitLandingRegisterRequestEmailOtp()" style="background:#0284C7; color:#FFFFFF; border:none; border-radius:6px; padding:7px 11px; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+                                <div style="display:flex; justify-content:center;">
+                                    <button type="button" id="btnLandingSendEmailOtp" onclick="submitLandingRegisterRequestEmailOtp()" style="background:#0284C7; color:#FFFFFF; border:none; border-radius:6px; padding:7px 14px; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
                                         ✉️ Kirim ke Email
                                     </button>
-                                    <a href="https://wa.me/6285144901346?text=Halo%20Bot%20PENGSEM%20KBM" target="_blank" rel="noopener" style="background:#16A34A; color:#FFFFFF; border:none; border-radius:6px; padding:7px 11px; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1); text-decoration:none;">
-                                        💬 Sapa Bot WA
-                                    </a>
-                                    <a href="https://wa.me/6285158148448" target="_blank" rel="noopener" style="background:#475569; color:#FFFFFF; border:none; border-radius:6px; padding:7px 11px; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1); text-decoration:none;">
-                                        📞 Petugas
-                                    </a>
                                 </div>
                             </div>
 
@@ -3536,21 +3530,15 @@
                                 <button type="button" id="btnForgotResend" onclick="submitForgotPasswordRequestOtp()" disabled style="background:none; border:none; color:#005FAC; font-weight:700; cursor:pointer; text-decoration:underline;">Kirim Ulang WA</button>
                             </div>
 
-                            <!-- Bantuan (Buka Jendela 24 Jam Bot WA + Kirim Email + Petugas) -->
+                            <!-- Bantuan (Kirim Email) -->
                             <div style="background:#F0F9FF; border:1px solid #BAE6FD; border-radius:8px; padding:9px 12px; margin-bottom:16px; text-align:center;">
-                                <div style="font-size:0.72rem; color:#0369A1; font-weight:600; margin-bottom:6px;">
-                                    ⚠️ Belum menerima kode di WhatsApp? Pilih kirim ke Email atau sapa Bot WA:
+                                <div style="font-size:0.72rem; color:#0369A1; font-weight:600; margin-bottom:8px; line-height:1.4;">
+                                    <svg class="flat-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-2px; margin-right:4px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>Belum menerima kode di WhatsApp? Pilih kirim ke Email:
                                 </div>
-                                <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
-                                    <button type="button" id="btnForgotSendEmailOtp" onclick="submitForgotPasswordRequestEmailOtp()" style="background:#0284C7; color:#FFFFFF; border:none; border-radius:6px; padding:7px 11px; font-size:0.74rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+                                <div style="display:flex; justify-content:center;">
+                                    <button type="button" id="btnForgotSendEmailOtp" onclick="submitForgotPasswordRequestEmailOtp()" style="background:#0284C7; color:#FFFFFF; border:none; border-radius:6px; padding:7px 14px; font-size:0.74rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
                                         ✉️ Kirim ke Email
                                     </button>
-                                    <a href="https://wa.me/6285144901346?text=Halo%20Bot%20PENGSEM%20KBM" target="_blank" rel="noopener" style="background:#16A34A; color:#FFFFFF; border:none; border-radius:6px; padding:7px 11px; font-size:0.74rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1); text-decoration:none;">
-                                        💬 Sapa Bot WA
-                                    </a>
-                                    <a href="https://wa.me/6285158148448" target="_blank" rel="noopener" style="background:#475569; color:#FFFFFF; border:none; border-radius:6px; padding:7px 11px; font-size:0.74rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; box-shadow:0 1px 3px rgba(0,0,0,0.1); text-decoration:none;">
-                                        📞 Petugas
-                                    </a>
                                 </div>
                             </div>
 

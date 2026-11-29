@@ -3452,7 +3452,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 elif is_email_success:
                     resp_msg = f"Kode OTP verifikasi telah dikirimkan ke email {email_to_use}."
                 elif phone_to_use:
-                    resp_msg = f"Kode OTP untuk +{phone_to_use} belum berhasil terkirim dari WhatsApp Meta. Silakan klik 'Sapa Bot WA' lalu 'Kirim Ulang WA', atau gunakan opsi 'Kirim ke Email'."
+                    resp_msg = f"Kode OTP untuk +{phone_to_use} belum berhasil terkirim dari WhatsApp Meta. Silakan klik 'Kirim Ulang WA' atau pilih opsi 'Kirim ke Email'."
                 else:
                     resp_msg = f"Kode OTP telah diproses untuk email {email_to_use}."
 
