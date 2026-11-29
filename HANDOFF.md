@@ -77,6 +77,12 @@ Dokumen estafet bersama untuk **Antigravity** dan **Claude** (di Mac Mini maupun
 
 ## 5. Log Estafet Terbaru
 
+- **Penyederhanaan Baris Persetujuan Registrasi Menjadi 1 Baris + Dropdown Terintegrasi** (Antigravity — 29 Nov 2026 ~08:45 WIB, atas instruksi langsung Bapak)
+  - Teks persetujuan diubah persis menjadi format ringkas: `[ ] ▻ Saya menyetujui Syarat, Ketentuan & Kebijakan Privasi yang berlaku`.
+  - Teks tersebut sekaligus berfungsi sebagai tautan dropdown interaktif: saat diklik, rincian 4 butir penjelasan mengembang/menutup secara elegan dengan indikator chevron berputar.
+  - Checkbox terpisah di sisi kiri untuk kontrol status centang dan aktivasi tombol pendaftaran tanpa saling mengganggu.
+  - **Verifikasi**: `diff -u index.html Formulir_Pemohon_CEISA_PENGSEM_KBM.html` = 0, `python3 -m py_compile server.py database.py` OK, commit dipush ke GitHub `origin/main`.
+
 - **Hapus Kotak Checkbox Persetujuan Pihak Ketiga Ganda (Registrasi)** (Antigravity — 29 Nov 2026 ~00:05 WIB, atas instruksi langsung Bapak: *"yang di bawah hilangkan aja, ngapain jadi double gitu"*)
   - Kotak checkbox terpisah `#landingRegThirdPartyAgree` (kotak hijau di bagian bawah) **DIHAPUS SEPENUHNYA** sehingga pemohon tidak perlu mencentang 2 kotak berbeda yang redundan.
   - Butir ke-4 di dalam *"Lihat Rincian Pernyataan & Ketentuan"* memuat pernyataan lengkap persetujuan data pihak ketiga, sehingga seluruh persetujuan otomatis terikat di bawah satu-satunya checkbox utama `#landingRegTermsAgree`.

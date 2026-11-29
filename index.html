@@ -2760,6 +2760,10 @@
             text-decoration: underline;
         }
 
+        .landing-terms-details summary::-webkit-details-marker { display: none; }
+        .landing-terms-details summary { list-style: none; }
+        .landing-terms-details[open] .terms-chevron { transform: rotate(90deg); display: inline-block; }
+
         .landing-btn-submit {
             width: 100%;
             background: #005FAC;
@@ -3409,22 +3413,24 @@
                             </div>
 
                             <!-- ================= SYARAT & KETENTUAN PERNYATAAN INTEGRITAS LAYANAN ================= -->
-                            <div class="landing-terms-box" style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:10px 12px; margin-bottom:10px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
-                                <label class="landing-terms-check-label" style="display:flex; align-items:flex-start; gap:8px; font-size:0.72rem; font-weight:700; color:#1E293B; cursor:pointer; line-height:1.35;">
-                                    <input type="checkbox" id="landingRegTermsAgree" onchange="updateLandingRegButtonState()" style="width:16px; height:16px; margin-top:2px; flex-shrink:0; accent-color:#059669; cursor:pointer;">
-                                    <span>Saya menyatakan telah membaca, memahami, dan menyetujui seluruh Syarat dan Ketentuan layanan serta bersedia mematuhi seluruh prosedur kepabeanan yang berlaku.</span>
-                                </label>
-                                <details class="landing-terms-details" style="margin-top:6px; padding-left:24px;">
-                                    <summary style="font-size:0.68rem; color:#0284C7; font-weight:700; cursor:pointer; user-select:none;">Lihat Rincian Pernyataan &amp; Ketentuan ▾</summary>
-                                    <div style="margin-top:6px; font-size:0.68rem; color:#475569; line-height:1.4; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:8px 10px;">
-                                        <ol style="margin:0; padding-left:16px; display:flex; flex-direction:column; gap:5px;">
-                                            <li><strong>Pemrosesan Data Kepabeanan:</strong> Dengan mendaftarkan akun ini, saya memahami dan menyetujui bahwa data identitas diri dan kendaraan saya diproses untuk keperluan pelayanan pabean pengeluaran sementara kendaraan bermotor dari KPBPB Batam ke TLDDP serta pengawasan rekonsiliasi pemasukan kembali ke KPBPB Batam.</li>
-                                            <li><strong>Kepatuhan Prosedur &amp; Jaminan PPN 11%:</strong> Saya menyatakan bersedia mematuhi dan mengikuti seluruh tahapan prosedur kepabeanan yang berlaku, termasuk menghadiri pemeriksaan fisik kendaraan, menerima penetapan dan menyerahkan jaminan tunai/bank garansi PPN 11%, serta mengurus penerbitan surat jalan Polri.</li>
-                                            <li><strong>Pernyataan Kebenaran Data &amp; Tanggung Jawab Hukum:</strong> Saya menyatakan dengan sebenar-benarnya bahwa seluruh data, keterangan, dan berkas fisik yang saya sampaikan adalah benar, sah, dan otentik. Apabila di kemudian hari ditemukan ketidaksesuaian atau pemalsuan data, saya bersedia mempertanggungjawabkannya dan dikenakan sanksi sesuai ketentuan peraturan perundang-undangan.</li>
-                                            <li><strong>Persetujuan Penggunaan Data Pihak Ketiga:</strong> Apabila permohonan ini memuat data pihak lain (seperti pemilik kendaraan, penyewa, pemberi sewa, pemberi kuasa, dan/atau anggota keluarga), saya menyatakan telah mendapat persetujuan dari pihak yang bersangkutan untuk mengunggah dan menggunakan data identitasnya dalam permohonan ini, dan bertanggung jawab penuh atas keabsahan persetujuan tersebut.</li>
-                                        </ol>
-                                    </div>
-                                </details>
+                            <div class="landing-terms-box" style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:8px 12px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+                                <div style="display:flex; align-items:flex-start; gap:8px;">
+                                    <input type="checkbox" id="landingRegTermsAgree" onchange="updateLandingRegButtonState()" style="width:16px; height:16px; margin-top:2px; flex-shrink:0; accent-color:#059669; cursor:pointer;" title="Centang untuk menyetujui">
+                                    <details class="landing-terms-details" style="flex:1; margin:0; padding:0;">
+                                        <summary style="font-size:0.71rem; font-weight:700; color:#005FAC; cursor:pointer; line-height:1.4; list-style:none; user-select:none; display:flex; align-items:center; gap:5px;">
+                                            <span class="terms-chevron" style="display:inline-block; font-size:0.70rem; transition:transform 0.2s; color:#005FAC;">▻</span>
+                                            <span style="text-decoration:underline; text-decoration-color:#93C5FD; text-underline-offset:2px;">Saya menyetujui Syarat, Ketentuan &amp; Kebijakan Privasi yang berlaku</span>
+                                        </summary>
+                                        <div style="margin-top:8px; font-size:0.68rem; color:#475569; line-height:1.4; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:8px 10px;">
+                                            <ol style="margin:0; padding-left:16px; display:flex; flex-direction:column; gap:5px;">
+                                                <li><strong>Pemrosesan Data Kepabeanan:</strong> Dengan mendaftarkan akun ini, saya memahami dan menyetujui bahwa data identitas diri dan kendaraan saya diproses untuk keperluan pelayanan pabean pengeluaran sementara kendaraan bermotor dari KPBPB Batam ke TLDDP serta pengawasan rekonsiliasi pemasukan kembali ke KPBPB Batam.</li>
+                                                <li><strong>Kepatuhan Prosedur &amp; Jaminan PPN 11%:</strong> Saya menyatakan bersedia mematuhi dan mengikuti seluruh tahapan prosedur kepabeanan yang berlaku, termasuk menghadiri pemeriksaan fisik kendaraan, menerima penetapan dan menyerahkan jaminan tunai/bank garansi PPN 11%, serta mengurus penerbitan surat jalan Polri.</li>
+                                                <li><strong>Pernyataan Kebenaran Data &amp; Tanggung Jawab Hukum:</strong> Saya menyatakan dengan sebenar-benarnya bahwa seluruh data, keterangan, dan berkas fisik yang saya sampaikan adalah benar, sah, dan otentik. Apabila di kemudian hari ditemukan ketidaksesuaian atau pemalsuan data, saya bersedia mempertanggungjawabkannya dan dikenakan sanksi sesuai ketentuan peraturan perundang-undangan.</li>
+                                                <li><strong>Persetujuan Penggunaan Data Pihak Ketiga:</strong> Apabila permohonan ini memuat data pihak lain (seperti pemilik kendaraan, penyewa, pemberi sewa, pemberi kuasa, dan/atau anggota keluarga), saya menyatakan telah mendapat persetujuan dari pihak yang bersangkutan untuk mengunggah dan menggunakan data identitasnya dalam permohonan ini, dan bertanggung jawab penuh atas keabsahan persetujuan tersebut.</li>
+                                            </ol>
+                                        </div>
+                                    </details>
+                                </div>
                             </div>
 
                             <button type="button" class="landing-btn-submit" id="btnLandingRegSubmit" onclick="submitLandingRegisterOtp()" disabled style="background:#059669; box-shadow:0 4px 12px rgba(5,150,105,0.25); opacity:0.5; cursor:not-allowed;">
