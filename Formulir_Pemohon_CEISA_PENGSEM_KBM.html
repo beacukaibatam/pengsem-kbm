@@ -3260,6 +3260,17 @@
  #viewFormulir #onboardingStep2>div:last-child .btn{min-height:40px;padding:7px 10px!important;font-size:.78rem!important;line-height:1.15!important}
 }
 
+/* Kartu pilihan mengikuti isi masing-masing, bukan tinggi kartu terpanjang. */
+#viewFormulir #onboardingStep1>div:nth-child(2),
+#viewFormulir #onboardingStep2>div:nth-child(2){align-items:start!important}
+@media(min-width:901px){
+ #viewFormulir #onboardingStep1,#viewFormulir #onboardingStep2{padding:14px 18px!important;margin-bottom:10px!important}
+ #viewFormulir #onboardingStep1>div:first-child,#viewFormulir #onboardingStep2>div:first-child{padding-bottom:8px!important;margin-bottom:10px!important}
+ #viewFormulir #onboardingStep1>div:nth-child(2),#viewFormulir #onboardingStep2>div:nth-child(2){gap:8px!important;margin-bottom:10px!important}
+ #viewFormulir #onboardingStep1>div:nth-child(2)>div,#viewFormulir #onboardingStep2>div:nth-child(2)>div{padding:12px!important}
+}
+@media(max-width:900px){#viewFormulir #onboardingStep1{padding:10px 12px!important;margin-bottom:8px!important}}
+
 @media(max-width:900px){#viewFormulir .form-wizard-stages:not(.form-wizard-expanded){display:none!important}}
 @media(max-width:900px){#viewFormulir .form-wizard-stages>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 #viewFormulir #anchorBanner{margin-bottom:5px!important}
@@ -4095,7 +4106,7 @@
                     </button>
                     <button class="btn-portal-action" id="btnGateScanQr" onclick="openGateQrScanner()" style="background:#059669; color:#FFFFFF; border:none; display:none; align-items:center; gap:6px;">
                         <svg class="flat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><line x1="14" y1="14" x2="21" y2="14"></line><line x1="14" y1="21" x2="21" y2="21"></line><line x1="17.5" y1="14" x2="17.5" y2="21"></line></svg>
-                        <span>Scan QR SPPB</span>
+                        <span>Pindai QR SPPB</span>
                     </button>
                     <button class="btn-portal-action" id="btnAdminPanel" onclick="openAdminPanel()" style="background:#DC2626; color:#FFFFFF; border:none; display:none; align-items:center; gap:6px;">
                         <svg class="flat-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"></circle><path d="M5.5 21a6.5 6.5 0 0 1 13 0"></path></svg>
@@ -4183,7 +4194,7 @@
                     Status Pengurusan Permohonan
                 </h2>
                 <p style="font-size:0.78rem; color:#64748B; margin:0;">
-                    Tentukan apakah pengurusan permohonan pengeluaran sementara kendaraan ini dilakukan sendiri secara langsung atau dikuasakan kepada pihak lain.
+                    Pilih apakah permohonan diurus sendiri atau dikuasakan.
                 </p>
             </div>
 
@@ -4212,7 +4223,7 @@
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
                                 <label style="background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:6px; padding:6px 12px; font-size:0.74rem; font-weight:700; color:#334155; cursor:pointer; display:flex; align-items:center; gap:6px;" id="lblKuasaKeluarga">
                                     <input type="radio" name="radioKuasaTipe" id="rbKuasaKeluarga" value="keluarga_inti" onchange="selectKuasaSubTipe('keluarga_inti')">
-                                    <span>Keluarga Inti (KK / Buku Nikah)</span>
+                                    <span>Keluarga Inti (KK)</span>
                                 </label>
                                 <label style="background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:6px; padding:6px 12px; font-size:0.74rem; font-weight:700; color:#334155; cursor:pointer; display:flex; align-items:center; gap:6px;" id="lblKuasaNonKeluarga">
                                     <input type="radio" name="radioKuasaTipe" id="rbKuasaNonKeluarga" value="bukan_keluarga" onchange="selectKuasaSubTipe('bukan_keluarga')">
@@ -4281,7 +4292,7 @@
                         <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Sewa / Rental</span>
                     </div>
                     <div style="font-size:0.75rem; color:#475569; padding-left:26px;">
-                        Siapkan KTP pemilik dan perjanjian sewa.
+                        Siapkan foto/hasil pindai KTP penyewa dan surat perjanjian sewa.
                     </div>
                 </div>
             </div>
@@ -4670,7 +4681,7 @@
                         <div style="border-bottom:1px solid #E2E8F0; padding-bottom:8px; margin-bottom:12px;">
                             <div style="font-weight:800; font-size:0.86rem; color:#0F172A; display:flex; align-items:center; gap:6px;">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                                Data Identitas Pemohon (Hasil Scan KTP &amp; NPWP)
+                                Data Identitas Pemohon (Hasil Pindai KTP dan NPWP)
                             </div>
                             <div style="font-size:0.72rem; color:#64748B; margin-top:2px;">
                                 Periksa atau koreksi langsung kolom di bawah sebelum disimpan sebagai patokan terkunci.
@@ -4796,7 +4807,7 @@
 
                         <!-- Deskripsi dinamis BPKB / Leasing -->
                         <div id="descOwnershipDoc" style="font-size:0.70rem; color:#64748B; margin-bottom:6px;">
-                            Unggah foto/scan BPKB asli (Wajib Berwarna): Hal. 1 Identitas Kendaraan, Hal. 2 Pendaftaran Pertama, Hal. 3 Penyerahan Kepemilikan.
+                            Unggah foto/hasil pindai BPKB asli berwarna: Halaman 1 Identitas Kendaraan, Halaman 2 Pendaftaran Pertama, dan Halaman 3 Penyerahan Kepemilikan.
                         </div>
 
                         <!-- 3 Slot BPKB Klik Langsung -->
@@ -5015,7 +5026,7 @@
                                 Data Kendaraan Bermotor (BPKB)
                             </div>
                             <div style="font-size:0.70rem; color:#64748B; margin-top:2px;">
-                                Data terisi otomatis dari hasil scan BPKB. Anda dapat mengoreksi langsung bila perlu.
+                                Data terisi otomatis dari hasil pindai BPKB. Anda dapat mengoreksinya jika perlu.
                             </div>
                         </div>
 
@@ -5322,7 +5333,7 @@
                     </div>
                     <div class="preview-box" id="previewSimBox" onclick="document.getElementById('fileSimInput').click()" style="aspect-ratio:1.8/1; width:100%; cursor:pointer; background:#F8FAFC; border:1.5px dashed #CBD5E1; border-radius:8px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
                         <div id="phSim" style="font-size:0.74rem; color:#64748B; text-align:center;">
-                            📷 Foto/Scan SIM
+                            📷 Foto/hasil pindai SIM
                         </div>
                         <img decoding="async" id="imgSimPreview" src="" alt="SIM" style="display:none; max-width:100%; max-height:100%; object-fit:contain;">
                     </div>
@@ -5711,7 +5722,7 @@
     <div class="modal-overlay" id="gateQrModal" style="display:none;">
         <div class="modal-card" style="max-width:480px;">
             <div class="modal-header">
-                <h3>📷 Scan QR SPPB Kendaraan</h3>
+                <h3>📷 Pindai QR SPPB Kendaraan</h3>
                 <button type="button" style="background:none; border:none; color:#FFFFFF; font-size:1.2rem; cursor:pointer;" onclick="closeGateQrScanner()">✕</button>
             </div>
             <div class="modal-body" id="gateQrScanBody" style="text-align:center;">
@@ -5728,11 +5739,11 @@
         </div>
     </div>
 
-    <!-- MODAL KONFIRMASI DATA KENDARAAN HASIL SCAN QR (GATE) -->
+    <!-- MODAL KONFIRMASI DATA KENDARAAN HASIL PINDAI QR (GATE) -->
     <div class="modal-overlay" id="gateQrResultModal" style="display:none;">
         <div class="modal-card" style="max-width:520px;">
             <div class="modal-header">
-                <h3>✓ Data Kendaraan Hasil Scan</h3>
+                <h3>✓ Data Kendaraan Hasil Pindai</h3>
                 <button type="button" style="background:none; border:none; color:#FFFFFF; font-size:1.2rem; cursor:pointer;" onclick="closeGateQrResultModal()">✕</button>
             </div>
             <div class="modal-body" id="gateQrResultBody"></div>
@@ -5933,10 +5944,10 @@
                     <ol style="margin-left:18px; margin-top:6px;">
                         <li>Surat Permohonan Pengeluaran Sementara KBM an. <span id="mNama">-</span> (<span id="mNopol">-</span>).</li>
                         <li>Surat Pernyataan Komitmen Bermaterai Rp 10.000 &amp; Jaminan PPN 11% (<span id="mJaminan">Rp 0</span>).</li>
-                        <li>Lembar Scan KTP Asli Pemohon.</li>
-                        <li>Lembar Scan Kartu Keluarga (KK).</li>
-                        <li>Lembar Scan Surat Izin Mengemudi (SIM A).</li>
-                        <li>Lembar Scan STNK Asli Samsat Kepri.</li>
+                        <li>Foto/hasil pindai KTP asli pemohon.</li>
+                        <li>Foto/hasil pindai Kartu Keluarga (KK).</li>
+                        <li>Foto/hasil pindai Surat Izin Mengemudi (SIM A).</li>
+                        <li>Foto/hasil pindai STNK asli Samsat Kepri.</li>
                         <li>Lembar PKB / Ketetapan Pajak Bapenda.</li>
                         <li>Foto Tampak Depan &amp; Belakang Kendaraan.</li>
                         <li>Foto Tampak Samping Kanan &amp; Kiri Kendaraan.</li>
@@ -7557,7 +7568,7 @@
 
             if (desc) {
                 if (type === 'bpkb') {
-                    desc.innerText = 'Unggah scan lembar BPKB yang memuat No. Rangka, No. Mesin, dan data kepemilikan (Wajib Berwarna).';
+                    desc.innerText = 'Unggah hasil pindai lembar BPKB yang memuat nomor rangka, nomor mesin, dan data kepemilikan (wajib berwarna).';
                     if (lblSlot) lblSlot.innerText = '3. BPKB/Surat Keterangan';
                 } else {
                     desc.innerText = 'Unggah Surat Keterangan / Rekomendasi Resmi dari Leasing / Bank / Finance (Wajib Berwarna).';
