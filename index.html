@@ -572,6 +572,48 @@
             }
         }
 
+        #wrapDikuasakanCards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        #wrapDikuasakanCards > .scanner-card {
+            min-width: 0;
+        }
+
+        @media (max-width: 680px) {
+            #wrapDikuasakanCards {
+                gap: 6px;
+                padding: 0 6px 6px !important;
+            }
+
+            #wrapDikuasakanCards > .scanner-card {
+                padding: 6px !important;
+            }
+
+            #wrapDikuasakanCards > .scanner-card > div:first-child {
+                flex-wrap: wrap;
+                gap: 2px;
+            }
+
+            #wrapDikuasakanCards .preview-box {
+                max-width: 90px;
+                margin-inline: auto;
+            }
+
+            #wrapDikuasakanCards .ocr-snippet-box {
+                min-height: 0;
+                padding: 3px;
+                overflow-wrap: anywhere;
+            }
+
+            #wrapDikuasakanCards .form-input {
+                min-width: 0;
+                padding-block: 4px;
+            }
+        }
+
         .wizard-step-btn {
             padding: 8px 12px;
             border-radius: 8px;
@@ -3124,7 +3166,163 @@
             .app-footer-bar .footer-help-label { display: none; }
         }
 </style>
-</head>
+<style>
+#docGuideCompact{display:none}
+@media(max-width:760px), (max-height:1050px){
+  #onboardingDocGuide .form-guide-table{display:none}
+  #docGuideCompact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;list-style:none;counter-reset:berkas;margin:0 0 7px}
+  #docGuideCompact li{position:relative;counter-increment:berkas;border-bottom:1px solid #E2E8F0;padding:3px 0 3px 18px;font-size:.78rem;line-height:1.2;color:#0F172A}
+  #docGuideCompact li::before{content:counter(berkas) ".";position:absolute;left:0;font-weight:700;color:#64748B}
+  #docGuideCompact span{display:block;color:#475569;font-size:.75rem}
+}
+@media(min-width:761px) and (max-height:1050px){
+  #docGuideCompact{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #onboardingDocGuide>div:first-child>div>div:first-child{display:none!important}
+  #onboardingDocGuide>div:first-child{margin-bottom:3px!important}
+  #onboardingDocGuide>div:last-child .btn{padding-inline:7px;white-space:normal;line-height:1.2}
+}
+@media(max-width:370px){
+  #docGuideCompact{row-gap:2px;margin-bottom:4px}
+  #docGuideCompact li{padding-block:2px}
+}
+
+#onboardingDocGuide .form-guide-count{display:none}
+@media(max-width:760px){
+  #onboardingDocGuide #docGuideSubtitle,#onboardingDocGuide>div:first-child>div>div:first-child,#onboardingDocGuide>div:first-child>button,#onboardingDocGuide .form-guide-note{display:none}
+  #onboardingDocGuide .form-guide-count{display:block;margin:0 0 3px;font-size:.76rem;color:#64748B}
+  #onboardingDocGuide{padding:8px!important}
+  #onboardingDocGuide>div:first-child{margin-bottom:3px!important;padding-bottom:4px!important}
+  #onboardingDocGuide>div:last-child{display:grid!important;grid-template-columns:auto 1fr;gap:6px}
+  #onboardingDocGuide>div:last-child .btn{white-space:normal;line-height:1.2;padding:4px 7px}
+}
+#page-1 #groupPemohonNama,#page-1 #groupPemohonTelp,#page-1 #groupPemohonAlamat,#page-1 #groupAlamatNpwp{grid-column:auto}
+#page-1 textarea.form-input{min-height:42px}
+.form-required-photo-heading{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:800;margin-bottom:6px}
+.form-required-photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#page-4 .form-photo-required{min-height:58px;aspect-ratio:auto;background:#F8FAFC;border:1.5px dashed #CBD5E1;font:inherit;font-size:.72rem;padding:4px}
+#page-4 .form-photo-required img{max-height:58px;object-fit:contain}
+@media(max-width:680px){
+  #page-1 .form-grid,#page-2 .form-grid,#page-3 .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #page-1 .form-grid>* ,#page-2 .form-grid>* ,#page-3 .form-grid>*{min-width:0}
+  #page-1 .form-input,#page-2 .form-input,#page-3 .form-input{width:100%;min-width:0}
+}
+
+#viewFormulir .form-panel-hidden,#viewFormulir .form-panel-nav[hidden],#viewFormulir .form-panel-nav button[hidden]{display:none!important}
+#viewFormulir .form-panel-single-column{grid-template-columns:minmax(0,1fr)}
+.form-panel-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.form-panel-nav span{font-size:.75rem;color:#64748B}
+#page-4 .form-required-photo-pair{min-width:0}
+@media(max-width:900px){
+ #viewFormulir #page-1,#viewFormulir #page-2,#viewFormulir #page-3,#viewFormulir #page-4{padding:8px!important}
+ #viewFormulir .page-header{margin-bottom:5px!important;padding-bottom:4px!important}
+ #viewFormulir .split-screen-grid{gap:0}
+ #viewFormulir .form-grid{gap:6px}
+ #viewFormulir .form-input{padding-block:5px}
+ #viewFormulir .page-card .nav-actions{margin-top:6px!important;padding-top:4px!important;flex-wrap:wrap;gap:4px}
+ #viewFormulir .scanner-card .preview-box{max-height:115px}
+ #viewFormulir #onboardingStep2>div:nth-child(2),#viewFormulir #onboardingStep1>div:nth-child(2){grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+ #viewFormulir #onboardingStep2>div:last-child{flex-wrap:wrap;gap:4px}
+ #viewFormulir #subBalikNamaWrap>div{flex-wrap:wrap}
+}
+
+@media(max-width:900px){#viewFormulir .form-wizard-stages:not(.form-wizard-expanded){display:none!important}}
+@media(max-width:900px){#viewFormulir .form-wizard-stages>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#viewFormulir #anchorBanner{margin-bottom:5px!important}
+#viewFormulir .form-panel-hidden{display:none!important}
+#viewFormulir .page-header{margin-bottom:6px!important}
+#viewFormulir #page-1 .split-screen-grid>.form-panel-hidden{display:none!important}
+#viewFormulir #page-1 .form-primary-identity-docs:not(.form-panel-hidden){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important}
+#viewFormulir .form-primary-identity-docs>*{min-width:0}
+#viewFormulir .scanner-card .preview-box{max-height:112px}
+#viewFormulir #page-4 .form-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:900px){
+ #viewFormulir #anchorBanner{display:none!important}
+ #viewFormulir #onboardingSummaryBanner{display:none!important}
+ #viewFormulir #onboardingDocGuide .form-guide-note,#viewFormulir #onboardingDocGuide>div:first-child>button{display:none!important}
+ #viewFormulir #onboardingDocGuide>div:first-child{padding-bottom:3px!important}
+ #viewFormulir #onboardingDocGuide #docGuideCompact{row-gap:2px}
+ #viewFormulir #onboardingDocGuide #docGuideCompact li{padding-block:1px;line-height:1.12}
+ #viewFormulir #page-4 .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #viewFormulir #page-4 .form-grid>*{min-width:0}
+ #viewFormulir .scanner-card .preview-box{max-height:80px}
+ #viewFormulir .page-header>div:first-child p{line-height:1.25}
+}
+
+#viewFormulir .form-panel-hidden{display:none!important}
+#viewFormulir .form-panel-nav:has(.form-panel-position[aria-expanded="false"]) .form-panel-position{padding-inline:8px}
+#viewFormulir .scanner-card{min-width:0}
+@media(max-width:900px){
+ #viewFormulir .page-header>div:first-child p{display:none}
+ #viewFormulir .page-header>div:first-child{min-width:0}
+ #viewFormulir .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-bottom:3px!important}
+ #viewFormulir .form-group{min-width:0;margin-bottom:0}
+ #viewFormulir .form-label{line-height:1.15;margin-bottom:2px}
+ #viewFormulir .form-input{min-width:0;max-width:100%}
+ #viewFormulir .split-screen-grid>div{min-width:0;padding:4px!important}
+ #viewFormulir #page-1 .form-primary-identity-docs .scanner-card{padding:5px!important}
+ #viewFormulir #page-1 .form-primary-identity-docs .scanner-card>div:first-child{flex-wrap:wrap;gap:2px!important}
+ #viewFormulir #wrapDikuasakanCards .ocr-snippet-box:empty{display:none}
+ #viewFormulir #page-4 #accCardSim:not(.form-panel-hidden),#viewFormulir #page-4 #accCardFoto:not(.form-panel-hidden){padding:6px!important}
+ #viewFormulir #page-4 #accCardSim:not(.form-panel-hidden) .preview-box{max-height:74px}
+ #viewFormulir #page-4 #accCardSim:not(.form-panel-hidden)+#accCardFoto:not(.form-panel-hidden){min-width:0}
+ #viewFormulir #page-4 .form-panel-nav{margin-top:4px}
+ #viewFormulir #onboardingDocGuide #docGuideCompact span{line-height:1.05}
+ #viewFormulir #onboardingDocGuide h2{margin-bottom:0!important}
+}
+
+@media(max-height:820px){
+ #viewFormulir .form-wizard-stages:not(.form-wizard-expanded){display:none!important}
+}
+#viewFormulir .scanner-card .preview-box{max-height:90px}
+#viewFormulir .form-support-docs:has(>.form-panel-hidden){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#viewFormulir .form-support-docs:has(>div:only-child){grid-template-columns:1fr}
+#viewFormulir .form-support-docs>div{min-width:0}
+#viewFormulir .form-support-docs .preview-box{max-height:88px}
+#viewFormulir #page-1 .form-primary-identity-docs{align-items:start}
+#viewFormulir .form-panel-single-column .form-grid{gap:5px!important}
+#viewFormulir #page-2 .form-grid,#viewFormulir #page-3 .form-grid{margin-bottom:4px!important}
+#viewFormulir #page-2 .form-grid .form-group,#viewFormulir #page-3 .form-grid .form-group{margin-bottom:0}
+@media(max-width:370px){
+ #viewFormulir .page-header>span,#viewFormulir #page-1 .page-header>div:nth-child(2){display:none}
+ #viewFormulir .page-header{margin-block:0!important;padding-bottom:3px!important}
+ #viewFormulir .page-card .nav-actions{margin-top:3px!important}
+ #viewFormulir #page-1 .form-grid .form-input,#viewFormulir #page-2 .form-grid .form-input,#viewFormulir #page-3 .form-grid .form-input{padding:3px 5px}
+ #viewFormulir .form-panel-nav{margin-top:3px}
+ #viewFormulir #page-1 .form-primary-identity-docs .ocr-snippet-box{padding:3px!important;min-height:0;line-height:1.25}
+ #viewFormulir #page-1 .form-primary-identity-docs .preview-box{max-height:65px}
+ #viewFormulir #page-3 #accWrapStnk{padding:6px!important;margin-bottom:0!important}
+ #viewFormulir #page-3 #accWrapStnk .preview-box{max-height:60px}
+ #viewFormulir #page-1 .form-primary-identity-docs:has(>.form-panel-hidden){grid-template-columns:1fr}
+ #viewFormulir #page-1 .form-grid .form-input,#viewFormulir #page-3 .form-grid .form-input{min-height:0;line-height:1.15}
+ #viewFormulir #page-1 textarea.form-input{min-height:32px;height:32px;line-height:1.1!important}
+ #viewFormulir #page-1 .nav-actions .btn,#viewFormulir #page-3 .nav-actions .btn{padding:3px 6px;white-space:normal;line-height:1.15}
+ #viewFormulir #page-1 .form-label,#viewFormulir #page-3 .form-label{margin-bottom:0}
+ #viewFormulir #onboardingDocGuide #docGuideCompact li{padding-block:0}
+ #viewFormulir #onboardingDocGuide .form-guide-count{margin:0}
+ #viewFormulir #onboardingDocGuide>div:last-child{gap:3px}
+}
+
+#viewFormulir #wrapDikuasakanCards #accWrapKtpWakil>div:has(#wakil_nik){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px!important}
+#viewFormulir #wrapDikuasakanCards #accWrapKtpWakil>div:has(#wakil_nik)>div{min-width:0}
+#viewFormulir #wrapDikuasakanCards #accWrapKtpWakil .form-input{width:100%;min-width:0}
+#viewFormulir #wrapDikuasakanCards .scanner-card{align-self:start}
+#viewFormulir #page-1 .form-panel-nav{margin-top:4px}
+@media(max-width:900px){
+ #viewFormulir #page-4 .form-support-docs :is(.acc-item-header,.acc-item-controls){flex-wrap:wrap;min-width:0}
+ #viewFormulir #page-4 .form-support-docs :is(.acc-item-header,.acc-item-controls)>*{min-width:0}
+ #viewFormulir #page-4 #accCardFoto>div:nth-child(2){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #viewFormulir #page-4 .form-support-docs .pabean-badge-waiting{white-space:normal}
+}
+@media(max-width:370px){
+ #viewFormulir #accItemWakil>.acc-item-header{padding:5px 6px!important}
+ #viewFormulir #wrapDikuasakanCards .pabean-badge-waiting{display:none}
+ #viewFormulir #wrapDikuasakanCards .scanner-card .preview-box{max-height:60px}
+ #viewFormulir #wrapDikuasakanCards .scanner-card .form-input{padding:3px;min-height:0;line-height:1.1}
+ #viewFormulir #wrapDikuasakanCards .scanner-card .pabean-badge-waiting{white-space:normal}
+}
+</style></head>
 <body class="landing-page">
 
     <!-- Header Resmi Bea Cukai Batam & Kementerian Keuangan RI -->
@@ -3964,9 +4162,6 @@
                         <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Diurus Sendiri</span>
                     </div>
                     <div style="font-size:0.75rem; color:#475569; line-height:1.45; padding-left:26px;">
-                        <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:6px; padding:6px 10px; color:#166534; font-weight:700; margin-top:4px;">
-                            ⚠️ Anda wajib mengikuti seluruh tahapan proses secara langsung, termasuk saat pemeriksaan fisik kendaraan.
-                        </div>
                     </div>
                 </div>
 
@@ -3977,9 +4172,6 @@
                         <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Dikuasakan</span>
                     </div>
                     <div style="font-size:0.75rem; color:#475569; line-height:1.45; padding-left:26px;">
-                        <div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:6px; padding:6px 10px; color:#92400E; font-weight:600; margin-top:4px;">
-                            Anda akan mengisi data diri Anda sendiri sebagai Wakil dan mengunggah Surat Kuasa di Tahap 1.
-                        </div>
                         
                         <!-- Sub-pilihan Kuasa: Keluarga Inti vs Bukan Keluarga -->
                         <div id="subPilihanKuasaWrap" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed #CBD5E1;">
@@ -3991,7 +4183,7 @@
                                 </label>
                                 <label style="background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:6px; padding:6px 12px; font-size:0.74rem; font-weight:700; color:#334155; cursor:pointer; display:flex; align-items:center; gap:6px;" id="lblKuasaNonKeluarga">
                                     <input type="radio" name="radioKuasaTipe" id="rbKuasaNonKeluarga" value="bukan_keluarga" onchange="selectKuasaSubTipe('bukan_keluarga')">
-                                    <span>Bukan Keluarga (Surat Kuasa Khusus)</span>
+                                    <span>Bukan Keluarga (Surat Kuasa)</span>
                                 </label>
                             </div>
                         </div>
@@ -4065,8 +4257,9 @@
                 <button type="button" class="btn btn-secondary" onclick="backToOnboardingStep1()">
                     ◂ Kembali ke Langkah 1
                 </button>
-                <button type="button" class="btn btn-primary" id="btnNextOnboarding2" onclick="submitOnboardingStep2()" disabled style="opacity:0.5; cursor:not-allowed;">
-                    Lihat Panduan Dokumen ➔
+                <button type="button" class="btn btn-secondary" onclick="submitOnboardingStep2()">Panduan</button>
+                <button type="button" class="btn btn-primary" id="btnNextOnboarding2" onclick="submitOnboardingStep2(true)" disabled style="opacity:0.5; cursor:not-allowed;">
+                    Mulai unggah ➔
                 </button>
             </div>
         </section>
@@ -4091,7 +4284,7 @@
             </div>
 
             <!-- Tabel Dinamis Checklist Dokumen -->
-            <div style="overflow-x:auto; margin-bottom:16px; border:1.5px solid #E2E8F0; border-radius:8px;">
+            <div class="form-guide-table" style="overflow-x:auto; margin-bottom:16px; border:1.5px solid #E2E8F0; border-radius:8px;">
                 <table style="width:100%; border-collapse:collapse; font-size:0.78rem; text-align:left;">
                     <thead style="background:#F8FAFC; border-bottom:1.5px solid #CBD5E1;">
                         <tr>
@@ -4107,7 +4300,10 @@
                 </table>
             </div>
 
-            <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:8px; padding:10px 14px; font-size:0.74rem; color:#14532D; margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+            <p id="docGuideCompactCount" class="form-guide-count"></p>
+            <ol id="docGuideCompact" aria-label="Berkas yang dibutuhkan"></ol>
+
+            <div class="form-guide-note" style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:8px; padding:10px 14px; font-size:0.74rem; color:#14532D; margin-bottom:16px; display:flex; align-items:center; gap:8px;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                 <span>Pastikan seluruh berkas difoto/dipindai berwarna dan tulisan terbaca jelas untuk mempercepat proses OCR dan verifikasi petugas.</span>
             </div>
@@ -4122,8 +4318,8 @@
             </div>
         </section>
 
-        <!-- Bilah Wizard 4 Tahap Pemohon (Opsi 1) -->
-        <div class="page-card" style="margin-bottom:12px; padding:8px 12px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px;">
+        <!-- Bilah Wizard 4 Tahap Pemohon -->
+        <div class="page-card form-wizard-stages" style="margin-bottom:12px; padding:8px 12px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px;">
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px;">
                 <button type="button" onclick="goToPage(1)" id="wizardStepBtn1" class="wizard-step-btn active">
                     <div style="font-weight:800; font-size:0.80rem; display:flex; justify-content:space-between; align-items:center;">
@@ -4210,12 +4406,12 @@
                         <div class="acc-item-header" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 14px;">
                             <div style="font-weight:800; font-size:0.86rem; color:#0F172A; display:flex; align-items:center; gap:6px;">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
-                                Berkas Penerima Kuasa (Wakil)
+                                Berkas Kuasa Pemohon
                             </div>
                             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"></div>
                         </div>
-                        <div id="wrapDikuasakanCards" class="cards-grid-2col" style="display:grid; padding:0 14px 14px;">
-                        <!-- Card 0: KTP Wakil (Akun Login) -->
+                        <div id="wrapDikuasakanCards" style="padding:0 14px 14px;">
+                        <!-- Card 0: KTP Kuasa Pemohon (Akun Login) -->
                         <div class="scanner-card" id="accWrapKtpWakil" style="background:#F0FDF4; border:1.5px solid #86EFAC; border-radius:10px; padding:12px; display:flex; flex-direction:column; box-sizing:border-box;">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; min-height:24px;">
                                 <div style="font-weight:800; font-size:0.86rem; color:#14532D; display:flex; align-items:center; gap:6px;">
@@ -4224,7 +4420,7 @@
                                         <circle cx="8.5" cy="7" r="4"></circle>
                                         <polyline points="17 11 19 13 23 9"></polyline>
                                     </svg>
-                                    KTP Penerima Kuasa (Wakil)
+                                    KTP Kuasa Pemohon
                                 </div>
                                 <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
                                     <span id="badgeKtpWakilAi" style="display:none; background:#DCFCE7; color:#15803D; border:1px solid #86EFAC; font-size:0.64rem; font-weight:800; padding:1px 6px; border-radius:4px;">✓ Terbaca Vision AI</span>
@@ -4236,9 +4432,9 @@
                                 </div>
                             </div>
                             <div style="font-size:0.70rem; color:#166534; margin-bottom:6px;">
-                                NIK KTP Penerima Kuasa wajib cocok 100% dengan akun login.
+                                NIK harus sesuai akun.
                             </div>
-                            <div class="preview-box" id="previewKtpWakilBox" onclick="pickFile('ktpWakil')" title="Klik kotak ini untuk unggah foto KTP Wakil" style="aspect-ratio:1.58/1; border-radius:8px; overflow:hidden; position:relative; background:#FFFFFF; border:1.5px dashed #86EFAC; display:flex; align-items:center; justify-content:center; margin:0 0 6px 0; cursor:pointer;">
+                            <div class="preview-box" id="previewKtpWakilBox" onclick="pickFile('ktpWakil')" title="Klik kotak ini untuk unggah foto KTP Kuasa Pemohon" style="aspect-ratio:1.58/1; border-radius:8px; overflow:hidden; position:relative; background:#FFFFFF; border:1.5px dashed #86EFAC; display:flex; align-items:center; justify-content:center; margin:0 0 6px 0; cursor:pointer;">
                                 <div class="laser-line" id="laserKtpWakil" style="display:none;">
                                     <div class="reticle-bracket rb-tl"></div><div class="reticle-bracket rb-tr"></div>
                                     <div class="reticle-bracket rb-bl"></div><div class="reticle-bracket rb-br"></div>
@@ -4246,23 +4442,23 @@
                                 </div>
                                 <div id="phKtpWakil" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:#15803D; text-align:center; padding:8px;">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-                                    <span style="font-size:0.74rem; font-weight:700; color:#166534;">Klik unggah KTP Wakil</span>
+                                    <span style="font-size:0.74rem; font-weight:700; color:#166534;">Klik unggah KTP Kuasa Pemohon</span>
                                     <span style="font-size:0.66rem; color:#4ADE80;">Wajib KTP Asli Berwarna</span>
                                 </div>
                                 <img decoding="async" id="imgKtpWakilPreview" src="" alt="" style="display:none;">
                                 <span class="click-upload-hint" id="hintKtpWakilBox" style="display:none;">
                                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-                                    Klik ganti KTP Wakil
+                                    Klik ganti KTP Kuasa Pemohon
                                 </span>
                             </div>
-                            <div id="snippetKtpWakil" class="ocr-snippet-box">Menunggu berkas KTP Wakil diunggah...</div>
+                            <div id="snippetKtpWakil" class="ocr-snippet-box"></div>
                             <div style="margin-top:6px; display:flex; flex-direction:column; gap:6px;">
                                 <div>
-                                    <label style="font-size:0.68rem; font-weight:800; color:#166534; display:block; margin-bottom:2px;" for="wakil_nama">Nama Penerima Kuasa (Wakil)</label>
+                                    <label style="font-size:0.68rem; font-weight:800; color:#166534; display:block; margin-bottom:2px;" for="wakil_nama">Nama Kuasa Pemohon</label>
                                     <input type="text" id="wakil_nama" class="form-input" placeholder="Nama lengkap sesuai KTP Penerima Kuasa" style="text-transform:uppercase; width:100%; box-sizing:border-box;" oninput="this.value=this.value.toUpperCase(); syncValues();">
                                 </div>
                                 <div>
-                                    <label style="font-size:0.68rem; font-weight:800; color:#166534; display:block; margin-bottom:2px;" for="wakil_nik">NIK Penerima Kuasa (Wakil)</label>
+                                    <label style="font-size:0.68rem; font-weight:800; color:#166534; display:block; margin-bottom:2px;" for="wakil_nik">NIK Kuasa Pemohon</label>
                                     <input type="text" id="wakil_nik" class="form-input mono" placeholder="16 digit NIK Penerima Kuasa" maxlength="16" style="width:100%; box-sizing:border-box;" oninput="syncValues()">
                                 </div>
                             </div>
@@ -4306,7 +4502,7 @@
                                     Klik ganti Surat Kuasa
                                 </span>
                             </div>
-                            <div id="snippetSuratKuasa" class="ocr-snippet-box">Menunggu berkas Surat Kuasa diunggah...</div>
+                            <div id="snippetSuratKuasa" class="ocr-snippet-box"></div>
                             <input type="file" id="fileSuratKuasaInput" accept="image/*,application/pdf,.pdf" style="display:none;" onchange="onFileSelected(event, 'suratKuasa')">
                         </div>
                     </div>
@@ -4316,7 +4512,7 @@
                     <div id="suratKuasaCrossCheckBanner" style="display:none; background:#FFFBEB; border:1.5px solid #FDE68A; border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:0.75rem;"></div>
 
                     <!-- Akordion Item 1 & 2: KTP Pemohon & NPWP Pemohon (vertikal progresif) -->
-                    <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div class="form-primary-identity-docs" style="display:flex; flex-direction:column; gap:12px;">
                         <!-- Scanner Card 1: KTP Pemohon -->
                         <div class="scanner-card" id="accWrapKtp" style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:12px; display:flex; flex-direction:column; box-sizing:border-box;">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; min-height:24px;">
@@ -4477,10 +4673,15 @@
                             </div>
                             <div class="form-group full" id="groupPemohonAlamat">
                                 <label class="form-label" for="pemohon_alamat" id="labelPemohonAlamat">
-                                    Alamat Domisili KTP di Batam
+                                    Alamat Domisili Sesuai KTP
                                     <span class="tag-auto" id="tagAlamatAuto" style="display:none;">Terisi Otomatis - Ketik Untuk Perbaiki</span>
                                 </label>
-                                <textarea id="pemohon_alamat" class="form-input" rows="3" placeholder="Alamat lengkap tempat tinggal di Batam" oninput="syncValues()" style="resize:vertical; min-height:64px; line-height:1.45;"></textarea>
+                                <textarea id="pemohon_alamat" class="form-input" rows="2" placeholder="Alamat yang tercantum di KTP" oninput="syncValues()" style="resize:vertical; min-height:64px; line-height:1.45;"></textarea>
+                            </div>
+
+                            <div class="form-group full" id="groupAlamatNpwp">
+                                <label class="form-label" for="pemohon_alamat_npwp">Alamat Sesuai NPWP</label>
+                                <textarea id="pemohon_alamat_npwp" class="form-input" rows="2" placeholder="Alamat yang tercantum di NPWP" oninput="syncValues()"></textarea>
                             </div>
                         </div>
 
@@ -4523,7 +4724,7 @@
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                         <div id="cardBpkbSendiri" onclick="switchOwnershipDocType('bpkb')" style="cursor:pointer; border:2px solid #005FAC; background:#F0F7FF; border-radius:8px; padding:12px; transition:all 0.15s ease;">
                             <div style="display:flex; align-items:center; gap:8px;">
-                                <input type="radio" name="optOwnershipDoc" id="optDocBpkb" value="bpkb" checked style="accent-color:#005FAC; cursor:pointer;">
+                                <input type="radio" name="optOwnershipDoc" onchange="switchOwnershipDocType(this.value)" id="optDocBpkb" value="bpkb" checked style="accent-color:#005FAC; cursor:pointer;">
                                 <div>
                                     <div style="font-weight:800; font-size:0.84rem; color:#0F172A;">BPKB Milik Sendiri</div>
                                     <div style="font-size:0.68rem; color:#64748B;">Kendaraan lunas, BPKB di tangan Pemohon</div>
@@ -4532,7 +4733,7 @@
                         </div>
                         <div id="cardBpkbLeasing" onclick="switchOwnershipDocType('leasing')" style="cursor:pointer; border:1.5px solid #CBD5E1; background:#FFFFFF; border-radius:8px; padding:12px; transition:all 0.15s ease;">
                             <div style="display:flex; align-items:center; gap:8px;">
-                                <input type="radio" name="optOwnershipDoc" id="optDocLeasing" value="leasing" style="accent-color:#005FAC; cursor:pointer;">
+                                <input type="radio" name="optOwnershipDoc" onchange="switchOwnershipDocType(this.value)" id="optDocLeasing" value="leasing" style="accent-color:#005FAC; cursor:pointer;">
                                 <div>
                                     <div style="font-weight:800; font-size:0.84rem; color:#0F172A;">BPKB di Leasing/Bank</div>
                                     <div style="font-size:0.68rem; color:#64748B;">Kendaraan masih kredit / Belum Lunas</div>
@@ -4643,9 +4844,9 @@
                                 </div>
                                 <input type="file" id="fileSuratLeasingInput" accept="image/*,application/pdf,.pdf" style="display:none;" onchange="onSupportingDocSelected(event, 'suratLeasing')">
                             </div>
-                            <!-- Fotokopi Perjanjian Kredit/Fidusia -->
+                            <!-- Salinan/hasil pindai Perjanjian Kredit/Fidusia -->
                             <div style="background:#FFFFFF; border:1px solid #FCD34D; border-radius:8px; padding:10px;">
-                                <div style="font-size:0.73rem; font-weight:700; color:#92400E; margin-bottom:6px;">2. Fotokopi Perjanjian Kredit/Fidusia</div>
+                                <div style="font-size:0.73rem; font-weight:700; color:#92400E; margin-bottom:6px;">2. Salinan/hasil pindai Perjanjian Kredit/Fidusia</div>
                                 <div class="preview-box" id="previewPerjanjianKreditBox" onclick="document.getElementById('filePerjanjianKreditInput').click()" style="aspect-ratio:1.58/1; margin-bottom:4px; cursor:pointer; background:#F8FAFC; border:1.5px dashed #CBD5E1; border-radius:6px; display:flex; align-items:center; justify-content:center;">
                                     <div id="phPerjanjianKredit" style="font-size:0.68rem; color:#64748B; text-align:center; padding:4px;">
                                         📷 Klik unggah Perjanjian Kredit
@@ -4763,7 +4964,6 @@
                             </div>
                         </div>
                     </div>
-                    </div>
                 </div>
 
                 <!-- SISI KANAN: Pengingat Komparasi Live BPKB vs Patokan KTP & Form Data BPKB -->
@@ -4789,10 +4989,14 @@
                         <div class="form-grid" style="margin-bottom:10px;">
                             <div class="form-group full">
                                 <label class="form-label" for="kbm_nobpkb">
-                                    Nomor BPKB / Surat Leasing
+                                    Nomor BPKB
                                     <span class="tag-auto" id="tagBpkbAuto" style="display:none;">Terisi Otomatis - Ketik Untuk Perbaiki</span>
                                 </label>
-                                <input type="text" id="kbm_nobpkb" class="form-input mono" placeholder="Nomor BPKB atau Surat Leasing" oninput="syncValues()">
+                                <input type="text" id="kbm_nobpkb" class="form-input mono" placeholder="Nomor BPKB" oninput="syncValues()">
+                            </div>
+                            <div class="form-group" id="groupNomorSuratLeasing" hidden>
+                                <label class="form-label" for="kbm_nomor_surat_leasing">Nomor Surat Keterangan Leasing</label>
+                                <input type="text" id="kbm_nomor_surat_leasing" class="form-input mono" oninput="syncValues()">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="kbm_nopol">
@@ -5071,8 +5275,8 @@
                 <span class="pabean-badge-ok" style="font-size:0.72rem;">Tahap 4 dari 4</span>
             </div>
 
-            <!-- 4 Kartu Grid Berdampingan (2 Kolom di Desktop) Sesuai Mockup -->
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:14px; margin-bottom:14px;">
+            <!-- Kartu unggah berkas pendukung -->
+            <div class="form-support-docs" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; margin-bottom:10px;">
                 
                 <!-- KARTU 1: SIM PENGEMUDI -->
                 <div id="accCardSim" data-acc-key="sim" style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:12px; display:flex; flex-direction:column; justify-content:space-between; box-sizing:border-box;">
@@ -5125,27 +5329,18 @@
                     </div>
                 </div>
 
-                <!-- KARTU 3: FOTO NOMOR RANGKA & NOMOR MESIN (OPSIONAL) -->
-                <div id="accCardFotoRangkaMesin" data-acc-key="fotoRangkaMesin" style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:12px; display:flex; flex-direction:column; justify-content:space-between; box-sizing:border-box;">
-                    <div>
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                            <div style="font-weight:800; font-size:0.84rem; color:#0F172A; display:flex; align-items:center; gap:6px;">
-                                <svg class="flat-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                                Foto Nomor Rangka &amp; Nomor Mesin
-                            </div>
-                            <span id="badgeFotoRangkaMesinStatus" style="font-size:0.68rem; font-weight:700; padding:2px 8px; border-radius:10px; background:#FEF3C7; color:#92400E;">Belum (Opsional)</span>
-                        </div>
-                        <div style="font-size:0.68rem; color:#64748B; line-height:1.35; margin-bottom:8px;">
-                            Foto biasa Nomor Rangka &amp; Nomor Mesin kendaraan (bagian dari berkas legalitas kendaraan). Opsional di tahap ini — akan dicocokkan kembali oleh Petugas Pemeriksa Fisik saat pemeriksaan kendaraan.
-                        </div>
+                <div id="accCardFotoRangkaMesin" data-acc-key="fotoRangkaMesin" class="scanner-card">
+                    <div class="form-required-photo-heading"><svg class="flat-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg> Foto Nomor Rangka &amp; Nomor Mesin</div>
+                    <div class="form-required-photo-pair">
+                        <button type="button" class="preview-box form-photo-required" onclick="triggerSingleCarPhoto(4)">
+                            <span id="phRangka">Foto Nomor Rangka · Wajib</span>
+                            <img id="imgPhRangka" src="" alt="Foto Nomor Rangka" style="display:none">
+                        </button>
+                        <button type="button" class="preview-box form-photo-required" onclick="triggerSingleCarPhoto(5)">
+                            <span id="phMesin">Foto Nomor Mesin · Wajib</span>
+                            <img id="imgPhMesin" src="" alt="Foto Nomor Mesin" style="display:none">
+                        </button>
                     </div>
-                    <div class="preview-box" id="previewFotoRangkaMesinBox" onclick="document.getElementById('fileFotoRangkaMesinInput').click()" style="aspect-ratio:2.6/1; width:100%; cursor:pointer; background:#F8FAFC; border:1.5px dashed #CBD5E1; border-radius:8px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
-                        <div id="phFotoRangkaMesin" style="font-size:0.72rem; color:#64748B; text-align:center;">
-                            📷 Foto Nomor Rangka &amp; Nomor Mesin (opsional di tahap ini)
-                        </div>
-                        <img decoding="async" id="imgFotoRangkaMesinPreview" src="" alt="Foto Nomor Rangka &amp; Mesin" style="display:none; max-width:100%; max-height:100%; object-fit:contain;">
-                    </div>
-                    <input type="file" id="fileFotoRangkaMesinInput" accept="image/*,application/pdf" style="display:none;" onchange="handleFotoRangkaMesinUpload(event)">
                 </div>
 
                 <!-- KARTU 4: SURAT PERNYATAAN KOMITMEN -->
@@ -5194,16 +5389,17 @@
                         <input type="text" id="rute_tujuan" class="form-input" placeholder="Contoh: Pelabuhan Sei Pakning / Buton" oninput="syncValues()">
                     </div>
                     <div class="form-group">
-                        <label class="form-label" for="tgl_keluar">Tanggal Keluar Batam</label>
+                        <label class="form-label" for="tgl_keluar">Estimasi Tanggal Keluar dari Batam</label>
                         <input type="date" id="tgl_keluar" class="form-input" oninput="syncValues()">
                     </div>
                     <div class="form-group">
-                        <label class="form-label" for="tgl_kembali">Tanggal Wajib Kembali (Maks 45 Hari)</label>
-                        <input type="date" id="tgl_kembali" class="form-input" oninput="syncValues()">
+                        <label class="form-label" for="jumlah_hari">Jumlah Hari yang Diajukan (Maks 45 Hari)</label>
+                        <input type="number" id="jumlah_hari" class="form-input" min="1" max="45" step="1" inputmode="numeric" required oninput="syncValues()">
+                        <input type="hidden" id="tgl_kembali">
                     </div>
                     <div class="form-group full" style="grid-column: 1 / -1;">
                         <label class="form-label" for="keperluan">Keperluan Pengeluaran Sementara</label>
-                        <input type="text" id="keperluan" class="form-input" placeholder="Contoh: Mudik dan Libur Hari Raya Idul Fitri ke Sumatera Barat" oninput="syncValues()">
+                        <input type="text" id="keperluan" class="form-input" value="Kegiatan Sosial" readonly>
                     </div>
                 </div>
             </div>
@@ -5217,8 +5413,8 @@
                     <div id="kelengkapanProgressBar" style="width:0%; height:100%; background:#10B981; border-radius:5px; transition:width 0.3s ease;"></div>
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; flex-wrap:gap; gap:6px;">
-                    <span id="kelengkapanProgressCount" style="color:#0F172A; font-weight:700;">0 dari 8 dokumen lengkap</span>
-                    <span id="kelengkapanProgressSub" style="color:#B45309; font-weight:700;">8 dokumen belum lengkap</span>
+                    <span id="kelengkapanProgressCount" style="color:#0F172A; font-weight:700;">0 dari 10 dokumen lengkap</span>
+                    <span id="kelengkapanProgressSub" style="color:#B45309; font-weight:700;">10 dokumen belum lengkap</span>
                 </div>
             </div>
 
@@ -5354,12 +5550,12 @@
         </div>
     </div>
 
-    <!-- ================= POPUP NOTIFIKASI: DOKUMEN HITAM PUTIH / FOTOKOPI ================= -->
+    <!-- ================= POPUP NOTIFIKASI: DOKUMEN HITAM PUTIH / Salinan/hasil pindai ================= -->
     <div class="notif-popup-overlay" id="colorRejectionModal">
         <div class="notif-popup-card">
             <button type="button" class="notif-popup-close" onclick="closeColorRejectionModal()" title="Tutup">&times;</button>
             <h3 class="notif-popup-title is-danger">Dokumen Harus Berwarna</h3>
-            <p class="notif-popup-desc">Dokumen terdeteksi hitam-putih atau fotokopi.</p>
+            <p class="notif-popup-desc">Dokumen terdeteksi hitam-putih atau salinan/hasil pindai.</p>
             <div class="notif-popup-detail">
                 <div style="margin-bottom:4px; color:#334155;">Dokumen: <strong id="colorRejectionDocName" style="color:#B91C1C;">-</strong></div>
                 <div style="font-size:0.74rem; color:#64748B;">Sesuai regulasi kepabeanan, seluruh berkas wajib berupa <strong>dokumen asli berwarna</strong>.</div>
@@ -5939,7 +6135,7 @@
                             <div class="mono" style="font-size:0.74rem; font-weight:700;" id="dNoStnk">-</div>
                         </div>
                         <div>
-                            <div style="color:var(--text-muted); font-size:0.70rem;">Nomor BPKB / Surat Leasing</div>
+                            <div style="color:var(--text-muted); font-size:0.70rem;">Nomor BPKB</div>
                             <div class="mono" style="font-size:0.74rem; font-weight:700;" id="dNoBpkb">-</div>
                         </div>
                         <div style="grid-column: span 2;">
@@ -6232,6 +6428,7 @@
             if (firstInvalidFieldId) {
                 const el = document.getElementById(firstInvalidFieldId);
                 if (el) {
+                    renderApplicantFormPanel(currentPage, el);
                     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     setTimeout(() => el.focus(), 300);
                 }
@@ -6652,11 +6849,12 @@
             }
         }
 
-        function submitOnboardingStep2() {
+        function submitOnboardingStep2(skipGuide = false) {
             if (!onboardingState.kepemilikan) return;
             const s2 = document.getElementById('onboardingStep2');
             const dg = document.getElementById('onboardingDocGuide');
             if (s2) s2.style.display = 'none';
+            if (skipGuide) { proceedFromDocGuideToForm(); return; }
             renderDocGuideTable();
             if (dg) {
                 dg.style.display = 'block';
@@ -6697,7 +6895,7 @@
                 },
                 {
                     nama: 'BPKB / Surat Leasing',
-                    ket: 'BPKB Asli atau Surat Keterangan / Rekomendasi Resmi Asli dari Leasing / Bank',
+                    ket: 'BPKB asli. Jika masih di leasing, siapkan surat keterangan dari leasing dan salinan/hasil pindai perjanjian kredit.',
                     sifat: 'Wajib Universal'
                 },
                 {
@@ -6710,11 +6908,16 @@
                     ket: '6 Sudut: Tampak Depan, Belakang, Kanan, Kiri, Foto No. Rangka, Foto No. Mesin',
                     sifat: 'Wajib Universal'
                 }
+                ,{
+                    nama: 'Surat Pernyataan Komitmen',
+                    ket: 'Siapkan surat pernyataan bermeterai untuk diunggah pada tahap berkas pendukung.',
+                    sifat: 'Wajib Universal'
+                }
             ];
 
             if (onboardingState.pengurusan === 'kuasa') {
                 items.push({
-                    nama: 'KTP Penerima Kuasa (Wakil)',
+                    nama: 'KTP Kuasa Pemohon',
                     ket: 'KTP Asli milik Anda sendiri yang sedang login (NIK harus cocok 100% dengan akun login)',
                     sifat: 'Khusus Kuasa'
                 });
@@ -6726,8 +6929,8 @@
                     });
                 } else {
                     items.push({
-                        nama: 'Surat Kuasa Khusus',
-                        ket: 'Surat Kuasa Khusus bermeterai Rp 10.000 (menyebutkan spesifik unit kendaraan & rute)',
+                        nama: 'Surat Kuasa',
+                        ket: 'Surat Kuasa bermeterai Rp 10.000 (menyebutkan spesifik unit kendaraan & rute)',
                         sifat: 'Bukan Keluarga'
                     });
                 }
@@ -6736,7 +6939,7 @@
             if (onboardingState.kepemilikan === 'milik_sendiri' && onboardingState.balikNama === 'ya') {
                 items.push({
                     nama: 'Bukti Peralihan Hak',
-                    ket: 'Kwitansi/Bukti Jual Beli bermeterai Rp 10.000 (+ Fotokopi KTP Pemilik lama sesuai BPKB/STNK)',
+                    ket: 'Kwitansi/Bukti Jual Beli bermeterai Rp 10.000 (+ Salinan/hasil pindai KTP Pemilik lama sesuai BPKB/STNK)',
                     sifat: 'Belum Balik Nama'
                 });
             } else if (onboardingState.kepemilikan === 'sewa') {
@@ -6771,12 +6974,38 @@
             });
             tbody.innerHTML = rowsHtml;
 
+            const compactNotes = {
+                'Bukti Peralihan Hak': 'Kwitansi/Bukti Jual Beli bermeterai + KTP penjual',
+                'Surat Kuasa & Dokumen Keluarga': 'Bermeterai + KK atau Buku Nikah',
+                'Surat Kuasa': 'Bermeterai, mencantumkan kendaraan dan rute',
+                'Surat Perjanjian Sewa': 'Bermeterai',
+                'Surat Pernyataan Komitmen': 'Bermeterai',
+                'SIM Pengemudi': 'Masih berlaku',
+                'BPKB / Surat Leasing': 'Leasing: surat keterangan + salinan/hasil pindai perjanjian kredit',
+                'Foto Fisik Kendaraan': '4 sisi + foto nomor rangka dan nomor mesin (terpisah)'
+            };
+            const checklist = document.getElementById('docGuideCompact');
+            document.getElementById('docGuideCompactCount').textContent = items.length + ' berkas perlu disiapkan';
+            checklist.replaceChildren(...items.map(({ nama }) => {
+                const item = document.createElement('li');
+                const label = document.createElement('strong');
+                label.textContent = nama;
+                item.append(label);
+                if (compactNotes[nama]) {
+                    const note = document.createElement('span');
+                    note.textContent = compactNotes[nama];
+                    item.append(note);
+                }
+                return item;
+            }));
+
             if (subTitle) {
                 const textPengurusan = onboardingState.pengurusan === 'sendiri' ? 'Diurus Sendiri Secara Langsung' : `Dikuasakan (${onboardingState.kuasaTipe === 'keluarga_inti' ? 'Keluarga Inti' : 'Bukan Keluarga'})`;
                 const textKepemilikan = onboardingState.kepemilikan === 'milik_sendiri' ? `Milik Sendiri (${onboardingState.balikNama === 'ya' ? 'Belum Balik Nama' : 'Sudah Balik Nama'})` : 'Sewa / Rental';
                 subTitle.innerHTML = `Status Anda: <strong>${textPengurusan}</strong> • Kepemilikan: <strong>${textKepemilikan}</strong>. Total <strong>${items.length} berkas</strong> wajib disiapkan:`;
             }
         }
+
 
         function proceedFromDocGuideToForm() {
             onboardingCompleted = true;
@@ -6825,7 +7054,7 @@
                 if (lblSuratKuasaSub) {
                     lblSuratKuasaSub.innerText = (onboardingState.kuasaTipe === 'keluarga_inti')
                         ? 'Surat Kuasa Bermeterai Rp 10.000 + Wajib Lampirkan KK / Buku Nikah'
-                        : 'Surat Kuasa Khusus Bermeterai Rp 10.000 (Menyebutkan Unit & Rute)';
+                        : 'Surat Kuasa Bermeterai Rp 10.000 (Menyebutkan Unit & Rute)';
                 }
             } else {
                 if (accWakil) accWakil.style.display = 'none';
@@ -6888,12 +7117,124 @@
             }
         }
 
+        // Keep production controls in place. On small screens, show related controls together.
+        let formPanelIndex = 0;
+        const formPanelControls = new Map();
+
+        function applicantFormPanels(page) {
+            const byId = id => document.getElementById(id);
+            const stage = byId('page-' + page);
+            const compact = window.matchMedia('(max-width: 900px)').matches;
+            if (!stage) return [];
+            const split = stage.querySelector('.split-screen-grid');
+            if (page === 1) {
+                const docs = byId('accWrapKtp').parentElement;
+                const panels = [];
+                if (onboardingState.pengurusan === 'kuasa') panels.push([byId('accItemWakil'), byId('suratKuasaCrossCheckBanner')]);
+                const fields = byId('groupPemohonNik').closest('.form-grid');
+                const actions = split.querySelector('.nav-actions');
+                if (compact && innerWidth <= 370) panels.push([byId('accWrapKtp')], [byId('accWrapNpwp')], [fields, actions]);
+                else if (compact) panels.push([docs], [fields, actions]);
+                else panels.push([docs, fields, actions]);
+                return panels;
+            }
+            if (page === 2) {
+                const docType = byId('cardBpkbSendiri').parentElement;
+                const bpkb = byId('accWrapBpkb');
+                const fields = byId('kbm_nobpkb').closest('.form-grid');
+                const panels = compact ? [[docType], [bpkb]] : [[docType, bpkb, fields, stage.querySelector('.nav-actions')]];
+
+                if (currentOwnershipDocType === 'leasing') panels.push([byId('leasingDocExtraBox')]);
+                if (onboardingState.kepemilikan === 'sewa' || onboardingState.balikNama === 'ya') {
+                    panels.push([byId('subSectionJualBeli').parentElement]);
+                }
+                if (compact || panels.length > 1) {
+                    const first = panels[0];
+                    if (!compact) first.splice(2);
+                    panels.push([fields, stage.querySelector('.nav-actions')]);
+                }
+                return panels;
+            }
+            if (page === 3) {
+                const stnk = byId('accWrapStnk');
+                const fields = byId('kbm_nostnk').closest('.form-grid');
+                const actions = split.querySelector('.nav-actions');
+                return compact ? [[stnk], [fields, actions]] : [[stnk, fields, actions]];
+            }
+            const docs = [...byId('accCardSim').parentElement.children];
+            const route = byId('rute_tujuan').closest('.form-grid').parentElement;
+            const review = [...stage.children].filter(node => node !== stage.firstElementChild && node !== docs[0].parentElement && node !== route && !node.classList.contains('form-panel-nav'));
+            return compact
+                ? [docs.slice(0, 2), docs.slice(2, 3), docs.slice(3), [route], review]
+                : [docs, [route], review];
+        }
+
+        function renderApplicantFormPanel(page = currentPage, target = null) {
+            const stage = document.getElementById('page-' + page);
+            if (!stage) return;
+            stage.querySelectorAll('.form-panel-hidden').forEach(node => node.classList.remove('form-panel-hidden'));
+            const panels = applicantFormPanels(page);
+            let nav = formPanelControls.get(page);
+            if (!panels.length) return;
+
+            if (target) {
+                const match = panels.findIndex(panel => panel.some(node => node.contains(target)));
+                if (match >= 0) formPanelIndex = match;
+            }
+            formPanelIndex = Math.min(formPanelIndex, panels.length - 1);
+            const active = panels[formPanelIndex];
+            const split = stage.querySelector('.split-screen-grid');
+            function filterPanel(parent) {
+                for (const node of parent.children) {
+                    if (node === nav || node.classList.contains('page-header')) continue;
+                    if (active.includes(node)) continue;
+                    if (active.some(item => node.contains(item))) filterPanel(node);
+                    else node.classList.add('form-panel-hidden');
+                }
+            }
+            filterPanel(stage);
+            if (split) split.classList.toggle('form-panel-single-column', window.matchMedia('(max-width: 900px)').matches);
+            if (!nav) {
+                nav = document.createElement('div');
+                nav.className = 'form-panel-nav';
+                nav.innerHTML = '<button type="button" class="btn btn-secondary">◂ Kembali</button><button type="button" class="btn btn-secondary form-panel-position" aria-label="Tampilkan pilihan tahap" aria-expanded="false"></button><button type="button" class="btn btn-primary">Lanjut ➔</button>';
+                nav.firstElementChild.onclick = () => moveApplicantFormPanel(-1);
+                nav.children[1].onclick = () => {
+                    const wizard = document.querySelector('.form-wizard-stages');
+                    const open = wizard.classList.toggle('form-wizard-expanded');
+                    nav.children[1].setAttribute('aria-expanded', String(open));
+                };
+                nav.lastElementChild.onclick = () => moveApplicantFormPanel(1);
+                stage.append(nav);
+                formPanelControls.set(page, nav);
+            }
+            nav.hidden = false;
+            nav.firstElementChild.disabled = formPanelIndex === 0;
+            nav.children[1].textContent = `${formPanelIndex + 1} / ${panels.length}`;
+            nav.children[1].setAttribute('aria-expanded', String(!!document.querySelector('.form-wizard-expanded')));
+            nav.lastElementChild.hidden = formPanelIndex === panels.length - 1;
+        }
+
+        function moveApplicantFormPanel(direction) {
+            formPanelIndex += direction;
+            renderApplicantFormPanel();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        window.addEventListener('resize', () => {
+            document.querySelectorAll('.form-panel-single-column').forEach(node => node.classList.remove('form-panel-single-column'));
+            renderApplicantFormPanel();
+        });
+
         function setStepActive(pageNum) {
+            formPanelIndex = 0;
+            document.querySelector('.form-wizard-stages')?.classList.remove('form-wizard-expanded');
             currentPage = pageNum;
             for (let i = 1; i <= 4; i++) {
                 const pageEl = document.getElementById('page-' + i);
                 if (pageEl) pageEl.classList.toggle('active', i === pageNum);
             }
+            renderApplicantFormPanel(pageNum);
             updateWizardNav(pageNum);
             updateAnchorBanner(pageNum);
             if (pageNum === 2) updateBpkbComparison();
@@ -6986,13 +7327,37 @@
                 checkField('pemohon_nama', 'Nama Lengkap Pemohon Sesuai KTP');
                 checkField('pemohon_npwp', 'Nomor Pokok Wajib Pajak (NPWP 15/16 Digit)');
                 checkField('pemohon_telp', 'Nomor WhatsApp / HP Aktif Pemohon');
-                checkField('pemohon_alamat', 'Alamat Domisili KTP di Batam');
+                checkField('pemohon_alamat', 'Alamat Domisili Sesuai KTP');
+                checkField('pemohon_alamat_npwp', 'Alamat Sesuai NPWP');
+                if (onboardingState.pengurusan === 'kuasa') {
+                    for (const [img, target, label] of [
+                        ['imgKtpWakilPreview', 'previewKtpWakilBox', 'Unggah KTP Kuasa Pemohon'],
+                        ['imgSuratKuasaPreview', 'previewSuratKuasaBox', 'Unggah Surat Kuasa']
+                    ]) {
+                        if (!accGetImg(img)) {
+                            missing.push(label);
+                            if (!firstId) firstId = target;
+                        }
+                    }
+                }
 
                 return { isValid: missing.length === 0, missing, firstId, stepTitle: 'Tahap 1: Identitas & KTP/NPWP' };
             }
 
             if (stepNum === 2) {
-                checkField('kbm_nobpkb', 'Nomor BPKB / Surat Leasing');
+                checkField('kbm_nobpkb', 'Nomor BPKB');
+                if (currentOwnershipDocType === 'leasing') {
+                    checkField('kbm_nomor_surat_leasing', 'Nomor Surat Keterangan Leasing');
+                    for (const [id, label] of [
+                        ['imgOwnershipPreview', 'Unggah Surat Keterangan Leasing'],
+                        ['imgPerjanjianKreditPreview', 'Unggah salinan/hasil pindai perjanjian kredit']
+                    ]) {
+                        if (!accGetImg(id)) {
+                            missing.push(label);
+                            if (!firstId) firstId = id === 'imgOwnershipPreview' ? 'previewOwnershipBox' : 'previewPerjanjianKreditBox';
+                        }
+                    }
+                }
                 checkField('kbm_nopol', 'Nomor Polisi / Plat Kendaraan (BP)');
                 checkField('kbm_norangka', 'Nomor Rangka Kendaraan (VIN)');
                 checkField('kbm_nomesin', 'Nomor Mesin Kendaraan');
@@ -7016,7 +7381,7 @@
                     }
                 } else if (currentStatusKepemilikan === 'kuasa') {
                     if (!supportingDocsUploaded.suratKuasa) {
-                        missing.push('Unggah Surat Kuasa Khusus Bermeterai Rp 10.000 (IK Bagian 10.b.4 & 10.g.2)');
+                        missing.push('Unggah Surat Kuasa Bermeterai Rp 10.000 (IK Bagian 10.b.4 & 10.g.2)');
                         if (!firstId) firstId = 'fileSuratKuasaInput';
                     }
                 }
@@ -7034,7 +7399,17 @@
             if (stepNum === 4) {
                 checkField('rute_tujuan', 'Pelabuhan / Kota Tujuan Pengeluaran');
                 checkField('tgl_keluar', 'Tanggal Keluar dari Kawasan Bebas Batam');
-                checkField('tgl_kembali', 'Tanggal Masuk Kembali ke Batam');
+                const duration = document.getElementById('jumlah_hari');
+                if (!duration.validity.valid) {
+                    missing.push('Jumlah Hari yang Diajukan harus antara 1 dan 45 hari');
+                    if (!firstId) firstId = duration.id;
+                }
+                for (const [id, label] of [['imgPhRangka', 'Foto Nomor Rangka'], ['imgPhMesin', 'Foto Nomor Mesin']]) {
+                    if (!accGetImg(id)) {
+                        missing.push('Unggah ' + label);
+                        if (!firstId) firstId = 'accCardFotoRangkaMesin';
+                    }
+                }
                 checkField('keperluan', 'Keperluan / Tujuan Pengeluaran Sementara');
                 return { isValid: missing.length === 0, missing, firstId, stepTitle: 'Tahap 4: Rute & Foto Kendaraan' };
             }
@@ -7089,8 +7464,10 @@
         let ownershipExtraPages = {}; // { ownership_2: dataUrl, ownership_3: dataUrl, ownership_leasing_1: dataUrl, ... }
         let leasingExtraSlotCount = 0;
 
-        function switchOwnershipDocType(type) {
+        function switchOwnershipDocType(type, restoring = false) {
+            const changed = currentOwnershipDocType !== type;
             currentOwnershipDocType = type;
+            document.getElementById('groupNomorSuratLeasing').hidden = type !== 'leasing';
             const desc = document.getElementById('descOwnershipDoc');
             const lblSlot = document.getElementById('labelOwnershipPreviewSlot');
             const lblHal1 = document.getElementById('lblUploadOwnershipHal1');
@@ -7126,7 +7503,13 @@
             if (lblHal1) lblHal1.innerText = (type === 'bpkb') ? 'Unggah BPKB (Hal. 1)' : 'Unggah Surat Leasing (Lembar 1)';
             if (bpkbExtra) bpkbExtra.style.display = (type === 'bpkb') ? 'grid' : 'none';
             if (leasingExtra) leasingExtra.style.display = (type === 'leasing') ? 'block' : 'none';
-            resetOwnershipExtraPages();
+            if (changed && !restoring) {
+                removeUploadedDoc('ownership');
+                document.getElementById('kbm_nomor_surat_leasing').value = '';
+                scheduleAutosave();
+            }
+            if (typeof updateKelengkapanProgress === 'function') updateKelengkapanProgress();
+            if (currentPage === 2) renderApplicantFormPanel();
         }
 
         // Bersihkan seluruh halaman tambahan BPKB/Leasing (dipanggil saat ganti mode BPKB<->Leasing)
@@ -7238,7 +7621,7 @@
                 document.getElementById('colorRejectionDocName').innerText = docName || 'Dokumen';
                 modal.style.display = 'flex';
             } else {
-                showAppAlert('⚠️ BERKAS DITOLAK: ' + (docName || 'Dokumen') + ' Terdeteksi Hitam Putih / Fotokopi Non-Warna.\n\nSesuai SOP Pelayanan Pengeluaran Sementara KBM KPU BC Batam, seluruh berkas (KTP, NPWP, BPKB/Surat Leasing, STNK) WAJIB berupa DOKUMEN ASLI BERWARNA.\n\nSilakan ambil foto dokumen asli menggunakan kamera atau unggah berkas berwarna.', 'error');
+                showAppAlert('⚠️ BERKAS DITOLAK: ' + (docName || 'Dokumen') + ' Terdeteksi Hitam Putih / Salinan/hasil pindai Non-Warna.\n\nSesuai SOP Pelayanan Pengeluaran Sementara KBM KPU BC Batam, seluruh berkas (KTP, NPWP, BPKB/Surat Leasing, STNK) WAJIB berupa DOKUMEN ASLI BERWARNA.\n\nSilakan ambil foto dokumen asli menggunakan kamera atau unggah berkas berwarna.', 'error');
             }
         }
 
@@ -7597,7 +7980,6 @@
                 return 'ownership_leasing_' + idx;
             }
             if (id === 'previewSimBox') return 'sim';
-            if (id === 'previewFotoRangkaMesinBox') return 'fotoRangkaMesin';
             if (id === 'previewBermeteraiBox') return 'pernyataan';
             if (id.startsWith('preview') && id.endsWith('Box')) {
                 const base = id.replace('preview', '').replace('Box', '');
@@ -8365,7 +8747,7 @@
 
             const docLabels = {
                 'ktp': 'KTP Pemohon',
-                'ktpWakil': 'KTP Penerima Kuasa (Wakil)',
+                'ktpWakil': 'KTP Kuasa Pemohon',
                 'npwp': 'Kartu NPWP',
                 'ownership': (currentOwnershipDocType === 'bpkb' ? 'BPKB Hal. 1' : 'Surat Keterangan Leasing/Bank Lembar 1'),
                 'ownership_2': (currentOwnershipDocType === 'bpkb' ? 'BPKB Hal. 2' : 'Surat Keterangan Leasing/Bank Lembar 2'),
@@ -8736,7 +9118,7 @@
                 if (el.type === 'checkbox' || el.type === 'radio') {
                     el.checked = el.defaultChecked;
                 } else {
-                    el.value = '';
+                    el.value = el.id === 'keperluan' ? 'Kegiatan Sosial' : '';
                 }
                 el.classList.remove('filled');
             });
@@ -8838,6 +9220,11 @@
             };
             uploadedKtpWakilDataUrl = '';
             uploadedSuratKuasaDataUrl = '';
+            const creditPreview = document.getElementById('imgPerjanjianKreditPreview');
+            creditPreview.removeAttribute('src');
+            creditPreview.style.display = 'none';
+            document.getElementById('phPerjanjianKredit').textContent = '📷 Klik unggah Perjanjian Kredit';
+            switchOwnershipDocType('bpkb', true);
 
             const s1 = document.getElementById('onboardingStep1');
             const s2 = document.getElementById('onboardingStep2');
@@ -8988,13 +9375,6 @@
                 const badge = document.getElementById('badgeSimStatus');
                 if (badge) { badge.innerText = 'Belum'; badge.style.background = '#FEF3C7'; badge.style.color = '#92400E'; }
                 updateKelengkapanProgress();
-            } else if (target === 'fotoRangkaMesin') {
-                const img = document.getElementById('imgFotoRangkaMesinPreview');
-                if (img) { img.src = ''; img.removeAttribute('src'); img.style.display = 'none'; }
-                const ph = document.getElementById('phFotoRangkaMesin');
-                if (ph) ph.style.display = 'block';
-                const badge = document.getElementById('badgeFotoRangkaMesinStatus');
-                if (badge) { badge.innerText = 'Belum (Opsional)'; badge.style.background = '#FEF3C7'; badge.style.color = '#92400E'; }
             } else if (target === 'pernyataan') {
                 uploadedBermeteraiDataUrl = null;
                 uploadedBermeteraiFileName = '';
@@ -9238,13 +9618,13 @@
         // aktif terbuka lebar, dan berkas berikutnya otomatis terbuka begitu berkas saat ini
         // selesai diunggah & dibaca OCR (dipicu ulang lewat renderProgressiveAccordion()).
         const ACC_CONFIG = {
+            wakil:      { page: 1, container: 'accItemWakil',      title: 'Berkas Kuasa Pemohon', kuasaOnly: true },
             ktp:        { page: 1, container: 'accWrapKtp',        title: 'KTP Pemohon (Pemilik Kendaraan / Pemberi Kuasa)' },
             npwp:       { page: 1, container: 'accWrapNpwp',       title: 'NPWP Pemohon' },
-            wakil:      { page: 1, container: 'accItemWakil',      title: 'Berkas Penerima Kuasa (Wakil)', kuasaOnly: true },
             bpkb:       { page: 2, container: 'accWrapBpkb',       title: 'Unggah BPKB / Surat Keterangan Leasing' },
             sim:        { page: 4, container: 'accCardSim',        title: 'SIM Pengemudi' },
             foto:       { page: 4, container: 'accCardFoto',       title: 'Foto Fisik Kendaraan (4 Sisi)' },
-            fotoRangkaMesin: { page: 4, container: 'accCardFotoRangkaMesin', title: 'Foto Nomor Rangka & Nomor Mesin (Opsional)', optional: true },
+            fotoRangkaMesin: { page: 4, container: 'accCardFotoRangkaMesin', title: 'Foto Nomor Rangka & Nomor Mesin' },
             pernyataan: { page: 4, container: 'accCardPernyataan', title: 'Surat Pernyataan Komitmen Bermeterai' }
         };
 
@@ -9257,10 +9637,10 @@
                 case 'ktp':        return accGetImg('imgKtpPreview');
                 case 'npwp':       return accGetImg('imgNpwpPreview');
                 case 'wakil':      return accGetImg('imgKtpWakilPreview') && accGetImg('imgSuratKuasaPreview');
-                case 'bpkb':       return accGetImg('imgOwnershipPreview') || accGetImg('imgSuratLeasingPreview');
+                case 'bpkb':       return accGetImg('imgOwnershipPreview');
                 case 'sim':        return accGetImg('imgSimPreview');
                 case 'foto':       return (typeof carPhotosData !== 'undefined') && [0, 1, 2, 3].filter(i => !!carPhotosData[i]).length === 4;
-                case 'fotoRangkaMesin': return accGetImg('imgFotoRangkaMesinPreview');
+                case 'fotoRangkaMesin': return accGetImg('imgPhRangka') && accGetImg('imgPhMesin');
                 case 'pernyataan': return !!uploadedBermeteraiDataUrl;
             }
             return false;
@@ -9332,45 +9712,24 @@
             Object.keys(pages).forEach(pageStr => {
                 const page = parseInt(pageStr, 10);
                 const keys = pages[page];
-                // Item opsional (non-blocking) dikeluarkan dari rantai kunci berurutan,
-                // supaya tidak menjadi penentu "aktif" untuk item sesudahnya.
-                const gatingKeys = keys.filter(k => !ACC_CONFIG[k].optional);
-                let activeKey = null;
-                for (const k of gatingKeys) {
-                    if (!document.getElementById(ACC_CONFIG[k].container)) continue;
-                    if (!accIsDone(k)) { activeKey = k; break; }
-                }
                 keys.forEach(k => {
                     const el = accInitItem(k);
                     if (!el) return;
                     const done = accIsDone(k);
-                    const optional = !!ACC_CONFIG[k].optional;
-                    const isActive = !optional && (k === activeKey);
-                    const openState = optional ? !done : (isActive && !done);
-                    const lockedState = optional ? false : (!done && !isActive);
-                    const collapsedState = optional ? done : (done && !isActive);
+                    const openState = !done;
+                    const collapsedState = done;
                     el.classList.toggle('done', done);
                     el.classList.toggle('open', openState);
-                    el.classList.toggle('locked', lockedState);
+                    el.classList.remove('locked');
                     el.classList.toggle('collapsed', collapsedState);
                     const summary = el.querySelector('.acc-summary');
                     if (summary) summary.innerText = done ? accSummary(k) : '';
-                    const lockhint = el.querySelector('.acc-lockhint');
-                    if (lockhint) {
-                        if (lockedState) {
-                            const prevIdx = gatingKeys.indexOf(k) - 1;
-                            const prevKey = prevIdx >= 0 ? gatingKeys[prevIdx] : null;
-                            lockhint.innerText = prevKey ? ('🔒 Terkunci — lengkapi "' + ACC_CONFIG[prevKey].title + '" terlebih dahulu.') : '🔒 Terkunci';
-                        } else {
-                            lockhint.innerText = '';
-                        }
-                    }
                 });
             });
         }
 
         const SMART_RESUME_ORDER = [
-            { key: 'ktp', page: 1 }, { key: 'npwp', page: 1 }, { key: 'wakil', page: 1 },
+            { key: 'wakil', page: 1 }, { key: 'ktp', page: 1 }, { key: 'npwp', page: 1 },
             { key: 'bpkb', page: 2 }, { key: 'stnk', page: 3 },
             { key: 'sim', page: 4 }, { key: 'foto', page: 4 }, { key: 'fotoRangkaMesin', page: 4 }, { key: 'pernyataan', page: 4 }
         ];
@@ -9380,7 +9739,7 @@
                 if (item.key === 'wakil' && onboardingState.pengurusan !== 'kuasa') continue;
                 if (ACC_CONFIG[item.key] && ACC_CONFIG[item.key].optional) continue;
                 if (item.key === 'stnk') {
-                    if (!accGetImg('imgStnkPreview')) return item;
+                    if (!accGetImg('imgStnkPreview') || !accGetImg('imgStnk2Preview')) return item;
                     continue;
                 }
                 if (!accIsDone(item.key)) return item;
@@ -9393,6 +9752,10 @@
             if (!first) return;
             if (typeof goToPage === 'function') goToPage(first.page);
             renderProgressiveAccordion();
+            if (first.page === currentPage) {
+                const target = document.getElementById(ACC_CONFIG[first.key]?.container || 'accWrapStnk');
+                if (target) renderApplicantFormPanel(currentPage, target);
+            }
         }
 
         // ================= DRAF FORMULIR TAHAP 2 (AUTOSAVE KE SERVER) =================
@@ -9409,8 +9772,8 @@
             const ids = ['pemohon_nik', 'pemohon_nama', 'pemohon_npwp', 'pemohon_alamat', 'pemohon_telp',
                 'wakil_nama', 'wakil_nik',
                 'kbm_nopol', 'kbm_nostnk', 'kbm_nobpkb', 'kbm_norangka', 'kbm_nomesin', 'kbm_merek',
-                'kbm_tahun', 'kbm_warna', 'kbm_njkb',
-                'rute_tujuan', 'tgl_keluar', 'tgl_kembali', 'keperluan'];
+                'kbm_tahun', 'kbm_warna', 'kbm_njkb', 'pemohon_alamat_npwp', 'kbm_nomor_surat_leasing',
+                'rute_tujuan', 'tgl_keluar', 'tgl_kembali', 'jumlah_hari'];
             const out = {};
             ids.forEach(id => {
                 const el = document.getElementById(id);
@@ -9422,7 +9785,7 @@
         function _collectDraftImagesSnapshot() {
             const imgIds = ['imgKtpPreview', 'imgNpwpPreview', 'imgKtpWakilPreview', 'imgSuratKuasaPreview',
                 'imgStnkPreview', 'imgStnk2Preview',
-                'imgOwnershipPreview', 'imgOwnership2Preview', 'imgOwnership3Preview',
+                'imgOwnershipPreview', 'imgOwnership2Preview', 'imgOwnership3Preview', 'imgPerjanjianKreditPreview',
                 'imgPhDepan', 'imgPhBelakang', 'imgPhKanan', 'imgPhKiri', 'imgPhRangka', 'imgPhMesin'];
             for (let i = 1; i <= 10; i++) {
                 imgIds.push('imgLeasing' + i + 'Preview');
@@ -9450,6 +9813,7 @@
                 const patch = {
                     onboarding_state: onboardingState,
                     fields: _collectDraftFieldsSnapshot(),
+                    ownership_doc_type: currentOwnershipDocType,
                     ocr: docOcrStore,
                     images: _collectDraftImagesSnapshot(),
                     saved_by: {
@@ -9582,6 +9946,7 @@
                             delete draft.fields.pemohon_nik;
                             delete draft.fields.pemohon_npwp;
                             delete draft.fields.pemohon_alamat;
+                            delete draft.fields.pemohon_alamat_npwp;
                         }
                         if (draft.images) {
                             delete draft.images.imgKtpPreview;
@@ -9607,20 +9972,26 @@
                 if (draft.fields) {
                     Object.entries(draft.fields).forEach(([id, val]) => {
                         const el = document.getElementById(id);
-                        if (el && val !== undefined && val !== null && val !== '') {
+                        if (el && id !== 'keperluan' && val !== undefined && val !== null && val !== '') {
                             el.value = val;
                             el.classList.add('filled');
                         }
                     });
                 }
 
+                if (!draft.fields?.jumlah_hari && draft.fields?.tgl_keluar && draft.fields?.tgl_kembali) {
+                    const duration = (Date.parse(draft.fields.tgl_kembali) - Date.parse(draft.fields.tgl_keluar)) / 86400000;
+                    if (Number.isInteger(duration) && duration >= 1 && duration <= 45) document.getElementById('jumlah_hari').value = duration;
+                }
+                switchOwnershipDocType(draft.ownership_doc_type === 'leasing' ? 'leasing' : 'bpkb', true);
                 if (draft.images) {
                     Object.entries(draft.images).forEach(([id, src]) => {
                         const el = document.getElementById(id);
                         if (!el) return;
                         el.src = src;
-                        el.style.display = 'block';
-                        const phId = id.replace('img', 'ph').replace('Preview', '');
+                        el.style.display = id === 'imgPerjanjianKreditPreview' && src.startsWith('data:application/pdf') ? 'none' : 'block';
+                        if (id === 'imgPerjanjianKreditPreview') document.getElementById('phPerjanjianKredit').textContent = 'Salinan/hasil pindai terunggah';
+                        const phId = id === 'imgPerjanjianKreditPreview' && src.startsWith('data:application/pdf') ? '' : id.replace('img', 'ph').replace('Preview', '');
                         const ph = document.getElementById(phId);
                         if (ph) {
                             if (id.startsWith('imgPh')) {
@@ -10797,6 +11168,12 @@
 
         function applyNpwpData(data) {
             isNpwpUploadedAndScanned = true;
+            const address = document.getElementById('pemohon_alamat_npwp');
+            if (data.alamat && !address.value.trim()) {
+                address.value = data.alamat;
+                address.classList.add('filled');
+                address.classList.remove('input-error');
+            }
             checkAndRevealIdentitasSection();
             // Sesuai SOP & regulasi: Nomor NPWP diisi otomatis
             if (data.npwp) {
@@ -10899,6 +11276,21 @@
         function onSupportingDocSelected(event, docType) {
             const file = event.target.files[0];
             if (!file) return;
+
+            if (docType === 'perjanjianKredit') {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = document.getElementById('imgPerjanjianKreditPreview');
+                    const placeholder = document.getElementById('phPerjanjianKredit');
+                    img.src = reader.result;
+                    img.style.display = file.type === 'application/pdf' ? 'none' : 'block';
+                    placeholder.textContent = 'Salinan/hasil pindai terunggah';
+                    updateKelengkapanProgress();
+                    scheduleAutosave();
+                };
+                reader.readAsDataURL(file);
+                return;
+            }
 
             supportingDocsUploaded[docType] = true;
 
@@ -11170,11 +11562,10 @@
 
         function applyLeasingData(data) {
             extractedLeasing = data;
-            if (data.nosurat) {
-                document.getElementById('kbm_nobpkb').value = data.nosurat;
-                document.getElementById('kbm_nobpkb').classList.add('filled');
-                document.getElementById('tagBpkbAuto').innerText = 'Terisi Otomatis - Ketik Untuk Perbaiki';
-                document.getElementById('tagBpkbAuto').style.display = 'inline-flex';
+            const number = document.getElementById('kbm_nomor_surat_leasing');
+            if (data.nosurat && number) {
+                number.value = data.nosurat;
+                number.classList.add('filled');
             }
             reconcileVehicleData();
         }
@@ -11941,7 +12332,11 @@
             const merek = document.getElementById('kbm_merek').value.trim();
             const rute = document.getElementById('rute_tujuan').value.trim();
             const tglKeluar = document.getElementById('tgl_keluar').value;
-            const tglKembali = document.getElementById('tgl_kembali').value;
+            const hari = Number(document.getElementById('jumlah_hari').value);
+            const kembali = document.getElementById('tgl_kembali');
+            kembali.value = tglKeluar && Number.isInteger(hari) && hari >= 1 && hari <= 45
+                ? new Date(Date.parse(tglKeluar) + hari * 86400000).toISOString().slice(0, 10) : '';
+            const tglKembali = kembali.value;
 
             // Rekonstruksi field tersembunyi kbm_tahun_warna dari 2 input terpisah
             // (Tahun Pembuatan + Warna Kendaraan) supaya kode lama yang masih membaca
@@ -12063,9 +12458,9 @@
             const lampiran = [
                 'a. Surat pernyataan komitmen barang kembali ke KPBPB Batam dan pencairan jaminan bermaterai (terlampir);',
                 'b. Foto nomor mesin nomor rangka, kendaraan (tampak depan, belakang, kanan dan kiri);',
-                'c. Fotocopy KTP dan NPWP;',
-                'd. Fotocopy STNK dan SIM;',
-                'e. Fotocopy BPKB/surat keterangan lainnya;'
+                'c. Salinan/hasil pindai KTP dan NPWP;',
+                'd. Salinan/hasil pindai STNK dan SIM;',
+                'e. Salinan/hasil pindai BPKB/surat keterangan lainnya;'
             ];
             doc.setFontSize(9);
             lampiran.forEach(line => {
@@ -12209,6 +12604,12 @@
 
         // Kirim permohonan ke petugas Frontdesk — HANYA setelah dokumen bermeterai asli diunggah
         function submitFinalPermohonan() {
+            syncValues();
+            const route = validateStep(4);
+            if (!route.isValid) {
+                showValidationModal(route.missing, route.firstId, 4, route.stepTitle);
+                return;
+            }
             if (!uploadedBermeteraiDataUrl) {
                 showAppAlert('⛔ Unggah dulu dokumen Hal. 1 & 2 yang sudah dibubuhi e-meterai asli sebelum mengirim permohonan.', 'error');
                 return;
@@ -12234,7 +12635,8 @@
                 ['npwp', 'imgNpwpPreview'],
                 ['stnk', 'imgStnkPreview'],
                 ['stnk_2', 'imgStnk2Preview'],
-                ['bpkb', 'imgOwnershipPreview'],
+                [currentOwnershipDocType === 'leasing' ? 'surat_leasing' : 'bpkb', 'imgOwnershipPreview'],
+                ...(currentOwnershipDocType === 'leasing' ? [['perjanjian_kredit', 'imgPerjanjianKreditPreview']] : []),
                 ['buku_nikah', 'imgBukuNikahPreview'],
                 ['kwitansi', 'imgKwitansiPreview'],
                 ['surat_sewa', 'imgSuratSewaPreview'],
@@ -12246,7 +12648,6 @@
                 ['foto_rangka', 'imgPhRangka'],
                 ['foto_mesin', 'imgPhMesin'],
                 ['sim', 'imgSimPreview'],
-                ['fotoRangkaMesin', 'imgFotoRangkaMesinPreview'],
                 ['pernyataan', 'imgBermeteraiTahap4Preview'],
             ];
             for (const [k, imgId] of _berkasMap) {
@@ -12258,14 +12659,14 @@
             // disatukan jadi penomoran berurutan bpkb_2, bpkb_3, ... mengikuti bpkb (Hal./Lembar 1) di atas.
             {
                 let _extraSeq = 1;
-                if (ownershipExtraPages['ownership_2']) { _extraSeq++; berkasPemohon['bpkb_' + _extraSeq] = ownershipExtraPages['ownership_2']; }
-                if (ownershipExtraPages['ownership_3']) { _extraSeq++; berkasPemohon['bpkb_' + _extraSeq] = ownershipExtraPages['ownership_3']; }
+                if (currentOwnershipDocType === 'bpkb' && ownershipExtraPages['ownership_2']) { _extraSeq++; berkasPemohon['bpkb_' + _extraSeq] = ownershipExtraPages['ownership_2']; }
+                if (currentOwnershipDocType === 'bpkb' && ownershipExtraPages['ownership_3']) { _extraSeq++; berkasPemohon['bpkb_' + _extraSeq] = ownershipExtraPages['ownership_3']; }
                 const leasingKeys = Object.keys(ownershipExtraPages)
                     .filter(k => k.startsWith('ownership_leasing_'))
                     .sort((a, b) => parseInt(a.split('_').pop(), 10) - parseInt(b.split('_').pop(), 10));
                 for (const lk of leasingKeys) {
                     _extraSeq++;
-                    berkasPemohon['bpkb_' + _extraSeq] = ownershipExtraPages[lk];
+                    if (currentOwnershipDocType === 'leasing') berkasPemohon['surat_leasing_' + _extraSeq] = ownershipExtraPages[lk];
                 }
             }
 
@@ -12285,6 +12686,13 @@
                 no_mesin: (document.getElementById('kbm_nomesin')?.value || '').trim(),
                 tahun_warna: (document.getElementById('kbm_tahun_warna')?.value || '').trim(),
                 pelabuhan_tujuan: (document.getElementById('rute_tujuan')?.value || 'Kuala Tungkal (Jambi)').trim(),
+                alamat_ktp: document.getElementById('pemohon_alamat').value.trim(),
+                alamat_npwp: document.getElementById('pemohon_alamat_npwp').value.trim(),
+                no_surat_leasing: currentOwnershipDocType === 'leasing' ? document.getElementById('kbm_nomor_surat_leasing').value.trim() : '',
+                tgl_keluar: document.getElementById('tgl_keluar').value,
+                tgl_kembali: document.getElementById('tgl_kembali').value,
+                jumlah_hari: Number(document.getElementById('jumlah_hari').value),
+                keperluan: 'Kegiatan Sosial',
                 sumber: 'PORTAL_WEB',
                 status: 'BERKAS_LENGKAP',
                 dokumen_bermeterai: uploadedBermeteraiDataUrl,
@@ -12365,7 +12773,7 @@
                             await new Promise(resolveCheck => {
                                 validateDocumentColor(pageDataUrl, async function(colorCheck) {
                                     if (!colorCheck.isColor) {
-                                        console.warn(`Halaman ${p} terdeteksi hitam putih/fotokopi.`);
+                                        console.warn(`Halaman ${p} terdeteksi hitam putih/salinan/hasil pindai.`);
                                     }
                                     if (window.Tesseract) {
                                         const res = await Tesseract.recognize(pageDataUrl, 'ind+eng');
@@ -12439,7 +12847,7 @@
                             const dataUrl = e.target.result;
                             validateDocumentColor(dataUrl, async function(colorCheck) {
                                 if (!colorCheck.isColor) {
-                                    showAppAlert(`⚠️ Berkas file ke-${i+1} (${files[i].name}) terdeteksi Hitam Putih/Fotokopi dan dilewati.`, 'warning');
+                                    showAppAlert(`⚠️ Berkas file ke-${i+1} (${files[i].name}) terdeteksi Hitam Putih/Salinan/hasil pindai dan dilewati.`, 'warning');
                                     resolve();
                                     return;
                                 }
@@ -12507,6 +12915,7 @@
                     const lbl = document.getElementById(carPhotoLabels[idx]);
                     if (lbl) lbl.style.color = '#059669';
                     if (typeof updateKelengkapanProgress === 'function') updateKelengkapanProgress();
+                    renderProgressiveAccordion();
                     scheduleAutosave();
                 };
                 reader.readAsDataURL(files[i]);
@@ -12532,6 +12941,7 @@
                     const lbl = document.getElementById(carPhotoLabels[slotIndex]);
                     if (lbl) lbl.style.color = '#059669';
                     if (typeof updateKelengkapanProgress === 'function') updateKelengkapanProgress();
+                    renderProgressiveAccordion();
                     scheduleAutosave();
                 };
                 reader.readAsDataURL(file);
@@ -12566,31 +12976,6 @@
                     badge.style.color = '#15803D';
                 }
                 updateKelengkapanProgress();
-                scheduleAutosave();
-            };
-            reader.readAsDataURL(file);
-        }
-
-        async function handleFotoRangkaMesinUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = async function(e) {
-                const compressed = await compressImageUnder400KB(e.target.result);
-                const img = document.getElementById('imgFotoRangkaMesinPreview');
-                const ph = document.getElementById('phFotoRangkaMesin');
-                const badge = document.getElementById('badgeFotoRangkaMesinStatus');
-                if (img) {
-                    img.src = compressed;
-                    img.style.display = 'block';
-                }
-                if (ph) ph.style.display = 'none';
-                if (badge) {
-                    badge.innerText = '✓ Terunggah';
-                    badge.style.background = '#DCFCE7';
-                    badge.style.color = '#15803D';
-                }
-                if (typeof carPhotosData !== 'undefined') carPhotosData[4] = compressed;
                 scheduleAutosave();
             };
             reader.readAsDataURL(file);
@@ -12642,8 +13027,8 @@
             if (hasNpwp) completedCount++;
 
             // 3. BPKB / Leasing
-            const hasBpkb = !!(document.getElementById('imgOwnershipPreview')?.getAttribute('src') || '').startsWith('data:') ||
-                            !!(document.getElementById('imgSuratLeasingPreview')?.getAttribute('src') || '').startsWith('data:');
+            const hasBpkb = accGetImg('imgOwnershipPreview') &&
+                (currentOwnershipDocType !== 'leasing' || accGetImg('imgPerjanjianKreditPreview'));
             if (hasBpkb) completedCount++;
 
             // 4. STNK 1
@@ -12684,13 +13069,16 @@
                 if (badgePernyataan) { badgePernyataan.innerText = 'Belum'; badgePernyataan.style.background = '#FEF3C7'; badgePernyataan.style.color = '#92400E'; }
             }
 
+            if (accGetImg('imgPhRangka')) completedCount++;
+            if (accGetImg('imgPhMesin')) completedCount++;
+
             // Update Progress UI
             const elCount = document.getElementById('kelengkapanProgressCount');
             const elSub = document.getElementById('kelengkapanProgressSub');
             const elBar = document.getElementById('kelengkapanProgressBar');
-            if (elCount) elCount.innerText = completedCount + ' dari 8 dokumen lengkap';
+            if (elCount) elCount.innerText = completedCount + ' dari 10 dokumen lengkap';
             if (elSub) {
-                const remaining = 8 - completedCount;
+                const remaining = 10 - completedCount;
                 if (remaining <= 0) {
                     elSub.innerText = 'Semua dokumen wajib lengkap & siap diajukan';
                     elSub.style.color = '#059669';
@@ -12700,14 +13088,14 @@
                 }
             }
             if (elBar) {
-                const pct = Math.min(100, Math.round((completedCount / 8) * 100));
+                const pct = Math.min(100, Math.round((completedCount / 10) * 100));
                 elBar.style.width = pct + '%';
             }
 
             // Button state
             const btnSubmit = document.getElementById('btnAjukanPermohonanFinal');
             if (btnSubmit) {
-                if (completedCount >= 8) {
+                if (completedCount >= 10) {
                     btnSubmit.disabled = false;
                     btnSubmit.style.opacity = '1';
                     btnSubmit.style.cursor = 'pointer';
@@ -14344,7 +14732,7 @@
             const item = allPermohonan.find(p => p.id === id);
             if (!item) return;
 
-            showAppPrompt('Dokumen yang diminta (misal: Kwitansi/Bukti Jual Beli Asli / Surat Kuasa Khusus):', '', async function(dokumenDiminta) {
+            showAppPrompt('Dokumen yang diminta (misal: Kwitansi/Bukti Jual Beli Asli / Surat Kuasa):', '', async function(dokumenDiminta) {
                 if (!dokumenDiminta || !dokumenDiminta.trim()) {
                     showAppAlert('Rincian dokumen yang diminta wajib diisi.', 'warning');
                     return;
@@ -16497,7 +16885,7 @@
                 sub: 'Kartu Tanda Penduduk Elektronik (e-KTP)',
                 tujuan: 'Sebagai bukti identitas sah pemohon/wajib pajak serta memastikan domisili pemohon terdaftar di Kawasan Bebas Batam sesuai regulasi fasilitas kepabeanan.',
                 cara: [
-                    'Gunakan <strong>KTP Elektronik (e-KTP) Asli</strong> yang masih berlaku (bukan fotokopi hitam putih).',
+                    'Gunakan <strong>KTP Elektronik (e-KTP) Asli</strong> yang masih berlaku (bukan salinan/hasil pindai hitam putih).',
                     'Pastikan foto tegak lurus, pencahayaan merata, dan keempat sudut KTP tampak utuh.',
                     'Pastikan NIK (16 Digit), Nama Lengkap, Tempat/Tgl Lahir, dan Alamat terbaca jelas tanpa pantulan kilau cahaya (glare).',
                     'Format berkas yang didukung: <strong>JPG, PNG, atau PDF</strong> (Maksimal 10 MB).'
