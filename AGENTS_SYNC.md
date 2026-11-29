@@ -435,3 +435,5 @@
   - **Autosave Reaktif**: Tiap berkas selesai diunggah/OCR, panggil autosave ke backend server, didukung tombol manual *"Simpan Draf"*.
   - **Protokol**: `git pull origin main`, jaga `diff -u index.html Formulir_Pemohon_CEISA_PENGSEM_KBM.html` = 0, verifikasi sintaks JS & Python, update log estafet setelah selesai.
   - **✅ SELESAI (28 Nov 2026 ~20:50 WIB)**: Implementasi tuntas — akordion vertikal progresif (Tahap 1/2/4), eliminasi NPWP ganda + field `wakil_nama`/`wakil_nik`, standardisasi istilah Opsi 1, autosave reaktif + tombol "💾 Simpan Draf" + smart resume. `diff -u`=0, `node --check` OK, `py_compile server.py database.py` OK.
+
+- [x] Dua pertanyaan onboarding ditampilkan dalam satu layar gabungan dengan tata letak rapat desktop/ponsel.
