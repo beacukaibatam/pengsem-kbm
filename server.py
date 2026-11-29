@@ -1156,6 +1156,11 @@ def extract_with_vision_ai(image_bytes, target=''):
                 "npwp (PERTAHANKAN format penulisan asli persis seperti di kartu, misal 15 digit bertitik/strip XX.XXX.XXX.X-XXX.XXX atau 16 digit), "
                 "nama (NAMA LENGKAP wajib pajak). Jangan menebak atau mengoreksi digit/huruf yang tidak terbaca. Hanya JSON murni."
             ),
+            'kkkeluarga': (
+                "Baca Kartu Keluarga Indonesia ini. Ekstrak daftar anggota keluarga yang benar-benar terlihat "
+                "ke JSON murni dengan kunci anggota, berupa array objek {nama, nik}. Jangan menebak atau "
+                "mengubah digit NIK. Jika tidak terbaca gunakan array kosong. Hanya JSON murni."
+            ),
             'stnk': (
                 "Ekstrak seluruh informasi STNK Lembar 1 (Surat Tanda Nomor Kendaraan Bermotor) ke dalam JSON murni dengan kunci: "
                 "no_stnk (Nomor STNK), no_polisi (Nomor Registrasi / Plat BP), nama_pemilik, alamat, "

@@ -4267,7 +4267,7 @@
                                 </label>
                                 <label style="background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:6px; padding:6px 14px; font-size:0.74rem; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px;" id="lblBalikNamaTidak">
                                     <input type="radio" name="radioBalikNama" id="rbBalikNamaTidak" value="tidak" onchange="selectBalikNamaOption('tidak')">
-                                    <span>Tidak, sudah balik nama</span>
+                                    <span>Tidak, sudah balik nama / tangan pertama</span>
                                 </label>
                             </div>
                         </div>
@@ -4536,6 +4536,7 @@
                             </div>
                             <div id="snippetSuratKuasa" class="ocr-snippet-box"></div>
                             <input type="file" id="fileSuratKuasaInput" accept="image/*,application/pdf,.pdf" style="display:none;" onchange="onFileSelected(event, 'suratKuasa')">
+                            <input type="file" id="fileKkKeluargaInput" accept="image/*,application/pdf,.pdf" style="display:none;" onchange="onFileSelected(event, 'kkKeluarga')">
                         </div>
                     </div>
                     </div>
@@ -6954,8 +6955,8 @@
                 });
                 if (onboardingState.kuasaTipe === 'keluarga_inti') {
                     items.push({
-                        nama: 'Surat Kuasa & Dokumen Keluarga',
-                        ket: 'Surat Kuasa Sederhana bermeterai Rp 10.000 + Kartu Keluarga (KK) / Buku Nikah Asli',
+                        nama: 'Kartu Keluarga (KK)',
+                        ket: 'KK asli/hasil pindai yang memuat KTP Kuasa Pemohon sebagai anggota keluarga',
                         sifat: 'Keluarga Inti'
                     });
                 } else {
@@ -7007,7 +7008,7 @@
 
             const compactNotes = {
                 'Bukti Peralihan Hak': 'Kwitansi/Bukti Jual Beli bermeterai + KTP penjual',
-                'Surat Kuasa & Dokumen Keluarga': 'Bermeterai + KK atau Buku Nikah',
+                'Kartu Keluarga (KK)': 'Memuat nama dan NIK KTP Kuasa Pemohon',
                 'Surat Kuasa': 'Bermeterai, mencantumkan kendaraan dan rute',
                 'Surat Perjanjian Sewa': 'Bermeterai',
                 'Surat Pernyataan Komitmen': 'Bermeterai',
@@ -7057,10 +7058,14 @@
             const lblNpwpTitle = document.getElementById('labelNpwpTitle');
             const lblNama = document.getElementById('labelPemohonNamaText');
             const lblSuratKuasaSub = document.getElementById('labelSuratKuasaSubtitle');
+            const lblSuratKuasaTitle = document.getElementById('labelSuratKuasaTitle');
+            const boxSk = document.getElementById('previewSuratKuasaBox');
+            const phSk = document.getElementById('phSuratKuasa');
+            const inputSk = document.getElementById('fileSuratKuasaInput');
+            const inputKk = document.getElementById('fileKkKeluargaInput');
 
             if (onboardingState.pengurusan === 'kuasa') {
                 if (accWakil) accWakil.style.display = 'block';
-                const boxSk = document.getElementById('previewSuratKuasaBox');
                 if (boxSk) boxSk.style.display = 'flex';
 
                 if (lblNpwpTitle) lblNpwpTitle.innerText = 'NPWP Pemohon (Pemilik Kendaraan / Pemberi Kuasa)';
@@ -7081,8 +7086,27 @@
 
                 if (lblSuratKuasaSub) {
                     lblSuratKuasaSub.innerText = (onboardingState.kuasaTipe === 'keluarga_inti')
-                        ? 'Surat Kuasa Bermeterai Rp 10.000 + Wajib Lampirkan KK / Buku Nikah'
+                        ? 'Unggah KK yang memuat KTP Kuasa Pemohon'
                         : 'Surat Kuasa Bermeterai Rp 10.000 (Menyebutkan Unit & Rute)';
+                }
+                if (onboardingState.kuasaTipe === 'keluarga_inti') {
+                    if (lblSuratKuasaTitle) lblSuratKuasaTitle.innerText = 'Kartu Keluarga (KK)';
+                    if (boxSk) { boxSk.setAttribute('onclick', "pickFile('kkKeluarga')"); boxSk.title = 'Klik kotak ini untuk unggah Kartu Keluarga (KK)'; }
+                    if (phSk) {
+                        const spans = phSk.querySelectorAll('span');
+                        if (spans[0]) spans[0].innerText = 'Klik unggah Kartu Keluarga (KK)';
+                        if (spans[1]) spans[1].innerText = 'KK Asli atau Hasil Pindai';
+                    }
+                    if (inputSk) inputSk.value = '';
+                    if (inputKk) inputKk.value = '';
+                } else {
+                    if (lblSuratKuasaTitle) lblSuratKuasaTitle.innerText = 'Surat Kuasa Pengurusan';
+                    if (boxSk) { boxSk.setAttribute('onclick', "pickFile('suratKuasa')"); boxSk.title = 'Klik kotak ini untuk unggah Surat Kuasa'; }
+                    if (phSk) {
+                        const spans = phSk.querySelectorAll('span');
+                        if (spans[0]) spans[0].innerText = 'Klik unggah Surat Kuasa';
+                        if (spans[1]) spans[1].innerText = 'Format PDF atau Foto Berwarna';
+                    }
                 }
             } else {
                 if (accWakil) accWakil.style.display = 'none';
@@ -7364,14 +7388,20 @@
                 checkField('pemohon_alamat', 'Alamat Domisili Sesuai KTP');
                 checkField('pemohon_alamat_npwp', 'Alamat Sesuai NPWP');
                 if (onboardingState.pengurusan === 'kuasa') {
-                    for (const [img, target, label] of [
+                    const kuasaDocs = [
                         ['imgKtpWakilPreview', 'previewKtpWakilBox', 'Unggah KTP Kuasa Pemohon'],
-                        ['imgSuratKuasaPreview', 'previewSuratKuasaBox', 'Unggah Surat Kuasa']
-                    ]) {
+                        onboardingState.kuasaTipe === 'keluarga_inti'
+                            ? ['imgSuratKuasaPreview', 'previewSuratKuasaBox', 'Unggah Kartu Keluarga (KK)']
+                            : ['imgSuratKuasaPreview', 'previewSuratKuasaBox', 'Unggah Surat Kuasa']
+                    ];
+                    for (const [img, target, label] of kuasaDocs) {
                         if (!accGetImg(img)) {
                             missing.push(label);
                             if (!firstId) firstId = target;
                         }
+                    }
+                    if (onboardingState.kuasaTipe === 'keluarga_inti' && !familyKkMatch) {
+                        missing.push('KTP Kuasa Pemohon harus tercantum sebagai anggota pada KK');
                     }
                 }
 
@@ -8778,10 +8808,10 @@
                 document.getElementById('tagBpkbAuto').style.display = 'none';
             }
 
-            const mainTargets = ['ktp', 'npwp', 'ownership', 'stnk', 'stnk_2', 'ktpWakil', 'suratKuasa'];
+            const mainTargets = ['ktp', 'npwp', 'ownership', 'stnk', 'stnk_2', 'ktpWakil', 'suratKuasa', 'kkKeluarga'];
             const isOwnershipExtra = (target === 'ownership_2' || target === 'ownership_3' || /^ownership_leasing_\d+$/.test(target));
             if (mainTargets.includes(target)) {
-                const boxMap = { ktp: 'previewKtpBox', npwp: 'previewNpwpBox', ownership: 'previewOwnershipBox', stnk: 'previewStnkBox', stnk_2: 'previewStnk2Box', ktpWakil: 'previewKtpWakilBox', suratKuasa: 'previewSuratKuasaBox' };
+                const boxMap = { ktp: 'previewKtpBox', npwp: 'previewNpwpBox', ownership: 'previewOwnershipBox', stnk: 'previewStnkBox', stnk_2: 'previewStnk2Box', ktpWakil: 'previewKtpWakilBox', suratKuasa: 'previewSuratKuasaBox', kkKeluarga: 'previewSuratKuasaBox' };
                 const box = document.getElementById(boxMap[target]);
                 if (box) box.style.display = 'flex';
             }
@@ -8801,7 +8831,8 @@
                 'ktpPenjual': 'KTP Penjual Kendaraan',
                 'suratSewa': 'Surat Perjanjian Sewa / Rental',
                 'ktpRental': 'KTP Pemilik Rental',
-                'suratKuasa': 'Surat Kuasa Bermaterai'
+                'suratKuasa': 'Surat Kuasa Bermaterai',
+                'kkKeluarga': 'Kartu Keluarga (KK)'
             };
 
             const isPdf = file.type === 'application/pdf' || fileName.endsWith('.pdf');
@@ -8930,7 +8961,8 @@
         }
 
         // ================= STORE HASIL OCR PER DOKUMEN & VALIDASI SILANG KEPABEANAN =================
-        const docOcrStore = { ktp: {}, npwp: {}, bpkb: {}, stnk1: {}, stnk2: {} };
+        const docOcrStore = { ktp: {}, npwp: {}, bpkb: {}, stnk1: {}, stnk2: {}, kkKeluarga: {} };
+        let familyKkMatch = false;
         window._kbmCbuIndicated = false;
         window._kbmCbuDetail = '';
 
@@ -9088,6 +9120,28 @@
             }
         }
 
+        function evaluateFamilyKkMatch() {
+            const members = Array.isArray(docOcrStore.kkKeluarga?.anggota) ? docOcrStore.kkKeluarga.anggota : [];
+            const wk = docOcrStore.ktpWakil || {};
+            const wkNik = String(wk.nik || document.getElementById('wakil_nik')?.value || '').replace(/\D/g, '');
+            const wkNama = _normCmp(wk.nama || document.getElementById('wakil_nama')?.value || '');
+            familyKkMatch = members.some(m => {
+                const mNik = String(m?.nik || '').replace(/\D/g, '');
+                const mNama = _normCmp(m?.nama || '');
+                return (wkNik && mNik && wkNik === mNik) || (wkNama && mNama && (mNama.includes(wkNama) || wkNama.includes(mNama)));
+            });
+            const badge = document.getElementById('badgeSuratKuasaStatus');
+            const snip = document.getElementById('snippetSuratKuasa');
+            if (badge) {
+                badge.className = familyKkMatch ? 'pabean-badge-verified' : 'pabean-badge-waiting';
+                badge.innerText = familyKkMatch ? '✓ KTP tercantum di KK' : 'Perlu Verifikasi KK';
+            }
+            if (snip) snip.innerText = familyKkMatch
+                ? 'KTP Kuasa Pemohon ditemukan sebagai anggota KK.'
+                : 'KTP Kuasa Pemohon belum ditemukan pada hasil baca KK. Pastikan foto KK jelas.';
+            return familyKkMatch;
+        }
+
         function checkSuratKuasaCrossValidation() {
             if (onboardingState.pengurusan !== 'kuasa') return;
             const banner = document.getElementById('suratKuasaCrossCheckBanner');
@@ -9242,6 +9296,8 @@
             docOcrStore.bpkb = {};
             docOcrStore.stnk1 = {};
             docOcrStore.stnk2 = {};
+            docOcrStore.kkKeluarga = {};
+            familyKkMatch = false;
             isKtpUploadedAndScanned = false;
             isNpwpUploadedAndScanned = false;
 
@@ -10361,6 +10417,7 @@
                     }
 
                     docOcrStore.ktpWakil = finalData;
+                    if (onboardingState.kuasaTipe === 'keluarga_inti' && docOcrStore.kkKeluarga) evaluateFamilyKkMatch();
                     if (finalData.nama) {
                         const wn = document.getElementById('wakil_nama');
                         if (wn) { wn.value = finalData.nama; wn.classList.add('filled'); }
@@ -10382,6 +10439,50 @@
                 } catch (err) {
                     console.warn('OCR error KTP Wakil:', err);
                     if (snip) snip.innerText = 'KTP Wakil terunggah. Silakan pastikan foto terbaca jelas.';
+                } finally {
+                    if (laser) laser.style.display = 'none';
+                }
+                return;
+            }
+
+            if (target === 'kkKeluarga') {
+                const box = document.getElementById('previewSuratKuasaBox');
+                const img = document.getElementById('imgSuratKuasaPreview');
+                const ph = document.getElementById('phSuratKuasa');
+                const laser = document.getElementById('laserSuratKuasa');
+                const snip = document.getElementById('snippetSuratKuasa');
+                const badge = document.getElementById('badgeSuratKuasaStatus');
+                if (ph) ph.style.display = 'none';
+                if (img) { img.style.display = 'block'; img.src = imgUrl; }
+                if (box) box.style.display = 'flex';
+                if (laser) laser.style.display = 'block';
+                if (badge) { badge.innerText = 'Memeriksa KK...'; badge.className = 'pabean-badge-waiting'; }
+                try {
+                    const ocrRes = await fetchOCR('kkKeluarga', ocrPayloadUrl);
+                    const data = (ocrRes && ocrRes.parsed) ? ocrRes.parsed : {};
+                    docOcrStore.kkKeluarga = data;
+                    supportingDocsUploaded.kkKeluarga = true;
+                    const members = Array.isArray(data.anggota) ? data.anggota : [];
+                    const wk = docOcrStore.ktpWakil || {};
+                    const wkNik = String(wk.nik || document.getElementById('wakil_nik')?.value || '').replace(/\D/g, '');
+                    const wkNama = _normCmp(wk.nama || document.getElementById('wakil_nama')?.value || '');
+                    familyKkMatch = members.some(m => {
+                        const mNik = String(m?.nik || '').replace(/\D/g, '');
+                        const mNama = _normCmp(m?.nama || '');
+                        return (wkNik && mNik && wkNik === mNik) || (wkNama && mNama && (mNama.includes(wkNama) || wkNama.includes(mNama)));
+                    });
+                    if (badge) {
+                        badge.className = familyKkMatch ? 'pabean-badge-verified' : 'pabean-badge-waiting';
+                        badge.innerText = familyKkMatch ? '✓ KTP tercantum di KK' : 'Perlu Verifikasi KK';
+                    }
+                    if (snip) snip.innerText = familyKkMatch
+                        ? 'KTP Kuasa Pemohon ditemukan sebagai anggota KK.'
+                        : 'KTP Kuasa Pemohon belum ditemukan pada hasil baca KK. Pastikan foto KK jelas.';
+                    if (typeof validateOnboardingDocuments === 'function') validateOnboardingDocuments(1);
+                    scheduleAutosave();
+                } catch (err) {
+                    familyKkMatch = false;
+                    if (snip) snip.innerText = 'KK berhasil diunggah, tetapi belum dapat dicocokkan otomatis.';
                 } finally {
                     if (laser) laser.style.display = 'none';
                 }
@@ -11233,6 +11334,7 @@
             suratSewa: false,
             ktpRental: false,
             suratKuasa: false
+            ,kkKeluarga: false
         };
 
         function onSwitchStatusKepemilikan(status) {
