@@ -108,6 +108,7 @@
 
 | Waktu (WIB) | Agen Pelaksana | Berkas yang Dimodifikasi | Rincian Pembaruan | Status Deployment |
 |---|---|---|---|---|
+| 2026-11-29 20:57 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html | Gunakan viewport dinamis pada formulir HP dan cegah perpindahan pertanyaan memicu scroll buatan. | Uji lokal lulus, rilis melalui main |
 | 2026-11-29 20:52 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html | Pulihkan unggah KTP, pertahankan pratinjau identitas, ringkas judul dan badge, serta aktifkan seleksi teks pada judul KTP. | Uji lokal lulus, rilis melalui main |
 | 2026-11-29 20:27 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html | Perbaiki Kembali pada panel pertama. Tahap 1 kembali ke pertanyaan awal, tahap berikutnya ke panel terakhir tahap sebelumnya. | Uji lokal lulus, rilis melalui main |
 | 2026-11-29 20:04 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, server.py | Siapkan backend lebih dulu dengan kompatibilitas formulir lama, lalu rilis alur mockup terakhir ke GitHub Pages. | Rilis melalui main |

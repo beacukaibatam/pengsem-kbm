@@ -710,6 +710,13 @@
             }
         }
 
+        @media (max-width: 900px) {
+            /* Safari's 100vh includes space behind its expanded browser bars. */
+            body:not(.landing-page):has(#viewFormulir:not([style*="display: none"]):not([style*="display:none"])) {
+                min-height: 100dvh;
+            }
+        }
+
         /* Kompensasi padding konten formulir agar tidak tertimpa fixed header & fixed stepper */
         #viewFormulir .main-container {
             padding-top: calc(var(--stepper-height, 72px) + 14px) !important;
@@ -6774,7 +6781,7 @@
             if (s1) s1.style.display = 'none';
             if (s2) {
                 s2.style.display = 'block';
-                s2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                window.scrollTo({ top: 0, behavior: 'instant' });
             }
         }
 
@@ -6786,7 +6793,7 @@
             if (dg) dg.style.display = 'none';
             if (s1) {
                 s1.style.display = 'block';
-                s1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                window.scrollTo({ top: 0, behavior: 'instant' });
             }
         }
 
@@ -6864,7 +6871,7 @@
             renderDocGuideTable();
             if (dg) {
                 dg.style.display = 'block';
-                dg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                window.scrollTo({ top: 0, behavior: 'instant' });
             }
         }
 
@@ -6874,7 +6881,7 @@
             if (dg) dg.style.display = 'none';
             if (s2) {
                 s2.style.display = 'block';
-                s2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                window.scrollTo({ top: 0, behavior: 'instant' });
             }
         }
 
@@ -7104,7 +7111,7 @@
             const s1 = document.getElementById('onboardingStep1');
             if (s1) {
                 s1.style.display = 'block';
-                s1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                window.scrollTo({ top: 0, behavior: 'instant' });
             }
 
             selectPengurusanMode(onboardingState.pengurusan || 'sendiri');
