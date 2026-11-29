@@ -3697,17 +3697,6 @@
                                         <span><strong style="display:block;font-size:.78rem;color:#0F172A;">Kuasa Pemohon</strong><small style="display:block;font-size:.65rem;color:#64748B;line-height:1.25;">Kuasa pemohon (Siapkan surat kuasa)</small></span>
                                     </label>
                                 </div>
-                                <div id="landingRegKuasaCapacity" style="display:none;margin-top:6px;padding:7px 9px;border:1px dashed #93C5FD;border-radius:7px;background:#F8FAFC;font-size:.68rem;color:#475569;">
-                                    <label for="landingRegMaxApplicants" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                                        <span>Jumlah pemohon yang dapat diurus pada akun ini</span>
-                                        <input id="landingRegMaxApplicants" type="number" min="2" max="20" value="2" style="width:54px;padding:4px 5px;border:1px solid #CBD5E1;border-radius:5px;text-align:center;font-weight:700;">
-                                    </label>
-                                    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
-                                        <span style="font-weight:700;">Hubungan dengan pemohon:</span>
-                                        <label><input type="radio" name="landingRegKuasaRelation" value="keluarga_inti"> Keluarga inti (KK)</label>
-                                        <label><input type="radio" name="landingRegKuasaRelation" value="bukan_keluarga" checked> Bukan keluarga (Surat Kuasa)</label>
-                                    </div>
-                                </div>
                             </div>
 
                             <!-- ================= SYARAT & KETENTUAN PERNYATAAN INTEGRITAS LAYANAN ================= -->
@@ -3720,11 +3709,11 @@
                                             <span id="landingRegTermsSummary" style="font-size:.66rem;white-space:nowrap;text-decoration:underline; text-decoration-color:#93C5FD; text-underline-offset:2px;">Saya menyetujui Syarat &amp; Kebijakan Privasi</span>
                                         </summary>
                                         <div style="margin-top:8px; font-size:0.68rem; color:#475569; line-height:1.4; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:8px 10px;">
-                                            <ol style="margin:0; padding-left:16px; display:flex; flex-direction:column; gap:5px;">
+                                            <ol id="landingRegTermsList" style="margin:0; padding-left:16px; display:flex; flex-direction:column; gap:5px;">
                                                 <li><strong>Pemrosesan Data Kepabeanan:</strong> Dengan mendaftarkan akun ini, saya memahami dan menyetujui bahwa data identitas diri dan kendaraan saya diproses untuk keperluan pelayanan pabean pengeluaran sementara kendaraan bermotor dari KPBPB Batam ke TLDDP serta pengawasan rekonsiliasi pemasukan kembali ke KPBPB Batam.</li>
                                                 <li><strong>Kepatuhan Prosedur &amp; Jaminan PPN 11%:</strong> Saya menyatakan bersedia mematuhi dan mengikuti seluruh tahapan prosedur kepabeanan yang berlaku, termasuk menghadiri pemeriksaan fisik kendaraan, menerima penetapan dan menyerahkan jaminan tunai/bank garansi PPN 11%, serta mengurus penerbitan surat jalan Polri.</li>
                                                 <li><strong>Pernyataan Kebenaran Data &amp; Tanggung Jawab Hukum:</strong> Saya menyatakan dengan sebenar-benarnya bahwa seluruh data, keterangan, dan berkas fisik yang saya sampaikan adalah benar, sah, dan otentik. Apabila di kemudian hari ditemukan ketidaksesuaian atau pemalsuan data, saya bersedia mempertanggungjawabkannya dan dikenakan sanksi sesuai ketentuan peraturan perundang-undangan.</li>
-                                                <li><strong>Persetujuan Penggunaan Data Pihak Ketiga:</strong> Apabila permohonan ini memuat data pihak lain (seperti pemilik kendaraan, penyewa, pemberi sewa, pemberi kuasa, dan/atau anggota keluarga), saya menyatakan telah mendapat persetujuan dari pihak yang bersangkutan untuk mengunggah dan menggunakan data identitasnya dalam permohonan ini, dan bertanggung jawab penuh atas keabsahan persetujuan tersebut.</li>
+                                                <li><strong>Persetujuan Penggunaan Data Pihak Ketiga:</strong> Apabila permohonan ini memuat data pihak lain, seperti pemilik kendaraan, penyewa, pemberi sewa, atau anggota keluarga, saya menyatakan telah mendapat persetujuan dari pihak yang bersangkutan untuk mengunggah dan menggunakan data identitasnya dalam permohonan ini, serta bertanggung jawab penuh atas keabsahan persetujuan tersebut.</li>
                                             </ol>
                                         </div>
                                     </details>
@@ -7232,9 +7221,8 @@
             if (txt) txt.innerText = `${textPengurusan} • ${textKepemilikan}`;
             const narrative = document.getElementById('narasiStatusPengurusan');
             if (narrative) {
-                const kuasaCapacity = Number(currentAuthSession?.user?.max_represented_applicants || 2);
                 narrative.innerHTML = onboardingState.pengurusan === 'kuasa'
-                    ? `Anda terdaftar sebagai <strong>Kuasa Pemohon</strong>. Isi data pemohon yang diwakili pada setiap pengajuan; satu akun dapat menangani hingga <strong>${Math.max(2, Math.min(20, kuasaCapacity))} pemohon aktif</strong>.`
+                    ? 'Anda terdaftar sebagai <strong>Kuasa Pemohon</strong>. Siapkan Surat Kuasa dan isi data pemohon sesuai dokumen yang diwakili.'
                     : 'Anda terdaftar sebagai <strong>Pemohon</strong> dan mengurus permohonan sendiri.';
             }
         }
@@ -13567,7 +13555,8 @@
         function switchPortalView(view) {
             // RBAC Gatekeeper: Pemohon diarahkan ke view yang sesuai statusnya
             if (view === 'dashboard') {
-                if (currentAuthSession && currentAuthSession.role === 'pemohon') {
+                const canViewOwnDashboard = currentAuthSession && currentAuthSession.role === 'pemohon' && currentAuthSession.user && currentAuthSession.user.account_type === 'kuasa' && currentAuthSession.user.kuasa_tipe !== 'keluarga_inti';
+                if (currentAuthSession && currentAuthSession.role === 'pemohon' && !canViewOwnDashboard) {
                     // Pemohon tidak mengakses dashboard petugas, melainkan melihat statusnya sendiri
                     view = 'status_pemohon';
                 } else if (!currentAuthSession) {
@@ -15721,7 +15710,8 @@
                 landing.classList.add('auth-hidden'); 
             }
             if (nav) {
-                if (role === 'pemohon') {
+                const canUseMultiApplicantFlow = role === 'pemohon' && user && user.account_type === 'kuasa' && user.kuasa_tipe !== 'keluarga_inti';
+                if (role === 'pemohon' && !canUseMultiApplicantFlow) {
                     nav.style.setProperty('display', 'none', 'important');
                 } else {
                     nav.style.setProperty('display', 'block', 'important');
@@ -15955,6 +15945,12 @@
             if (pemohon) { pemohon.style.borderColor = landingRegAccountType === 'pemohon' ? '#005FAC' : '#CBD5E1'; pemohon.style.background = landingRegAccountType === 'pemohon' ? '#EFF6FF' : '#FFFFFF'; }
             if (kuasa) { kuasa.style.borderColor = landingRegAccountType === 'kuasa' ? '#005FAC' : '#CBD5E1'; kuasa.style.background = landingRegAccountType === 'kuasa' ? '#EFF6FF' : '#FFFFFF'; }
             if (capacity) capacity.style.display = landingRegAccountType === 'kuasa' ? 'block' : 'none';
+            const termsList = document.getElementById('landingRegTermsList');
+            if (termsList) {
+                termsList.innerHTML = landingRegAccountType === 'kuasa'
+                    ? '<li><strong>Pemrosesan Data Kepabeanan:</strong> Dengan mendaftarkan akun ini, saya memahami dan menyetujui bahwa data identitas saya sebagai Kuasa Pemohon, data pemohon yang diwakili, dan data kendaraan diproses untuk keperluan pelayanan pabean pengeluaran sementara kendaraan bermotor dari KPBPB Batam ke TLDDP serta pengawasan rekonsiliasi pemasukan kembali ke KPBPB Batam.</li><li><strong>Kepatuhan Prosedur &amp; Jaminan PPN 11%:</strong> Saya menyatakan bersedia mematuhi dan mengikuti seluruh tahapan prosedur kepabeanan yang berlaku, termasuk mendampingi atau mengoordinasikan pemeriksaan fisik kendaraan, menerima penetapan dan menyerahkan jaminan tunai/bank garansi PPN 11%, serta mengurus penerbitan surat jalan Polri sesuai kewenangan saya.</li><li><strong>Pernyataan Kebenaran Data &amp; Tanggung Jawab Hukum:</strong> Saya menyatakan dengan sebenar-benarnya bahwa seluruh data, keterangan, dan berkas fisik yang saya sampaikan, termasuk data pemohon yang diwakili, adalah benar, sah, dan otentik. Apabila di kemudian hari ditemukan ketidaksesuaian atau pemalsuan data, saya bersedia mempertanggungjawabkannya dan dikenakan sanksi sesuai ketentuan peraturan perundang-undangan.</li><li><strong>Persetujuan Penggunaan Data Pihak Ketiga:</strong> Saya menyatakan telah memperoleh persetujuan dari pemohon yang diwakili untuk mengunggah dan menggunakan data identitasnya, serta memastikan Surat Kuasa yang disampaikan sah dan dapat dipertanggungjawabkan.</li>'
+                    : '<li><strong>Pemrosesan Data Kepabeanan:</strong> Dengan mendaftarkan akun ini, saya memahami dan menyetujui bahwa data identitas diri dan kendaraan saya diproses untuk keperluan pelayanan pabean pengeluaran sementara kendaraan bermotor dari KPBPB Batam ke TLDDP serta pengawasan rekonsiliasi pemasukan kembali ke KPBPB Batam.</li><li><strong>Kepatuhan Prosedur &amp; Jaminan PPN 11%:</strong> Saya menyatakan bersedia mematuhi dan mengikuti seluruh tahapan prosedur kepabeanan yang berlaku, termasuk menghadiri pemeriksaan fisik kendaraan, menerima penetapan dan menyerahkan jaminan tunai/bank garansi PPN 11%, serta mengurus penerbitan surat jalan Polri.</li><li><strong>Pernyataan Kebenaran Data &amp; Tanggung Jawab Hukum:</strong> Saya menyatakan dengan sebenar-benarnya bahwa seluruh data, keterangan, dan berkas fisik yang saya sampaikan adalah benar, sah, dan otentik. Apabila di kemudian hari ditemukan ketidaksesuaian atau pemalsuan data, saya bersedia mempertanggungjawabkannya dan dikenakan sanksi sesuai ketentuan peraturan perundang-undangan.</li><li><strong>Persetujuan Penggunaan Data Pihak Ketiga:</strong> Apabila permohonan ini memuat data pihak lain, seperti pemilik kendaraan, penyewa, pemberi sewa, atau anggota keluarga, saya menyatakan telah mendapat persetujuan dari pihak yang bersangkutan untuk mengunggah dan menggunakan data identitasnya dalam permohonan ini, serta bertanggung jawab penuh atas keabsahan persetujuan tersebut.</li>';
+            }
         }
 
         function updateLandingRegButtonState() {
@@ -15975,8 +15971,8 @@
             const confirmPassword = (document.getElementById('landingRegConfirmPassword')?.value || '').trim();
             const termsAgree = document.getElementById('landingRegTermsAgree')?.checked;
             landingRegAccountType = document.querySelector('input[name="landingRegRole"]:checked')?.value === 'kuasa' ? 'kuasa' : 'pemohon';
-            landingRegMaxApplicants = landingRegAccountType === 'kuasa' ? Math.max(2, Math.min(20, Number(document.getElementById('landingRegMaxApplicants')?.value || 2))) : 1;
-            const landingRegKuasaRelation = document.querySelector('input[name="landingRegKuasaRelation"]:checked')?.value || 'bukan_keluarga';
+            landingRegMaxApplicants = landingRegAccountType === 'kuasa' ? 20 : 1;
+            const landingRegKuasaRelation = landingRegAccountType === 'kuasa' ? 'bukan_keluarga' : '';
             const btn = document.getElementById('btnLandingRegSubmit');
             const nik = '';
 
@@ -17035,7 +17031,8 @@
             const tabTextDash = document.getElementById('tabTextDashboard');
             const tabForm = document.getElementById('tabBtnFormulir');
             
-            const isMultiKuasa = user && user.account_type === 'kuasa';
+            const isMultiKuasa = user && user.account_type === 'kuasa' && user.kuasa_tipe !== 'keluarga_inti';
+            let userPermohonanList = [];
             let userPermohonan = null;
             try {
                 let token = '';
@@ -17045,6 +17042,7 @@
                 const res = await fetch(`${API_BASE_URL}/api/permohonan`, { headers });
                 if (res.ok) {
                     const list = await res.json();
+                    userPermohonanList = Array.isArray(list) ? list : [];
                     userPermohonan = isMultiKuasa ? null : list.find(p => 
                         (user.nik && String(p.nik).trim() === String(user.nik).trim()) || 
                         (user.phone && (String(p.no_wa_pemohon || '').includes(String(user.phone)) || String(p.no_wa_pengirim || '').includes(String(user.phone))))
@@ -17056,8 +17054,9 @@
                 // KONDISI 1: Belum ada permohonan yang diajukan
                 // -> Sembunyikan tab Status Permohonan secara total, tampilkan HANYA Formulir Pengajuan KBM
                 if (tabDash) {
-                    tabDash.style.setProperty('display', 'none', 'important');
-                    tabDash.classList.remove('active');
+                    tabDash.style.setProperty('display', isMultiKuasa && userPermohonanList.length ? 'inline-flex' : 'none', 'important');
+                    if (isMultiKuasa && userPermohonanList.length && tabTextDash) tabTextDash.textContent = 'Permohonan Saya';
+                    if (!isMultiKuasa || !userPermohonanList.length) tabDash.classList.remove('active');
                 }
                 if (tabForm) {
                     tabForm.style.setProperty('display', 'inline-flex', 'important');
@@ -17078,9 +17077,15 @@
                     const s1 = document.getElementById('onboardingStep1');
                     const s2 = document.getElementById('onboardingStep2');
                     const onboardingContainer = document.querySelector('#viewFormulir .main-container');
-                    if (onboardingContainer) onboardingContainer.classList.add('onboarding-combined');
-                    if (s1) s1.style.display = 'block';
-                    if (s2) s2.style.display = 'block';
+                    if (hasFixedRegisteredRole()) {
+                        if (onboardingContainer) onboardingContainer.classList.remove('onboarding-combined');
+                        if (s1) s1.style.display = 'none';
+                        if (s2) s2.style.display = 'block';
+                    } else {
+                        if (onboardingContainer) onboardingContainer.classList.add('onboarding-combined');
+                        if (s1) s1.style.display = 'block';
+                        if (s2) s2.style.display = 'block';
+                    }
                 } else {
                     try { setStepActive(1); } catch(e){}
                 }

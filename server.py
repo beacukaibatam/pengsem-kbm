@@ -3017,6 +3017,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 nama = str(body.get('nama', '')).strip().upper()
                 email = str(body.get('email', '')).strip().lower()
                 password = str(body.get('password', '')).strip()
+                account_type = 'kuasa' if str(body.get('account_type', '')).strip().lower() == 'kuasa' else 'pemohon'
+                kuasa_tipe = str(body.get('kuasa_tipe', '')).strip().lower() if account_type == 'kuasa' else ''
+                if kuasa_tipe not in ('keluarga_inti', 'bukan_keluarga'):
+                    kuasa_tipe = 'bukan_keluarga' if account_type == 'kuasa' else ''
+                try:
+                    max_represented_applicants = max(2, min(20, int(body.get('max_represented_applicants', 2)))) if account_type == 'kuasa' else 1
+                except (TypeError, ValueError):
+                    max_represented_applicants = 2 if account_type == 'kuasa' else 1
 
                 if not email or '@' not in email or '.' not in email.split('@')[-1] or len(email.split('@')[-1].split('.')[-1]) < 2:
                     self._send_json_error(400, "Format alamat email tidak valid (contoh: nama@email.com).")
@@ -3049,6 +3057,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     "nama": nama,
                     "email": email,
                     "password": password,
+                    "account_type": account_type,
+                    "kuasa_tipe": kuasa_tipe,
+                    "max_represented_applicants": max_represented_applicants,
                     "created_at": datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
                 }
                 save_db_otp(otps)
@@ -3248,6 +3259,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     "password": user_pwd,
                     "status": "verified",
                     "role": "pemohon",
+                    "account_type": otp_info.get('account_type', 'pemohon'),
+                    "kuasa_tipe": otp_info.get('kuasa_tipe', ''),
+                    "max_represented_applicants": int(otp_info.get('max_represented_applicants', 1) or 1),
+                    "represented_applicants": [],
                     "registered_at": now_str
                 }
                 pemohon_list.append(found_user)
@@ -4025,6 +4040,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 sess_user = sess.get('user', {}) or {}
                 sess_nik = str(sess_user.get('nik', '')).strip()
                 sess_phone = str(sess_user.get('phone', '')).strip()
+                is_kuasa_account = sess_user.get('account_type') == 'kuasa'
 
                 # UU Bea Meterai No. 10/2020: Surat Permohonan & Surat Pernyataan WAJIB
                 # bermeterai asli sebelum sah diajukan. Validasi ini tidak boleh hanya
@@ -4063,12 +4079,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     "id": new_id,
                     "tanggal_pengajuan": body.get("tanggal_pengajuan", datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')),
                     "nama_pemohon": body.get("nama_pemohon", "-"),
-                    "nik": sess_nik or body.get("nik", "-"),
+                    "nik": (body.get("nik", "-") if is_kuasa_account else (sess_nik or body.get("nik", "-"))),
                     "npwp": body.get("npwp", "-"),
                     "wakil_nama": body.get("wakil_nama", ""),
                     "wakil_nik": body.get("wakil_nik", ""),
-                    "no_wa_pengirim": body.get("no_wa_pengirim", "-"),
-                    "no_wa_pemohon": sess_phone or body.get("no_wa_pemohon", "-"),
+                    "no_wa_pengirim": (sess_phone or body.get("no_wa_pengirim", "-")) if is_kuasa_account else body.get("no_wa_pengirim", "-"),
+                    "no_wa_pemohon": (body.get("no_wa_pemohon", "-") if is_kuasa_account else (sess_phone or body.get("no_wa_pemohon", "-"))),
+                    "account_type": sess_user.get('account_type', 'pemohon'),
+                    "kuasa_akun_id": sess_user.get('id', '') if is_kuasa_account else '',
                     "nomor_berbeda": body.get("nomor_berbeda", False),
                     "nopol": body.get("nopol", "BP - (Menunggu STNK)"),
                     "merek_tipe": body.get("merek_tipe", "Sedang Diproses"),
