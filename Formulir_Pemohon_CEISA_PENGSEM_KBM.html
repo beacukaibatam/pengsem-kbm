@@ -4056,7 +4056,7 @@
                         <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Sewa / Rental</span>
                     </div>
                     <div style="font-size:0.75rem; color:#475569; padding-left:26px;">
-                        Kendaraan rental resmi berizin operasional di Batam. Anda akan mengunggah KTP Pemilik/PIC Rental dan Surat Perjanjian Sewa bermeterai.
+                        Mohon siapkan untuk mengunggah KTP Pemilik/PIC Rental dan Surat Perjanjian Sewa bermeterai.
                     </div>
                 </div>
             </div>
@@ -8827,6 +8827,44 @@
             if (typeof checkAndRevealIdentitasSection === 'function') checkAndRevealIdentitasSection();
             if (typeof syncValues === 'function') syncValues();
             if (typeof renderProgressiveAccordion === 'function') renderProgressiveAccordion();
+
+            // 7. Reset State Onboarding & Tampilan Awal Wizard (Wajib Bersih untuk Akun Baru)
+            onboardingCompleted = false;
+            onboardingState = {
+                pengurusan: 'sendiri',
+                kuasaTipe: '',
+                kepemilikan: 'milik_sendiri',
+                balikNama: 'tidak'
+            };
+            uploadedKtpWakilDataUrl = '';
+            uploadedSuratKuasaDataUrl = '';
+
+            const s1 = document.getElementById('onboardingStep1');
+            const s2 = document.getElementById('onboardingStep2');
+            const dg = document.getElementById('onboardingDocGuide');
+            if (s1) s1.style.display = 'block';
+            if (s2) s2.style.display = 'none';
+            if (dg) dg.style.display = 'none';
+
+            // Sembunyikan wizard stepper (1-4) dan nonaktifkan semua halaman form sampai onboarding selesai
+            const wizardCard = document.getElementById('wizardStepBtn1')?.closest('.page-card');
+            if (wizardCard) wizardCard.style.display = 'none';
+            for (let i = 1; i <= 4; i++) {
+                const pageEl = document.getElementById('page-' + i);
+                if (pageEl) pageEl.classList.remove('active');
+            }
+
+            // Kembalikan seleksi visual kartu onboarding ke default
+            if (typeof selectPengurusanMode === 'function') selectPengurusanMode('sendiri');
+            if (typeof selectKepemilikanMode === 'function') selectKepemilikanMode('milik_sendiri');
+            const rbKuasa = document.getElementById('rbPengurusanKuasa');
+            if (rbKuasa) rbKuasa.checked = false;
+            const rbSendiri = document.getElementById('rbPengurusanSendiri');
+            if (rbSendiri) rbSendiri.checked = true;
+            const subPilihanKuasa = document.getElementById('subPilihanKuasaWrap');
+            if (subPilihanKuasa) subPilihanKuasa.style.display = 'none';
+            const subBalikNama = document.getElementById('subPilihanBalikNamaWrap');
+            if (subBalikNama) subBalikNama.style.display = 'none';
         }
 
         // ================= HAPUS BERKAS FOTO DARI PRATINJAU DOKUMEN =================
@@ -15506,6 +15544,7 @@
                     if (data.token) {
                         try { localStorage.setItem('kbm_session_token', data.token); } catch (e) {}
                     }
+                    resetAllFormDataAndState();
                     showLandingAlert('✓ Registrasi Berhasil! Selamat datang di Portal KBM.', 'success');
                     clearInterval(landingOtpTimerInterval);
                     try {
@@ -16067,7 +16106,11 @@
                     closeDeleteAccountModal();
                     showAppAlert('✓ ' + (data.message || 'Akun berhasil dihapus.'), 'success', () => {
                         resetAllFormDataAndState();
-                        try { localStorage.removeItem('kbm_session_token'); } catch (e) {}
+                        try {
+                            localStorage.removeItem('kbm_session_token');
+                            localStorage.removeItem('kbm_form_draft_local');
+                            sessionStorage.clear();
+                        } catch (e) {}
                         currentAuthSession = null;
                         document.body.classList.add('landing-page');
                         document.body.style.removeProperty('padding-top');
@@ -16075,6 +16118,9 @@
                         applyUnauthenticatedUI();
                         window.location.hash = '#/masuk';
                         showLandingAuth();
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 250);
                     });
                 } else {
                     showAppAlert('⛔ ' + (data.message || 'Gagal menghapus akun.'), 'error');
