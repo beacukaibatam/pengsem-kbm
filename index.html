@@ -426,6 +426,12 @@
         /* ===== MODEL 2: AKORDION VERTIKAL PROGRESIF (UNGGAH BERTAHAP) ===== */
         .acc-item { transition: opacity 0.2s ease; margin-bottom: 0; }
         .acc-item-header { cursor: pointer; user-select: none; }
+        #accWrapKtp > .acc-item-header { cursor: default; }
+        #labelKtpTitle { cursor: text; -webkit-user-select: text; user-select: text; }
+        #badgeKtpAi, #badgeKtpCrop, #badgeNpwpAi, #badgeNpwpCrop { display: none !important; }
+        #accWrapKtp > .acc-item-header, #accWrapNpwp > .acc-item-header { gap: 4px; }
+        #accWrapKtp > .acc-item-header .acc-item-chevron,
+        #accWrapNpwp > .acc-item-header .acc-item-chevron { display: none; }
         .acc-item-chevron { flex: 0 0 auto; display: inline-flex; color: #94A3B8; transition: transform 0.2s ease; }
         .acc-item.open > .acc-item-header .acc-item-chevron { transform: rotate(90deg); color: #005FAC; }
         .acc-summary { display: none; font-size: 0.74rem; color: #166534; line-height: 1.4; word-break: break-word; }
@@ -4662,7 +4668,7 @@
 
                             <div class="form-group full" id="groupPemohonNama">
                                 <label class="form-label" for="pemohon_nama" id="labelPemohonNama">
-                                    Nama Lengkap Sesuai KTP
+                                    <span id="labelPemohonNamaText">Nama Lengkap Sesuai KTP</span>
                                     <span class="tag-auto" id="tagNamaAuto" style="display:none;">Terisi Otomatis - Ketik Untuk Perbaiki</span>
                                 </label>
                                 <input type="text" id="pemohon_nama" class="form-input" placeholder="Nama lengkap pemohon sesuai KTP" style="text-transform:uppercase;" oninput="this.value = this.value.toUpperCase(); syncValues();">
@@ -7022,10 +7028,8 @@
 
         function applyOnboardingStateToForm() {
             const accWakil = document.getElementById('accItemWakil');
-            const lblKtpTitle = document.getElementById('labelKtpTitle');
             const lblNpwpTitle = document.getElementById('labelNpwpTitle');
-            const lblNama = document.getElementById('labelPemohonNama');
-            const lblNik = document.getElementById('labelPemohonNik');
+            const lblNama = document.getElementById('labelPemohonNamaText');
             const lblSuratKuasaSub = document.getElementById('labelSuratKuasaSubtitle');
 
             if (onboardingState.pengurusan === 'kuasa') {
@@ -7033,10 +7037,8 @@
                 const boxSk = document.getElementById('previewSuratKuasaBox');
                 if (boxSk) boxSk.style.display = 'flex';
 
-                if (lblKtpTitle) lblKtpTitle.innerText = 'KTP Pemohon (Pemilik Kendaraan / Pemberi Kuasa)';
                 if (lblNpwpTitle) lblNpwpTitle.innerText = 'NPWP Pemohon (Pemilik Kendaraan / Pemberi Kuasa)';
                 if (lblNama) lblNama.innerText = 'Nama Pemohon (Pemilik Kendaraan / Pemberi Kuasa) Sesuai KTP';
-                if (lblNik) lblNik.innerText = 'NIK Pemohon (16 Digit)';
 
                 // Pada kasus Dikuasakan, jangan isi otomatis data pihak yang diwakilkan dengan akun Wakil
                 const elNik = document.getElementById('pemohon_nik');
@@ -7059,10 +7061,8 @@
             } else {
                 if (accWakil) accWakil.style.display = 'none';
 
-                if (lblKtpTitle) lblKtpTitle.innerText = 'KTP Pemohon (Pemilik Kendaraan)';
                 if (lblNpwpTitle) lblNpwpTitle.innerText = 'NPWP Pemohon';
                 if (lblNama) lblNama.innerText = 'Nama Lengkap Sesuai KTP';
-                if (lblNik) lblNik.innerText = 'NIK Pemohon (16 Digit)';
 
                 // Pada kasus Diurus Sendiri, pulihkan kembali dari akun jika field masih kosong
                 const elNik = document.getElementById('pemohon_nik');
@@ -8457,6 +8457,13 @@
         }
 
         function pickFile(target) {
+            const identityInputId = { ktp: 'fileKtpInput', npwp: 'fileNpwpInput' }[target];
+            const identityInput = identityInputId && document.getElementById(identityInputId);
+            if (identityInput) {
+                identityInput.value = '';
+                identityInput.click();
+                return;
+            }
             openUploadSourceModal(target);
         }
 
@@ -9682,7 +9689,7 @@
                     header.classList.add('acc-item-header');
                     header.addEventListener('click', function () {
                         if (el.classList.contains('locked')) return;
-                        if (el.classList.contains('done')) el.classList.toggle('collapsed');
+                        if (el.classList.contains('done') && key !== 'ktp' && key !== 'npwp') el.classList.toggle('collapsed');
                     });
                     const controls = document.createElement('span');
                     controls.className = 'acc-item-controls';
@@ -9724,8 +9731,9 @@
                     const el = accInitItem(k);
                     if (!el) return;
                     const done = accIsDone(k);
-                    const openState = !done;
-                    const collapsedState = done;
+                    const keepPreview = k === 'ktp' || k === 'npwp';
+                    const openState = !done || keepPreview;
+                    const collapsedState = done && !keepPreview;
                     el.classList.toggle('done', done);
                     el.classList.toggle('open', openState);
                     el.classList.remove('locked');
