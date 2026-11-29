@@ -77,6 +77,12 @@ Dokumen estafet bersama untuk **Antigravity** dan **Claude** (di Mac Mini maupun
 
 ## 5. Log Estafet Terbaru
 
+- **Kirim OTP Hanya ke WhatsApp Terlebih Dahulu (On-Demand Email OTP)** (Antigravity — 29 Nov 2026 ~09:00 WIB, atas instruksi langsung Bapak: *"untuk registrasi dan proses lainnya... otp dikirim hanya di wa dulu saja, jika user merasa di wa tidak masuk2 maka user bisa request untuk otp dikirim ke email"*)
+  - Di `server.py`: Endpoint `/api/auth/request-otp` (Registrasi) dan `/api/auth/reset-password-request-otp` (Reset Sandi) **tidak lagi mengirim email secara otomatis bersamaan dengan WhatsApp**. OTP dikirim **HANYA ke nomor WhatsApp pemohon**.
+  - Pengiriman OTP ke email menjadi murni *on-demand*: hanya dieksekusi jika pemohon secara sadar mengklik tombol **"✉️ Kirim ke Email"** (`/api/auth/request-email-otp` & `/api/auth/reset-password-request-email-otp`).
+  - Di `index.html`: Label informasi email tujuan (`#landingRegEmailNotice` & `#forgotEmailNotice`) disembunyikan saat inisiasi dan hanya muncul saat tombol kirim email diklik pemohon. Pesan sukses feedback hanya mengonfirmasi pengiriman ke WhatsApp.
+  - **Verifikasi**: `diff -u index.html Formulir_Pemohon_CEISA_PENGSEM_KBM.html` = 0, `python3 -m py_compile server.py database.py` OK, commit dipush ke GitHub `origin/main`.
+
 - **Penyederhanaan Baris Persetujuan Registrasi Menjadi 1 Baris + Dropdown Terintegrasi** (Antigravity — 29 Nov 2026 ~08:45 WIB, atas instruksi langsung Bapak)
   - Teks persetujuan diubah persis menjadi format ringkas: `[ ] ▻ Saya menyetujui Syarat, Ketentuan & Kebijakan Privasi yang berlaku`.
   - Teks tersebut sekaligus berfungsi sebagai tautan dropdown interaktif: saat diklik, rincian 4 butir penjelasan mengembang/menutup secara elegan dengan indikator chevron berputar.

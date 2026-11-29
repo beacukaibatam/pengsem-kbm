@@ -15386,7 +15386,9 @@
                     }
                     if (document.getElementById('landingRegEmailTarget') && (data.email || landingPendingEmail)) {
                         document.getElementById('landingRegEmailTarget').textContent = data.email || landingPendingEmail;
-                        document.getElementById('landingRegEmailNotice').style.display = 'block';
+                    }
+                    if (document.getElementById('landingRegEmailNotice')) {
+                        document.getElementById('landingRegEmailNotice').style.display = data.email_delivered ? 'block' : 'none';
                     }
                     document.getElementById('stepLandingRegForm').style.display = 'none';
                     document.getElementById('stepLandingRegVerify').style.display = 'block';
@@ -15395,8 +15397,6 @@
                     document.getElementById('landingRegOtpCode').value = '';
                     if (data.otp_delivered === false) {
                         showLandingAlert(`⚠️ Pengiriman WhatsApp sedang mengalami gangguan. Silakan klik tombol "✉️ Kirim ke Email" di bawah, atau coba "Kirim Ulang WA".`, 'error');
-                    } else if (data.email_delivered && data.wa_delivered) {
-                        showLandingAlert(`Kode OTP 6-Digit telah dikirimkan ke WhatsApp (+${data.phone}) dan Email (${data.email}). Silakan periksa pesan masuk Anda.`, 'success');
                     } else if (data.email_delivered) {
                         showLandingAlert(`Kode OTP 6-Digit telah dikirimkan ke Email: ${data.email}. Silakan periksa kotak masuk email Anda.`, 'success');
                     } else {
@@ -15660,13 +15660,13 @@
                         targetDisplay.textContent = data.phone ? ('+' + data.phone) : (data.email || identifier);
                     }
 
-                    if (data.email) {
-                        const emailNotice = document.getElementById('forgotEmailNotice');
-                        const emailTarget = document.getElementById('forgotEmailTarget');
-                        if (emailNotice && emailTarget) {
-                            emailNotice.style.display = 'block';
-                            emailTarget.textContent = data.email;
-                        }
+                    const emailNotice = document.getElementById('forgotEmailNotice');
+                    const emailTarget = document.getElementById('forgotEmailTarget');
+                    if (emailTarget && (data.email || identifier)) {
+                        emailTarget.textContent = data.email || identifier;
+                    }
+                    if (emailNotice) {
+                        emailNotice.style.display = (data.email_delivered && !data.phone) ? 'block' : 'none';
                     }
 
                     showLandingAlert(data.message, data.otp_delivered === false ? 'error' : 'success');
@@ -15710,6 +15710,12 @@
                 const data = await res.json();
                 if (res.ok && data.status === 'ok') {
                     showLandingAlert(`✉️ ${data.message || 'Kode OTP reset kata sandi telah dikirimkan ke email Anda.'}`, 'success');
+                    if (data.email) {
+                        const targetEl = document.getElementById('forgotEmailTarget');
+                        if (targetEl) targetEl.textContent = data.email;
+                        const noticeEl = document.getElementById('forgotEmailNotice');
+                        if (noticeEl) noticeEl.style.display = 'block';
+                    }
                 } else {
                     showLandingAlert(data.message || 'Gagal mengirimkan OTP reset ke email.', 'error');
                 }

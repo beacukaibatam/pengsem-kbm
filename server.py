@@ -3043,22 +3043,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
                 is_meta_success = isinstance(meta_res, dict) and (meta_res.get('status') not in ('error', 'logged_offline')) and ('messages' in meta_res or meta_res.get('status') == 'success')
 
-                # Dual-Delivery: kirimkan juga secara otomatis ke email pemohon jika email valid
-                email_res = None
-                if email and '@' in email:
-                    try:
-                        email_res = send_email_otp(email, otp_code, nama, purpose="Pendaftaran Akun")
-                        print(f"[+] OTP pendaftaran otomatis dikirimkan ke email {email}: {email_res}")
-                    except Exception as e_em:
-                        print(f"[!] Gagal auto-send OTP pendaftaran ke email {email}: {e_em}")
-
-                is_email_success = isinstance(email_res, dict) and email_res.get('status') == 'ok' and email_res.get('method') in ('smtp_tls', 'gmail_cli')
-                is_any_delivered = is_meta_success or is_email_success
-
-                msg_detail = f"Kode OTP 6-digit berhasil diproses untuk nomor +{phone}"
-                if is_email_success:
-                    msg_detail += f" dan email {email}"
-                msg_detail += "."
+                # Kirim hanya ke WhatsApp dulu saja sesuai arahan efisiensi (email menjadi on-demand via request-email-otp)
+                is_any_delivered = is_meta_success
+                msg_detail = f"Kode OTP 6-digit berhasil dikirimkan ke nomor WhatsApp +{phone}. Silakan periksa pesan masuk Anda."
 
                 self._send_json_response({
                     "status": "ok",
@@ -3068,7 +3055,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     "ttl": 300,
                     "otp_delivered": is_any_delivered,
                     "wa_delivered": is_meta_success,
-                    "email_delivered": is_email_success
+                    "email_delivered": False
                 })
                 return
             except Exception as e:
@@ -3447,22 +3434,21 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
                 is_meta_success = isinstance(meta_res, dict) and (meta_res.get('status') not in ('error', 'logged_offline', 'rate_limited')) and ('messages' in meta_res or meta_res.get('status') == 'success')
 
-                # Dual-Delivery: kirimkan juga ke email jika email terdaftar
+                # Kirim hanya ke WhatsApp dulu saja; kirim ke email otomatis HANYA jika akun tidak memiliki nomor telepon
                 email_res = None
-                if email_to_use and '@' in email_to_use:
+                is_email_success = False
+                if not phone_to_use and email_to_use and '@' in email_to_use:
                     try:
                         email_res = send_email_otp(email_to_use, otp_code, nama_to_use, purpose="Reset Kata Sandi")
-                        print(f"[+] OTP Reset Password otomatis dikirimkan ke email {email_to_use}: {email_res}")
+                        print(f"[+] OTP Reset Password via Email terkirim ke {email_to_use}: {email_res}")
                     except Exception as e_em:
                         print(f"[!] Gagal auto-send OTP Reset ke email {email_to_use}: {e_em}")
+                    is_email_success = isinstance(email_res, dict) and email_res.get('status') == 'ok' and email_res.get('method') in ('smtp_tls', 'gmail_cli')
 
-                is_email_success = isinstance(email_res, dict) and email_res.get('status') == 'ok' and email_res.get('method') in ('smtp_tls', 'gmail_cli')
-                is_any_delivered = is_meta_success or is_email_success
+                is_any_delivered = is_meta_success if phone_to_use else is_email_success
 
-                if is_meta_success and is_email_success:
-                    resp_msg = f"Kode OTP verifikasi telah dikirimkan ke WhatsApp +{phone_to_use} dan email {email_to_use}."
-                elif is_meta_success:
-                    resp_msg = f"Kode OTP verifikasi telah dikirimkan ke WhatsApp +{phone_to_use}."
+                if is_meta_success:
+                    resp_msg = f"Kode OTP verifikasi telah dikirimkan ke WhatsApp +{phone_to_use}. Silakan periksa pesan masuk Anda."
                 elif is_email_success:
                     resp_msg = f"Kode OTP verifikasi telah dikirimkan ke email {email_to_use}."
                 elif phone_to_use:
