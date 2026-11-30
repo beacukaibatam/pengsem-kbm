@@ -3645,7 +3645,8 @@
                             <!-- Nama Lengkap Sesuai KTP (Otomatis Huruf Kapital Semua) -->
                             <div class="landing-form-group">
                                 <label class="landing-form-label" for="landingRegNama">Nama Lengkap (Sesuai KTP):</label>
-                                <input type="text" class="landing-form-input" id="landingRegNama" value="" autocomplete="name" style="text-transform:uppercase;" oninput="this.value = this.value.toUpperCase();">
+                                <input type="text" class="landing-form-input" id="landingRegNama" value="" autocomplete="name" pattern="[A-Za-zÀ-ÖØ-öø-ÿ .'-]+" aria-describedby="landingRegNamaHint" style="text-transform:uppercase;" oninput="this.value = this.value.toUpperCase(); validateLandingRegNamaInput(false);" onblur="validateLandingRegNamaInput(false);">
+                                <div id="landingRegNamaHint" style="font-size:0.68rem; color:#64748B; margin-top:2px;">Isi nama lengkap dengan huruf, bukan NIK/nomor KTP.</div>
                             </div>
 
                             <!-- Nomor WhatsApp Aktif -->
@@ -16011,6 +16012,25 @@
         let landingRegAccountType = '';
         let landingRegMaxApplicants = 1;
 
+        function validateLandingRegNamaInput(showAlert = false) {
+            const field = document.getElementById('landingRegNama');
+            const hint = document.getElementById('landingRegNamaHint');
+            if (!field) return false;
+            const value = (field.value || '').trim();
+            const valid = value.length >= 2 && /[A-Za-zÀ-ÖØ-öø-ÿ]/u.test(value) && !/\d/.test(value) && !/[^\p{L}\s.'-]/u.test(value);
+            field.setAttribute('aria-invalid', valid ? 'false' : 'true');
+            field.style.borderColor = valid || !value ? '' : '#DC2626';
+            if (hint) {
+                hint.textContent = valid || !value ? 'Isi nama lengkap dengan huruf, bukan NIK/nomor KTP.' : 'Nama tidak boleh berupa angka/NIK. Gunakan nama lengkap sesuai KTP.';
+                hint.style.color = valid || !value ? '#64748B' : '#B91C1C';
+            }
+            if (!valid && showAlert) {
+                showLandingAlert('Nama lengkap harus berupa huruf, bukan nomor KTP/NIK.', 'error');
+                field.focus();
+            }
+            return valid;
+        }
+
         function moveLandingRegRoleToTop() {
             const form = document.getElementById('stepLandingRegForm');
             const roleGroup = document.getElementById('landingRegRoleGroup');
@@ -16075,6 +16095,7 @@
                 document.getElementById('landingRegNama')?.focus();
                 return;
             }
+            if (!validateLandingRegNamaInput(true)) return;
             if (!rawPhone) {
                 showLandingAlert('Silakan masukkan nomor WhatsApp aktif Anda.', 'error');
                 document.getElementById('landingRegPhone')?.focus();

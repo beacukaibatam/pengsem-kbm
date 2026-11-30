@@ -24,6 +24,17 @@ import html as html_lib
 import numpy as np
 from PIL import Image
 
+
+def _is_valid_person_name(value):
+    """Validasi nama manusia: huruf dan pemisah nama, bukan nomor identitas."""
+    name = re.sub(r'\s+', ' ', str(value or '').strip())
+    if len(name) < 2 or any(ch.isdigit() for ch in name):
+        return False
+    if not any(ch.isalpha() for ch in name):
+        return False
+    # Izinkan nama majemuk, inisial, apostrof, titik, dan tanda hubung.
+    return not re.search(r"[^\w\s.'-]", name, flags=re.UNICODE) and not re.search(r'_', name)
+
 # Load environment variables dari .env jika ada
 _env_path = os.path.join(os.path.dirname(__file__), '.env')
 if os.path.exists(_env_path):
@@ -3198,6 +3209,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 nama = str(body.get('nama', '')).strip().upper()
                 email = str(body.get('email', '')).strip().lower()
                 password = str(body.get('password', '')).strip()
+                if not _is_valid_person_name(nama):
+                    self._send_json_error(400, "Nama lengkap harus diisi dengan huruf (bukan nomor KTP/NIK), misalnya M RIDWANSYAH.")
+                    return
                 account_type = 'kuasa' if str(body.get('account_type', '')).strip().lower() == 'kuasa' else 'pemohon'
                 kuasa_tipe = str(body.get('kuasa_tipe', '')).strip().lower() if account_type == 'kuasa' else ''
                 if kuasa_tipe not in ('keluarga_inti', 'bukan_keluarga'):
