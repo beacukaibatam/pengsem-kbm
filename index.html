@@ -10284,9 +10284,21 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 // Pulihkan State Onboarding Pengurusan & Kepemilikan jika tersimpan di draf
                 const draftOnboard = draft.onboarding_state || {};
                 const isKuasaMode = draftOnboard.pengurusan === 'kuasa' || onboardingState.pengurusan === 'kuasa';
-                if (draftOnboard.pengurusan && draftOnboard.kepemilikan) {
+                if (draftOnboard && (draftOnboard.pengurusan || draftOnboard.kepemilikan || draftOnboard.balikNama || draftOnboard.bpkbStatus)) {
                     onboardingState = Object.assign(onboardingState, draftOnboard);
                     onboardingCompleted = true;
+                    // Pulihkan juga tampilan radio/kartu, bukan hanya state internal.
+                    // Tanpa ini pilihan balik nama tersimpan di server tetapi tampak
+                    // kosong setelah browser di-restart.
+                    selectPengurusanMode(onboardingState.pengurusan || 'sendiri');
+                    if (onboardingState.pengurusan === 'kuasa' && onboardingState.kuasaTipe) {
+                        selectKuasaSubTipe(onboardingState.kuasaTipe);
+                    }
+                    selectKepemilikanMode(onboardingState.kepemilikan || 'milik_sendiri');
+                    if (onboardingState.kepemilikan === 'milik_sendiri' && onboardingState.balikNama) {
+                        selectBalikNamaOption(onboardingState.balikNama);
+                    }
+                    selectBpkbStatusMode(onboardingState.bpkbStatus || 'bpkb', true);
                     const s1 = document.getElementById('onboardingStep1');
                     const s2 = document.getElementById('onboardingStep2');
                     const dg = document.getElementById('onboardingDocGuide');
