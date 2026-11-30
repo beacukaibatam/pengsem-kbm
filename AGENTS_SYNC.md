@@ -440,6 +440,7 @@
 - [x] Dua pertanyaan onboarding ditampilkan dalam satu layar gabungan dengan tata letak rapat desktop/ponsel.
 
 - [x] Peran Pemohon/Kuasa Pemohon dipilih saat registrasi dan kuasa dapat membuat beberapa pengajuan aktif sesuai kapasitas akun.
+- [x] Audit dan penguatan alur Hapus Akun: arsip wajib berhasil sebelum pembersihan, OTP dipertahankan saat gagal, dan error jaringan/timeout dijelaskan tanpa mengklaim akun terhapus.
 
 | 2026-11-29 23:42 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, mockup_registrasi_peran_3opsi.html, AGENTS_SYNC.md | Hilangkan label Daftar sebagai, buat persetujuan satu baris, dan bedakan narasi Pemohon serta Kuasa Pemohon secara eksplisit. | Uji sintaks lulus |
 | 2026-11-29 23:48 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, mockup_registrasi_peran_3opsi.html, AGENTS_SYNC.md | Seragamkan dua pilihan peran menjadi Pemohon dan Kuasa Pemohon dengan keterangan singkat sesuai arahan. | Uji sintaks lulus |
