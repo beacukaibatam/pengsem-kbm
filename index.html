@@ -4490,7 +4490,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <div style="display:flex; align-items:flex-start; gap:8px;">
                             <input type="radio" name="radioStatusBpkbAwal" id="rbBpkbAwalPenyewa" value="sewa" style="margin-top:2px; width:18px; height:18px; accent-color:#005FAC; cursor:pointer;">
                             <div>
-                                <div style="font-weight:800; font-size:0.92rem; color:#0F172A; line-height:1.25;">BPKB berada pada pihak penyewa</div>
+                                <div style="font-weight:800; font-size:0.92rem; color:#0F172A; line-height:1.25;">BPKB tidak berada pada perusahaan pembiayaan (<em>leasing</em>)/bank (sudah lunas)</div>
                                 <div style="font-size:0.75rem; color:#475569; margin-top:3px;">Kendaraan berstatus sewaan. Siapkan foto/hasil pindai BPKB asli dari pihak penyewa.</div>
                             </div>
                         </div>
@@ -7263,6 +7263,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const rbLeasing = document.getElementById('rbBpkbAwalLeasing');
             const rbPenyewa = document.getElementById('rbBpkbAwalPenyewa');
             if (cardPenyewa) cardPenyewa.style.display = isRental ? 'block' : 'none';
+            // Kendaraan sewaan tidak boleh memilih status BPKB pemohon atau pembiayaan.
+            // Sembunyikan kedua kartu tersebut, bukan sekadar menonaktifkan kliknya.
+            [cardBpkb, cardLeasing].forEach(card => {
+                if (card) card.style.display = isRental ? 'none' : 'block';
+            });
             [cardBpkb, cardLeasing].forEach(card => {
                 if (card) {
                     card.style.pointerEvents = isRental ? 'none' : 'auto';
@@ -7292,7 +7297,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const summary = document.getElementById('ownershipDocStatusSummary');
             if (summary) {
                 summary.innerHTML = isRental
-                    ? '<strong>BPKB berada pada pihak penyewa.</strong> Tahap berikutnya menampilkan unggah BPKB asli dan dokumen kendaraan sewaan.'
+                    ? '<strong>BPKB tidak berada pada perusahaan pembiayaan (<em>leasing</em>)/bank (sudah lunas).</strong> Tahap berikutnya menampilkan unggah BPKB asli dan dokumen kendaraan sewaan.'
                     : mode === 'leasing'
                     ? '<strong>BPKB masih pada Perusahaan Pembiayaan (Leasing)/Bank.</strong> Tahap berikutnya menampilkan unggah Surat Keterangan Terkait BPKB dan salinan/hasil pindai perjanjian kredit.'
                     : '<strong>BPKB berada pada pemohon.</strong> Tahap berikutnya menampilkan unggah BPKB asli berwarna sebanyak 3 halaman.';
@@ -7497,7 +7502,9 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (subTitle) {
                 const textPengurusan = onboardingState.pengurusan === 'sendiri' ? 'Anda sebagai Pemohon (mengurus sendiri)' : `Anda sebagai Kuasa Pemohon (${onboardingState.kuasaTipe === 'keluarga_inti' ? 'keluarga inti' : 'bukan keluarga'})`;
                 const textKepemilikan = onboardingState.kepemilikan === 'milik_sendiri' ? `Milik Sendiri (${onboardingState.balikNama === 'ya' ? 'Belum Balik Nama' : 'Sudah Balik Nama'})` : 'Kendaraan Sewaan';
-                const textBpkb = onboardingState.bpkbStatus === 'leasing' ? 'BPKB masih pada perusahaan pembiayaan (leasing)/bank' : 'BPKB berada pada pemohon';
+                const textBpkb = onboardingState.kepemilikan === 'sewa'
+                    ? 'BPKB tidak berada pada perusahaan pembiayaan (leasing)/bank (sudah lunas)'
+                    : (onboardingState.bpkbStatus === 'leasing' ? 'BPKB masih pada perusahaan pembiayaan (leasing)/bank' : 'BPKB berada pada pemohon');
                 subTitle.innerHTML = `Status Anda: <strong>${textPengurusan}</strong> • Kepemilikan: <strong>${textKepemilikan}</strong> • Penguasaan BPKB: <strong>${textBpkb}</strong>. Total <strong>${items.length} berkas</strong> wajib disiapkan:`;
             }
             const editStatusBtn = document.getElementById('btnEditOnboardingStatus');
