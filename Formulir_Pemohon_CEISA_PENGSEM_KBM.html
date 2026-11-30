@@ -6845,6 +6845,16 @@
             return !!(currentAuthSession && currentAuthSession.role === 'pemohon' && currentAuthSession.user);
         }
 
+        function hideRegisteredApplicantOnboardingStatus() {
+            if (!hasFixedRegisteredRole()) return;
+            const container = document.querySelector('#viewFormulir .main-container');
+            const step1 = document.getElementById('onboardingStep1');
+            const step2 = document.getElementById('onboardingStep2');
+            if (container) container.classList.remove('onboarding-combined');
+            if (step1) step1.style.display = 'none';
+            if (step2) step2.style.display = 'block';
+        }
+
         function selectPengurusanMode(mode) {
             onboardingState.pengurusan = mode;
             const cardSendiri = document.getElementById('cardPengurusanSendiri');
@@ -15912,6 +15922,7 @@
                 if (onboardingContainer) onboardingContainer.classList.remove('onboarding-combined');
                 if (onboardingStep1) onboardingStep1.style.display = 'none';
                 if (onboardingStep2) onboardingStep2.style.display = 'block';
+                hideRegisteredApplicantOnboardingStatus();
 
                 if (nav) nav.style.setProperty('display', 'none', 'important');
                 const officerTabs = document.querySelectorAll('#portalOfficerTabs .portal-tab-btn');
@@ -17271,9 +17282,7 @@
                     const s2 = document.getElementById('onboardingStep2');
                     const onboardingContainer = document.querySelector('#viewFormulir .main-container');
                     if (hasFixedRegisteredRole()) {
-                        if (onboardingContainer) onboardingContainer.classList.remove('onboarding-combined');
-                        if (s1) s1.style.display = 'none';
-                        if (s2) s2.style.display = 'block';
+                        hideRegisteredApplicantOnboardingStatus();
                     } else {
                         if (onboardingContainer) onboardingContainer.classList.add('onboarding-combined');
                         if (s1) s1.style.display = 'block';
