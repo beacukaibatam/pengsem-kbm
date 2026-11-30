@@ -453,4 +453,5 @@
 | 2026-11-30 09:00 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Ubah label panduan “STNK Asli (2 Lembar)” menjadi “STNK Asli”. | Uji sintaks lulus, siap rilis |
 | 2026-11-30 09:15 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Isi otomatis alamat sesuai NPWP dari hasil pindai, hapus label OCR Vision AI Otomatis, dan hilangkan kata Patokan dari teks tampilan tanpa mengubah fungsi validasi atau penguncian data. | Uji sintaks lulus, siap rilis |
 | 2026-11-30 09:25 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Susun Langkah Awal 1 dari 2 dan Langkah Awal 2 dari 2 secara vertikal (atas-bawah), bukan berdampingan, dengan fungsi pilihan tetap sama. | Uji sintaks lulus, siap rilis |
+| 2026-11-30 09:35 | Codex | server.py, AGENTS_SYNC.md | Tambahkan ekstraksi dan sanitasi alamat pada respons Vision AI NPWP agar otomatis mengisi kolom Alamat Sesuai NPWP. | Uji sintaks lulus, siap rilis |
 

@@ -1154,7 +1154,8 @@ def extract_with_vision_ai(image_bytes, target=''):
             'npwp': (
                 "Ekstrak hanya nomor dan nama yang benar-benar terlihat pada kartu NPWP Indonesia ini ke dalam JSON murni dengan kunci: "
                 "npwp (PERTAHANKAN format penulisan asli persis seperti di kartu, misal 15 digit bertitik/strip XX.XXX.XXX.X-XXX.XXX atau 16 digit), "
-                "nama (NAMA LENGKAP wajib pajak). Jangan menebak atau mengoreksi digit/huruf yang tidak terbaca. Hanya JSON murni."
+                "nama (NAMA LENGKAP wajib pajak), alamat (alamat lengkap yang benar-benar terlihat pada kartu NPWP). "
+                "Jangan menebak atau mengoreksi digit/huruf/alamat yang tidak terbaca. Hanya JSON murni."
             ),
             'kkkeluarga': (
                 "Baca Kartu Keluarga Indonesia ini. Ekstrak daftar anggota keluarga yang benar-benar terlihat "
@@ -1357,6 +1358,13 @@ def _sanitize_vision_result(parsed, target):
                 out['nama'] = nama
             else:
                 out.pop('nama', None)
+        if 'alamat' in out:
+            alamat = re.sub(r'\s+', ' ', str(out.get('alamat') or '')).strip().upper()
+            banned = ('KEMENTERIAN', 'DIREKTORAT JENDERAL PAJAK', 'NPWP', 'NITKU', 'WAJIB PAJAK')
+            if len(alamat) >= 5 and not any(word in alamat for word in banned):
+                out['alamat'] = alamat
+            else:
+                out.pop('alamat', None)
     return out
 
 
