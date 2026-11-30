@@ -3620,7 +3620,7 @@
                         </div>
 
                         <button type="button" class="landing-btn-submit" id="btnLandingUniversalLogin" onclick="submitUniversalLogin()">
-                            Masuk ke Portal ➔
+                            Masuk
                         </button>
                     </div>
 
@@ -3721,7 +3721,7 @@
                             </div>
 
                             <button type="button" class="landing-btn-submit" id="btnLandingRegSubmit" onclick="submitLandingRegisterOtp()" disabled style="background:#059669; box-shadow:0 4px 12px rgba(5,150,105,0.25); opacity:0.5; cursor:not-allowed;">
-                                Daftar & Kirim Kode OTP ➔
+                                Daftar
                             </button>
                         </div>
 
@@ -15925,7 +15925,7 @@
                 showLandingAlert('Kesalahan koneksi ke server: ' + e.message, 'error');
             } finally {
                 btn.disabled = false;
-                btn.textContent = 'Masuk ke Portal ➔';
+                btn.textContent = 'Masuk';
             }
         }
 
@@ -16074,7 +16074,7 @@
                 showLandingAlert('Terjadi kesalahan pengiriman OTP: ' + e.message, 'error');
             } finally {
                 btn.disabled = false;
-                btn.textContent = 'Kirim Kode OTP WhatsApp';
+                btn.textContent = 'Daftar';
             }
         }
 
@@ -16425,7 +16425,7 @@
                     clearInterval(forgotOtpTimerInterval);
                     closeForgotPasswordView();
                     document.getElementById('landingLoginPassword').value = newPassword;
-                    showLandingAlert('✓ Kata sandi berhasil diperbarui! Silakan klik Masuk ke Portal.', 'success');
+                    showLandingAlert('✓ Kata sandi berhasil diperbarui! Silakan klik Masuk.', 'success');
                 } else {
                     showLandingAlert(data.message || 'Gagal mengatur ulang kata sandi.', 'error');
                 }
