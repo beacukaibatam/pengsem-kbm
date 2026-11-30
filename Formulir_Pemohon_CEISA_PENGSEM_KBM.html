@@ -3627,7 +3627,11 @@
                     <!-- ================= 2. TAB KONTEN: REGISTRASI PEMOHON ================= -->
                     <div id="contentMainRegister" style="display:none;">
                         <!-- Step 1: Form Registrasi -->
-                        <div id="stepLandingRegForm" style="display:block;">
+                        <div id="stepLandingRegForm" class="role-pending" style="display:block;">
+                            <style>
+                                #stepLandingRegForm.role-pending>.landing-form-group:not(#landingRegRoleGroup),#stepLandingRegForm.role-pending>.landing-terms-box,#stepLandingRegForm.role-pending>#btnLandingRegSubmit{display:none!important}
+                                #landingRegRoleHeading{display:none;margin:8px 0 10px;padding:8px 10px;border-left:3px solid #005FAC;background:#EFF6FF;color:#005FAC;border-radius:6px;font-size:.78rem;font-weight:800}
+                            </style>
                             <!-- Nama Lengkap Sesuai KTP (Otomatis Huruf Kapital Semua) -->
                             <div class="landing-form-group">
                                 <label class="landing-form-label" for="landingRegNama">Nama Lengkap (Sesuai KTP):</label>
@@ -3686,10 +3690,10 @@
                             </div>
 
                             <!-- Peran akun ditentukan saat registrasi agar tidak ditanyakan ulang di formulir. -->
-                            <div class="landing-form-group" style="margin-bottom:10px;">
+                            <div class="landing-form-group" id="landingRegRoleGroup" style="margin-bottom:10px;">
                                 <div id="landingRegAccountType" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">
-                                    <label id="landingRegRolePemohon" style="border:1.5px solid #005FAC;background:#EFF6FF;border-radius:8px;padding:8px 9px;display:flex;align-items:flex-start;gap:7px;cursor:pointer;">
-                                        <input type="radio" name="landingRegRole" value="pemohon" checked onchange="selectLandingRegRole('pemohon')" style="margin-top:2px;accent-color:#005FAC;">
+                                    <label id="landingRegRolePemohon" style="border:1.5px solid #CBD5E1;background:#FFFFFF;border-radius:8px;padding:8px 9px;display:flex;align-items:flex-start;gap:7px;cursor:pointer;">
+                                        <input type="radio" name="landingRegRole" value="pemohon" onchange="selectLandingRegRole('pemohon')" style="margin-top:2px;accent-color:#005FAC;">
                                         <span><strong style="display:block;font-size:.78rem;color:#0F172A;">Pemohon</strong></span>
                                     </label>
                                     <label id="landingRegRoleKuasa" style="border:1.5px solid #CBD5E1;background:#FFFFFF;border-radius:8px;padding:8px 9px;display:flex;align-items:flex-start;gap:7px;cursor:pointer;">
@@ -3697,6 +3701,7 @@
                                         <span><strong style="display:block;font-size:.78rem;color:#0F172A;">Kuasa Pemohon</strong></span>
                                     </label>
                                 </div>
+                                <div id="landingRegRoleHeading"></div>
                             </div>
 
                             <!-- ================= SYARAT & KETENTUAN PERNYATAAN INTEGRITAS LAYANAN ================= -->
@@ -15866,6 +15871,7 @@
                 }
                 if (contentRegister) contentRegister.style.display = 'block';
                 if (contentLogin) contentLogin.style.display = 'none';
+                if (typeof moveLandingRegRoleToTop === 'function') moveLandingRegRoleToTop();
             }
         }
 
@@ -15931,8 +15937,15 @@
 
         // ================= 2. REGISTRASI PEMOHON (KHUSUS PEMOHON) =================
         let landingRegPendingPassword = '';
-        let landingRegAccountType = 'pemohon';
+        let landingRegAccountType = '';
         let landingRegMaxApplicants = 1;
+
+        function moveLandingRegRoleToTop() {
+            const form = document.getElementById('stepLandingRegForm');
+            const roleGroup = document.getElementById('landingRegRoleGroup');
+            const firstQuestion = form?.querySelector('.landing-form-group:not(#landingRegRoleGroup)');
+            if (form && roleGroup && firstQuestion) form.insertBefore(roleGroup, firstQuestion);
+        }
 
         function selectLandingRegRole(type) {
             landingRegAccountType = type === 'kuasa' ? 'kuasa' : 'pemohon';
@@ -15945,6 +15958,16 @@
             if (pemohon) { pemohon.style.borderColor = landingRegAccountType === 'pemohon' ? '#005FAC' : '#CBD5E1'; pemohon.style.background = landingRegAccountType === 'pemohon' ? '#EFF6FF' : '#FFFFFF'; }
             if (kuasa) { kuasa.style.borderColor = landingRegAccountType === 'kuasa' ? '#005FAC' : '#CBD5E1'; kuasa.style.background = landingRegAccountType === 'kuasa' ? '#EFF6FF' : '#FFFFFF'; }
             if (capacity) capacity.style.display = landingRegAccountType === 'kuasa' ? 'block' : 'none';
+            moveLandingRegRoleToTop();
+            const form = document.getElementById('stepLandingRegForm');
+            if (form) form.classList.remove('role-pending');
+            const roleHeading = document.getElementById('landingRegRoleHeading');
+            if (roleHeading) {
+                roleHeading.textContent = landingRegAccountType === 'kuasa'
+                    ? 'Isi Data Anda Sebagai Kuasa Pemohon'
+                    : 'Isi Data Anda Sebagai Pemohon';
+                roleHeading.style.display = 'block';
+            }
             const termsList = document.getElementById('landingRegTermsList');
             if (termsList) {
                 termsList.innerHTML = landingRegAccountType === 'kuasa'
@@ -15957,7 +15980,7 @@
             const termsAgree = document.getElementById('landingRegTermsAgree')?.checked;
             const btn = document.getElementById('btnLandingRegSubmit');
             if (!btn) return;
-            const isReady = !!termsAgree;
+            const isReady = !!termsAgree && !!landingRegAccountType;
             btn.disabled = !isReady;
             btn.style.opacity = isReady ? '1' : '0.5';
             btn.style.cursor = isReady ? 'pointer' : 'not-allowed';
