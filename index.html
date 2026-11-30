@@ -9833,7 +9833,7 @@
                 case 'ktp':        return accGetImg('imgKtpPreview');
                 case 'npwp':       return accGetImg('imgNpwpPreview');
                 case 'wakil':      return accGetImg('imgKtpWakilPreview') && accGetImg('imgSuratKuasaPreview');
-                case 'bpkb':       return accGetImg('imgOwnershipPreview');
+                case 'bpkb':       return accGetImg('imgOwnershipPreview') && accGetImg('imgOwnership2Preview') && accGetImg('imgOwnership3Preview');
                 case 'sim':        return accGetImg('imgSimPreview');
                 case 'foto':       return (typeof carPhotosData !== 'undefined') && [0, 1, 2, 3].filter(i => !!carPhotosData[i]).length === 4;
                 case 'fotoRangkaMesin': return accGetImg('imgPhRangka') && accGetImg('imgPhMesin');
@@ -9912,7 +9912,10 @@
                     const el = accInitItem(k);
                     if (!el) return;
                     const done = accIsDone(k);
-                    const keepPreview = k === 'ktp' || k === 'npwp';
+                    // BPKB memiliki tiga slot halaman yang harus tetap terlihat agar
+                    // pemohon dapat mengunggah halaman Identitas Pemilik, Identitas
+                    // Kendaraan, dan Dokumen Persyaratan Registrasi Pertama.
+                    const keepPreview = k === 'ktp' || k === 'npwp' || k === 'bpkb';
                     const openState = !done || keepPreview;
                     const collapsedState = done && !keepPreview;
                     el.classList.toggle('done', done);
