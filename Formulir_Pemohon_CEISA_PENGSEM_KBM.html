@@ -5733,6 +5733,24 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         </div>
     </div>
 
+    <!-- ================= POPUP OPSI AKUN PEMOHON ================= -->
+    <div class="logout-popover" id="modalAccountActions" style="width:190px; padding:10px;">
+        <div class="logout-popover-arrow"></div>
+        <button type="button" class="btn-logout-yes" style="width:100%; background:#B91C1C;" onclick="openDeleteAccountConfirm(event)">
+            Hapus Akun
+        </button>
+    </div>
+
+    <!-- ================= POPUP KONFIRMASI HAPUS AKUN ================= -->
+    <div class="logout-popover" id="modalDeleteAccountConfirm" style="width:230px;">
+        <div class="logout-popover-arrow"></div>
+        <div class="logout-popover-title">Hapus akun sekarang?</div>
+        <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-logout-cancel" onclick="closeDeleteAccountConfirm()">Batal</button>
+            <button type="button" class="btn-logout-yes" style="background:#B91C1C;" onclick="confirmDeleteAccountIntent(event)">Ya</button>
+        </div>
+    </div>
+
     <!-- ================= MODAL HAPUS AKUN PEMOHON (WAJIB ALASAN + OTP WA/EMAIL) ================= -->
     <div class="account-popover" id="modalDeleteAccount">
         <div class="account-popover-arrow"></div>
@@ -16170,6 +16188,54 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         function toggleDeleteAccountVisibility(event) {
             if (event) event.stopPropagation();
             if (!currentAuthSession || currentAuthSession.role !== 'pemohon') return;
+            openAccountActionsPopover(event);
+        }
+
+        function positionAccountPopover(id, anchorEl, width) {
+            const modal = document.getElementById(id);
+            if (!modal || !anchorEl) return null;
+            const rect = anchorEl.getBoundingClientRect();
+            const popupWidth = Math.min(width || 230, window.innerWidth - 24);
+            const right = Math.max(12, window.innerWidth - rect.right);
+            const left = Math.min(Math.max(12, window.innerWidth - right - popupWidth), window.innerWidth - popupWidth - 12);
+            modal.style.width = popupWidth + 'px';
+            modal.style.left = left + 'px';
+            modal.style.right = 'auto';
+            modal.style.top = '12px';
+            modal.style.display = 'block';
+            const popupHeight = modal.offsetHeight || 0;
+            const top = Math.max(12, Math.min(rect.bottom + 10, window.innerHeight - popupHeight - 12));
+            modal.style.top = top + 'px';
+            return modal;
+        }
+
+        function openAccountActionsPopover(event) {
+            if (event) event.stopPropagation();
+            if (!currentAuthSession || currentAuthSession.role !== 'pemohon') return;
+            closeDeleteAccountConfirm();
+            closeDeleteAccountModal();
+            positionAccountPopover('modalAccountActions', document.getElementById('headerRoleBadge'), 190);
+        }
+
+        function closeAccountActionsPopover() {
+            const modal = document.getElementById('modalAccountActions');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function openDeleteAccountConfirm(event) {
+            if (event) event.stopPropagation();
+            closeAccountActionsPopover();
+            positionAccountPopover('modalDeleteAccountConfirm', document.getElementById('headerRoleBadge'), 230);
+        }
+
+        function closeDeleteAccountConfirm() {
+            const modal = document.getElementById('modalDeleteAccountConfirm');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function confirmDeleteAccountIntent(event) {
+            if (event) event.stopPropagation();
+            closeDeleteAccountConfirm();
             openDeleteAccountModal(event);
         }
 
@@ -16302,6 +16368,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         function applyUnauthenticatedUI() {
             resetAllFormDataAndState();
             if (typeof resetIdleTimer === 'function') resetIdleTimer(); // Pastikan idle-timeout mati saat tidak ada sesi
+            closeAccountActionsPopover();
+            closeDeleteAccountConfirm();
             closeDeleteAccountModal();
             const badge = document.getElementById('authUserBadge');
             const btnOpenAuth = document.getElementById('btnOpenAuthModal');
@@ -17193,11 +17261,13 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
         // Tutup popup akun jika pengguna mengeklik di luar popup atau badge PEMOHON.
         document.addEventListener('click', function(e) {
+            const actions = document.getElementById('modalAccountActions');
+            const confirm = document.getElementById('modalDeleteAccountConfirm');
             const modal = document.getElementById('modalDeleteAccount');
             const badge = document.getElementById('headerRoleBadge');
-            if (!modal || modal.style.display === 'none') return;
-            if (modal.contains(e.target) || (badge && badge.contains(e.target))) return;
-            closeDeleteAccountModal();
+            if (actions && actions.style.display !== 'none' && !actions.contains(e.target) && !(badge && badge.contains(e.target))) closeAccountActionsPopover();
+            if (confirm && confirm.style.display !== 'none' && !confirm.contains(e.target) && !(badge && badge.contains(e.target))) closeDeleteAccountConfirm();
+            if (modal && modal.style.display !== 'none' && !modal.contains(e.target) && !(badge && badge.contains(e.target))) closeDeleteAccountModal();
         });
 
         function updateDeleteAccountButtonState() {
