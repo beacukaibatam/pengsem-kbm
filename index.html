@@ -3475,7 +3475,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 <div id="headerUserInfoBox" style="display:flex; flex-direction:column; text-align:right; align-items:flex-end;">
                     <div id="headerUserNama" style="font-size:0.86rem; font-weight:800; color:#FFFFFF; line-height:1.2;">Memuat profil...</div>
                     <div id="headerUserDetail" style="display:none;"></div>
-                    <span id="headerRoleBadge" style="display:inline-block; font-size:0.66rem; font-weight:800; padding:2px 8px; border-radius:4px; margin-top:3px; text-transform:uppercase; letter-spacing:0.3px;">PEMOHON</span>
+                    <button type="button" id="headerRoleBadge" onclick="toggleDeleteAccountVisibility(event)" title="Tampilkan opsi akun" style="display:inline-block; font-size:0.66rem; font-weight:800; padding:2px 8px; border-radius:4px; margin-top:3px; text-transform:uppercase; letter-spacing:0.3px; border:0; cursor:pointer;">PEMOHON</button>
                     <button type="button" id="btnDeleteAccountPortal" onclick="openDeleteAccountModal()" title="Hapus Akun" aria-label="Hapus Akun" style="display:none; align-items:center; gap:5px; font-size:0.65rem; font-weight:800; color:#FECACA; background:rgba(185,28,28,.18); border:1px solid rgba(254,202,202,.55); border-radius:6px; padding:3px 7px; margin-top:4px; cursor:pointer;">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                         Hapus Akun
@@ -4363,27 +4363,20 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
         <!-- Langkah 2: Status Kepemilikan Kendaraan -->
         <section class="page-card" id="onboardingStep2" style="display:none; padding:20px 24px; margin-bottom:16px;">
-            <div style="border-bottom:1.5px solid #E2E8F0; padding-bottom:12px; margin-bottom:16px;">
-                <div style="display:inline-block; font-size:0.68rem; font-weight:800; color:#005FAC; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:6px; padding:2px 8px; margin-bottom:6px; text-transform:uppercase;">
-                    Langkah Awal 2 dari 2
-                </div>
                 <h2 style="font-size:1.05rem; font-weight:800; color:#0F172A; margin:0 0 4px 0;">
-                    Kepemilikan Kendaraan
+                    STATUS KENDARAAN
                 </h2>
-                <p style="font-size:0.78rem; color:#64748B; margin:0;">
-                    Pilih status kendaraan.
-                </p>
             </div>
 
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px; margin-bottom:16px;">
                 <!-- Pilihan Milik Sendiri -->
-                <div id="cardKepemilikanSendiri" onclick="if (!event.target.closest('#subBalikNamaWrap')) selectKepemilikanMode('milik_sendiri')" style="cursor:pointer; border:2px solid #CBD5E1; background:#FFFFFF; border-radius:10px; padding:16px; transition:all 0.15s ease;">
+                <div id="cardKepemilikanSendiri" onclick="selectVehicleStatus('milik_sendiri')" style="cursor:pointer; border:2px solid #CBD5E1; background:#FFFFFF; border-radius:10px; padding:16px; transition:all 0.15s ease;">
                     <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
                         <input type="radio" name="radioKepemilikan" id="rbKepemilikanSendiri" value="milik_sendiri" style="width:18px; height:18px; accent-color:#005FAC; cursor:pointer;">
                         <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Milik Sendiri</span>
                     </div>
                     <div style="font-size:0.75rem; color:#475569; padding-left:26px;">
-                        Kendaraan pribadi pemohon.
+                        BPKB/STNK sudah atas nama pemohon.
                         
                         <!-- Pertanyaan Biner Balik Nama BPKB/STNK -->
                         <div id="subBalikNamaWrap" style="display:none; margin-top:12px; padding:10px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px;">
@@ -4407,11 +4400,20 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     </div>
                 </div>
 
+                <!-- Milik sendiri, nama masih pemilik sebelumnya -->
+                <div id="cardKepemilikanBelumBalikNama" onclick="selectVehicleStatus('milik_sendiri_belum_balik_nama')" style="cursor:pointer; border:2px solid #CBD5E1; background:#FFFFFF; border-radius:10px; padding:16px; transition:all 0.15s ease;">
+                    <div style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px;">
+                        <input type="radio" name="radioKepemilikan" id="rbKepemilikanBelumBalikNama" value="milik_sendiri_belum_balik_nama" style="margin-top:2px; width:18px; height:18px; accent-color:#005FAC; cursor:pointer;">
+                        <span style="font-weight:800; font-size:0.92rem; color:#0F172A; line-height:1.25;">Milik Sendiri - Nama Masih Pemilik Sebelumnya</span>
+                    </div>
+                    <div style="font-size:0.75rem; color:#64748B; padding-left:26px;">(Siapkan kuitansi jual beli)</div>
+                </div>
+
                 <!-- Pilihan Sewa -->
-                <div id="cardKepemilikanSewa" onclick="selectKepemilikanMode('sewa')" style="cursor:pointer; border:2px solid #CBD5E1; background:#FFFFFF; border-radius:10px; padding:16px; transition:all 0.15s ease;">
+                <div id="cardKepemilikanSewa" onclick="selectVehicleStatus('sewa')" style="cursor:pointer; border:2px solid #CBD5E1; background:#FFFFFF; border-radius:10px; padding:16px; transition:all 0.15s ease;">
                     <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
                         <input type="radio" name="radioKepemilikan" id="rbKepemilikanSewa" value="sewa" style="width:18px; height:18px; accent-color:#005FAC; cursor:pointer;">
-                        <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Sewa / Rental</span>
+                        <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Sewa</span>
                     </div>
                     <div style="font-size:0.75rem; color:#475569; padding-left:26px;">
                         Siapkan foto/hasil pindai KTP penyewa dan surat perjanjian sewa.
@@ -4421,7 +4423,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
             <!-- Status penguasaan BPKB ditentukan sejak awal agar daftar berkas tahap berikutnya jelas. -->
             <div style="margin-top:4px; padding-top:14px; border-top:1px solid #E2E8F0;">
-                <div style="font-size:0.78rem; font-weight:800; color:#0F172A; margin-bottom:8px;">Status Penguasaan BPKB</div>
+                <div style="font-size:0.78rem; font-weight:800; color:#0F172A; margin-bottom:8px;">STATUS PENGUASAAN BPKB</div>
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:10px;">
                     <div id="cardBpkbAwalSendiri" onclick="selectBpkbStatusMode('bpkb')" style="cursor:pointer; border:2px solid #005FAC; background:#EFF6FF; border-radius:9px; padding:12px; transition:all 0.15s ease;">
                         <div style="display:flex; align-items:flex-start; gap:8px;">
@@ -6975,7 +6977,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (cardSendiri) { cardSendiri.style.borderColor = '#CBD5E1'; cardSendiri.style.background = '#FFFFFF'; }
                 if (rbKuasa) rbKuasa.checked = true;
                 if (rbSendiri) rbSendiri.checked = false;
-                if (subWrap) subWrap.style.display = 'block';
+                if (subWrap) subWrap.style.display = 'none';
                 if (!onboardingState.kuasaTipe) {
                     selectKuasaSubTipe('keluarga_inti');
                 } else {
@@ -7069,18 +7071,23 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         function selectKepemilikanMode(mode) {
             onboardingState.kepemilikan = mode;
             const cardSendiri = document.getElementById('cardKepemilikanSendiri');
+            const cardBelumBalikNama = document.getElementById('cardKepemilikanBelumBalikNama');
             const cardSewa = document.getElementById('cardKepemilikanSewa');
             const rbSendiri = document.getElementById('rbKepemilikanSendiri');
+            const rbBelumBalikNama = document.getElementById('rbKepemilikanBelumBalikNama');
             const rbSewa = document.getElementById('rbKepemilikanSewa');
             const subWrap = document.getElementById('subBalikNamaWrap');
             const btnNext = document.getElementById('btnNextOnboarding2');
 
             if (mode === 'milik_sendiri') {
                 if (cardSendiri) { cardSendiri.style.borderColor = '#005FAC'; cardSendiri.style.background = '#EFF6FF'; }
+                if (cardBelumBalikNama) { cardBelumBalikNama.style.borderColor = '#CBD5E1'; cardBelumBalikNama.style.background = '#FFFFFF'; }
                 if (cardSewa) { cardSewa.style.borderColor = '#CBD5E1'; cardSewa.style.background = '#FFFFFF'; }
                 if (rbSendiri) rbSendiri.checked = true;
+                if (rbBelumBalikNama) rbBelumBalikNama.checked = false;
                 if (rbSewa) rbSewa.checked = false;
-                if (subWrap) subWrap.style.display = 'block';
+                // Kontrol biner lama tetap tersembunyi; status dipilih melalui tiga kartu.
+                if (subWrap) subWrap.style.display = 'none';
                 if (!onboardingState.balikNama) {
                     // Jangan memilih opsi secara otomatis. Status balik nama menentukan
                     // dokumen lanjutan sehingga tombol Lanjut harus tetap terkunci.
@@ -7107,8 +7114,10 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             } else if (mode === 'sewa') {
                 if (cardSewa) { cardSewa.style.borderColor = '#005FAC'; cardSewa.style.background = '#EFF6FF'; }
                 if (cardSendiri) { cardSendiri.style.borderColor = '#CBD5E1'; cardSendiri.style.background = '#FFFFFF'; }
+                if (cardBelumBalikNama) { cardBelumBalikNama.style.borderColor = '#CBD5E1'; cardBelumBalikNama.style.background = '#FFFFFF'; }
                 if (rbSewa) rbSewa.checked = true;
                 if (rbSendiri) rbSendiri.checked = false;
+                if (rbBelumBalikNama) rbBelumBalikNama.checked = false;
                 if (subWrap) subWrap.style.display = 'none';
                 onboardingState.balikNama = '';
                 if (btnNext) {
@@ -7117,6 +7126,41 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     btnNext.style.cursor = 'pointer';
                 }
             }
+            updateVehicleStatusCards();
+        }
+
+        function updateVehicleStatusCards() {
+            const status = onboardingState.kepemilikan === 'sewa'
+                ? 'sewa'
+                : (onboardingState.balikNama === 'ya' ? 'milik_sendiri_belum_balik_nama' : 'milik_sendiri');
+            const cards = {
+                milik_sendiri: document.getElementById('cardKepemilikanSendiri'),
+                milik_sendiri_belum_balik_nama: document.getElementById('cardKepemilikanBelumBalikNama'),
+                sewa: document.getElementById('cardKepemilikanSewa')
+            };
+            const radios = {
+                milik_sendiri: document.getElementById('rbKepemilikanSendiri'),
+                milik_sendiri_belum_balik_nama: document.getElementById('rbKepemilikanBelumBalikNama'),
+                sewa: document.getElementById('rbKepemilikanSewa')
+            };
+            Object.keys(cards).forEach(key => {
+                const selected = key === status;
+                if (cards[key]) {
+                    cards[key].style.borderColor = selected ? '#005FAC' : '#CBD5E1';
+                    cards[key].style.background = selected ? '#EFF6FF' : '#FFFFFF';
+                }
+                if (radios[key]) radios[key].checked = selected;
+            });
+        }
+
+        function selectVehicleStatus(status) {
+            if (status === 'sewa') {
+                selectKepemilikanMode('sewa');
+            } else {
+                selectKepemilikanMode('milik_sendiri');
+                selectBalikNamaOption(status === 'milik_sendiri_belum_balik_nama' ? 'ya' : 'tidak');
+            }
+            updateVehicleStatusCards();
         }
 
         function selectBpkbStatusMode(type, restoring = false) {
@@ -7173,12 +7217,13 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 btnNext.style.opacity = '1';
                 btnNext.style.cursor = 'pointer';
             }
+            updateVehicleStatusCards();
         }
 
         function submitOnboardingStep2() {
             if (!onboardingState.kepemilikan || !onboardingState.bpkbStatus) return;
             if (onboardingState.kepemilikan === 'milik_sendiri' && !onboardingState.balikNama) {
-                showValidationModal(['Pilih status BPKB/STNK: belum balik nama atau sudah balik nama/tangan pertama.'], 'rbBalikNamaYa', 0, 'Status Balik Nama');
+                showValidationModal(['Pilih salah satu status kendaraan terlebih dahulu.'], 'cardKepemilikanSendiri', 0, 'Status Kendaraan');
                 return;
             }
             const s2 = document.getElementById('onboardingStep2');
@@ -16027,6 +16072,14 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     badgeEl.style.color = '#FFFFFF';
                 }
             }
+        }
+
+        function toggleDeleteAccountVisibility(event) {
+            if (event) event.stopPropagation();
+            const btnDel = document.getElementById('btnDeleteAccountPortal');
+            if (!btnDel || !currentAuthSession || currentAuthSession.role !== 'pemohon') return;
+            const visible = btnDel.style.display !== 'none' && btnDel.style.display !== '';
+            btnDel.style.display = visible ? 'none' : 'inline-flex';
         }
 
         async function applyUserRoleUI(role, user) {
