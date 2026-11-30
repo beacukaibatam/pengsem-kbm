@@ -4380,7 +4380,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Milik Sendiri</span>
                     </div>
                     <div style="font-size:0.75rem; color:#475569; padding-left:26px;">
-                        BPKB/STNK sudah atas nama pemohon.
+                        <span id="kepemilikanSendiriHint">Pastikan BPKB/STNK sudah atas nama Anda sebagai pemohon.</span>
                         
                         <!-- Pertanyaan Biner Balik Nama BPKB/STNK -->
                         <div id="subBalikNamaWrap" style="display:none; margin-top:12px; padding:10px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px;">
@@ -6998,7 +6998,13 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const question = document.getElementById('balikNamaQuestion');
             const yesText = document.getElementById('balikNamaYesText');
             const noText = document.getElementById('balikNamaNoText');
+            const ownHint = document.getElementById('kepemilikanSendiriHint');
             const isKuasa = onboardingState.pengurusan === 'kuasa';
+            if (ownHint) {
+                ownHint.innerText = isKuasa
+                    ? 'Pastikan BPKB/STNK sudah atas nama pemohon yang Anda wakili.'
+                    : 'Pastikan BPKB/STNK sudah atas nama Anda sebagai pemohon.';
+            }
             if (question) {
                 question.innerText = isKuasa
                     ? 'Apakah nama pemilik pada BPKB/STNK sudah sesuai dengan pihak yang Anda wakili?'
