@@ -455,4 +455,5 @@
 | 2026-11-30 09:25 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Susun Langkah Awal 1 dari 2 dan Langkah Awal 2 dari 2 secara vertikal (atas-bawah), bukan berdampingan, dengan fungsi pilihan tetap sama. | Uji sintaks lulus, siap rilis |
 | 2026-11-30 09:35 | Codex | server.py, AGENTS_SYNC.md | Tambahkan ekstraksi dan sanitasi alamat pada respons Vision AI NPWP agar otomatis mengisi kolom Alamat Sesuai NPWP. | Uji sintaks lulus, siap rilis |
 | 2026-11-30 09:45 | Codex | server.py, AGENTS_SYNC.md | Sesuaikan pembacaan dua pola kartu NPWP lama dan baru untuk nomor NPWP, nama wajib pajak, serta alamat, pada Vision AI dan parser lokal. | Uji sintaks lulus, siap rilis |
+| 2026-11-30 10:00 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, server.py, AGENTS_SYNC.md | Perjelas tiga slot BPKB menjadi Halaman Identitas Pemilik, Halaman Identitas Kendaraan, dan Halaman Dokumen Persyaratan Registrasi Pertama; perbaiki validasi agar sidik jari BPKB eksplisit tidak keliru dianggap NPWP. | Zero-diff dan py_compile lulus, siap rilis |
 

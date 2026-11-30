@@ -4861,14 +4861,14 @@
 
                         <!-- Deskripsi dinamis BPKB / Leasing -->
                         <div id="descOwnershipDoc" style="font-size:0.70rem; color:#64748B; margin-bottom:6px;">
-                            Unggah foto/hasil pindai BPKB asli berwarna: Halaman 1 Identitas Kendaraan, Halaman 2 Pendaftaran Pertama, dan Halaman 3 Penyerahan Kepemilikan.
+                            Unggah foto/hasil pindai BPKB asli berwarna: Halaman Identitas Pemilik, Halaman Identitas Kendaraan, dan Halaman Dokumen Persyaratan Registrasi Pertama.
                         </div>
 
                         <!-- 3 Slot BPKB Klik Langsung -->
                         <div id="bpkbThreeSlotsWrap" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:6px;">
                             <!-- Hal 1 -->
                             <div style="display:flex; flex-direction:column; gap:3px;">
-                                <div class="preview-box" id="previewOwnershipBox" onclick="pickFile('ownership')" title="Klik kotak ini untuk unggah BPKB Hal. 1" style="aspect-ratio:1.58/1; border-radius:7px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                                <div class="preview-box" id="previewOwnershipBox" onclick="pickFile('ownership')" title="Klik kotak ini untuk unggah BPKB: Halaman Identitas Pemilik" style="aspect-ratio:1.58/1; border-radius:7px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
                                     <div class="laser-line" id="laserOwnership" style="display:none;">
                                         <div class="reticle-bracket rb-tl"></div><div class="reticle-bracket rb-tr"></div>
                                         <div class="reticle-bracket rb-bl"></div><div class="reticle-bracket rb-br"></div>
@@ -4876,34 +4876,31 @@
                                     </div>
                                     <div id="phOwnership" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#94A3B8; text-align:center; padding:4px;">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-                                        <span style="font-size:0.68rem; font-weight:700; color:#005FAC;">Hal. 1</span>
-                                        <span style="font-size:0.60rem; color:#64748B;">Identitas</span>
+                                        <span style="font-size:0.68rem; font-weight:700; color:#005FAC;">Halaman Identitas Pemilik</span>
                                     </div>
-                                    <img decoding="async" id="imgOwnershipPreview" src="" alt="BPKB Hal 1" style="display:none; border-radius:5px;">
+                                    <img decoding="async" id="imgOwnershipPreview" src="" alt="BPKB Halaman Identitas Pemilik" style="display:none; border-radius:5px;">
                                     <span class="click-upload-hint" id="hintOwnershipBox" style="display:none; font-size:0.58rem; padding:1px 5px;">Ganti</span>
                                 </div>
                             </div>
                             <!-- Hal 2 -->
                             <div style="display:flex; flex-direction:column; gap:3px;">
-                                <div class="preview-box" id="previewOwnership2Box" onclick="document.getElementById('fileOwnership2Input').click()" title="Klik kotak ini untuk unggah BPKB Hal. 2" style="aspect-ratio:1.58/1; border-radius:7px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                                <div class="preview-box" id="previewOwnership2Box" onclick="document.getElementById('fileOwnership2Input').click()" title="Klik kotak ini untuk unggah BPKB: Halaman Identitas Kendaraan" style="aspect-ratio:1.58/1; border-radius:7px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
                                     <div id="phOwnership2" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#94A3B8; text-align:center; padding:4px;">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-                                        <span style="font-size:0.68rem; font-weight:700; color:#005FAC;">Hal. 2</span>
-                                        <span style="font-size:0.60rem; color:#64748B;">Pendaftaran</span>
+                                        <span style="font-size:0.68rem; font-weight:700; color:#005FAC;">Halaman Identitas Kendaraan</span>
                                     </div>
-                                    <img decoding="async" id="imgOwnership2Preview" src="" alt="BPKB Hal 2" style="display:none; border-radius:5px;">
+                                    <img decoding="async" id="imgOwnership2Preview" src="" alt="BPKB Halaman Identitas Kendaraan" style="display:none; border-radius:5px;">
                                     <span class="click-upload-hint" id="hintOwnership2Box" style="display:none; font-size:0.58rem; padding:1px 5px;">Ganti</span>
                                 </div>
                             </div>
                             <!-- Hal 3 -->
                             <div style="display:flex; flex-direction:column; gap:3px;">
-                                <div class="preview-box" id="previewOwnership3Box" onclick="document.getElementById('fileOwnership3Input').click()" title="Klik kotak ini untuk unggah BPKB Hal. 3" style="aspect-ratio:1.58/1; border-radius:7px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                                <div class="preview-box" id="previewOwnership3Box" onclick="document.getElementById('fileOwnership3Input').click()" title="Klik kotak ini untuk unggah BPKB: Halaman Dokumen Persyaratan Registrasi Pertama" style="aspect-ratio:1.58/1; border-radius:7px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
                                     <div id="phOwnership3" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#94A3B8; text-align:center; padding:4px;">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-                                        <span style="font-size:0.68rem; font-weight:700; color:#005FAC;">Hal. 3</span>
-                                        <span style="font-size:0.60rem; color:#64748B;">Kepemilikan</span>
+                                        <span style="font-size:0.68rem; font-weight:700; color:#005FAC;">Halaman Dokumen Persyaratan Registrasi Pertama</span>
                                     </div>
-                                    <img decoding="async" id="imgOwnership3Preview" src="" alt="BPKB Hal 3" style="display:none; border-radius:5px;">
+                                    <img decoding="async" id="imgOwnership3Preview" src="" alt="BPKB Halaman Dokumen Persyaratan Registrasi Pertama" style="display:none; border-radius:5px;">
                                     <span class="click-upload-hint" id="hintOwnership3Box" style="display:none; font-size:0.58rem; padding:1px 5px;">Ganti</span>
                                 </div>
                             </div>
@@ -8920,9 +8917,9 @@
                 'ktp': 'KTP Pemohon',
                 'ktpWakil': 'KTP Kuasa Pemohon',
                 'npwp': 'Kartu NPWP',
-                'ownership': (currentOwnershipDocType === 'bpkb' ? 'BPKB Hal. 1' : 'Surat Keterangan Leasing/Bank Lembar 1'),
-                'ownership_2': (currentOwnershipDocType === 'bpkb' ? 'BPKB Hal. 2' : 'Surat Keterangan Leasing/Bank Lembar 2'),
-                'ownership_3': (currentOwnershipDocType === 'bpkb' ? 'BPKB Hal. 3' : 'Surat Keterangan Leasing/Bank Lembar 3'),
+                'ownership': (currentOwnershipDocType === 'bpkb' ? 'BPKB — Halaman Identitas Pemilik' : 'Surat Keterangan Leasing/Bank Lembar 1'),
+                'ownership_2': (currentOwnershipDocType === 'bpkb' ? 'BPKB — Halaman Identitas Kendaraan' : 'Surat Keterangan Leasing/Bank Lembar 2'),
+                'ownership_3': (currentOwnershipDocType === 'bpkb' ? 'BPKB — Halaman Dokumen Persyaratan Registrasi Pertama' : 'Surat Keterangan Leasing/Bank Lembar 3'),
                 'stnk': 'STNK Lembar 1',
                 'stnk_2': 'STNK Lembar 2 (TBPKP)',
                 'bukuNikah': 'Buku Nikah / Kartu Keluarga',
@@ -10818,7 +10815,15 @@
                     }
                     const rawText = (ocrRes && ocrRes.text) ? ocrRes.text : '';
                     // Validasi sidik jari teks di sisi klien (Anti-Mismatch 100% Offline)
-                    const clientDetectedOwnership = detectDocumentPatternClient(rawText);
+                    let clientDetectedOwnership = detectDocumentPatternClient(rawText);
+                    // Beberapa halaman BPKB memuat kop/istilah perpajakan yang dapat
+                    // mengangkat skor NPWP. Jika sidik jari BPKB eksplisit terlihat,
+                    // prioritaskan jenis dokumen yang sesuai slot unggah.
+                    if ((target === 'ownership' || target === 'ownership_2' || target === 'ownership_3') &&
+                        clientDetectedOwnership === 'NPWP' &&
+                        /\b(?:BPKB|BUKU\s+PEMILIK\s+KENDARAAN\s+BERMOTOR)\b/i.test(rawText)) {
+                        clientDetectedOwnership = 'BPKB';
+                    }
                     if (clientDetectedOwnership !== 'UNKNOWN' && clientDetectedOwnership !== 'BPKB' && clientDetectedOwnership !== 'SURAT_LEASING') {
                         showDocumentMismatchAlert('ownership', clientDetectedOwnership);
                         setDocCardState('ownership', 'manual', `⚠️ Dokumen TIDAK SESUAI — seharusnya BPKB atau Surat Leasing, terdeteksi sebagai ${clientDetectedOwnership}. Mohon unggah ulang.`);

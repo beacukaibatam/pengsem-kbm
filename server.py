@@ -971,6 +971,12 @@ def check_document_type_mismatch(target, parsed_data, raw_text=''):
     
     # Prioritas: Jika Gemini Vision AI mendeteksi atau jika Pattern Text mendeteksi
     detected_candidate = detected_raw.upper().replace(' ', '_') if detected_raw else detected_pattern
+
+    # Halaman BPKB tertentu dapat memuat istilah/kop perpajakan sehingga Vision AI
+    # atau skor umum salah memilih NPWP. Jika sidik jari BPKB eksplisit terlihat,
+    # prioritaskan hasil BPKB untuk seluruh slot ownership/bpkb.
+    if target in ('ownership', 'bpkb') and detected_pattern == 'BPKB':
+        detected_candidate = 'BPKB'
     
     if not detected_candidate or detected_candidate == 'UNKNOWN':
         # Cek apakah teks jelas mengandung dokumen lain
