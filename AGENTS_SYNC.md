@@ -448,4 +448,5 @@
 | 2026-11-30 00:05 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Ringkas label tombol autentikasi menjadi “Masuk” dan “Daftar”. | Uji sintaks lulus |
 | 2026-11-30 00:10 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, mockup_registrasi_peran_3opsi.html, AGENTS_SYNC.md | Hapus keterangan tambahan di bawah pilihan Pemohon dan Kuasa Pemohon agar tampilan lebih ringkas. | Uji sintaks lulus |
 | 2026-11-30 00:20 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Susun pilihan Pemohon/Kuasa Pemohon di bagian paling atas registrasi, tampilkan pertanyaan identitas setelah peran dipilih, dan berikan judul konteks sesuai peran yang dipilih. | Uji sintaks lulus, siap rilis |
+| 2026-11-30 08:45 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Perbaiki gulir registrasi pada ponsel dengan membebaskan tinggi dan overflow kolom autentikasi agar seluruh formulir, persetujuan, dan tombol Daftar dapat diakses. | Uji sintaks lulus, siap rilis |
 

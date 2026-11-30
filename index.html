@@ -2556,10 +2556,18 @@
                 flex: 1 1 auto !important;
                 width: 100% !important;
                 max-width: 480px !important;
-                min-height: 100vh !important;
+                min-height: auto !important;
                 padding: 20px 16px 60px 16px !important;
                 box-shadow: none !important;
                 margin: 0 auto !important;
+                overflow: visible !important;
+            }
+            /* Di ponsel, biarkan dokumen utama yang menggulir. Kontainer kolom
+               tidak boleh mengunci tinggi viewport karena formulir registrasi
+               memang lebih panjang daripada satu layar. */
+            body.landing-page #viewAuthLanding,
+            body.landing-page .split-container {
+                overflow: visible !important;
             }
             /* Kolase raksasa di kanan disembunyikan agar tidak jatuh ke bawah form */
             .right-col {
