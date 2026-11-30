@@ -3318,6 +3318,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 /* Panel status kendaraan tidak memakai garis pemisah internal. */
 #viewFormulir #onboardingStep2>div:first-child,
 #viewFormulir #onboardingStep2>div:nth-child(2){border-top:0!important;border-bottom:0!important}
+/* Jarak judul dan tiga pilihan disamakan dengan judul BPKB dan dua pilihannya. */
+#viewFormulir #onboardingStep2>div:first-child{padding-bottom:0!important;margin-bottom:8px!important}
 /* Navigasi Langkah Awal 2 berada di bawah kartu jawaban dan selalu rata kanan. */
 #viewFormulir #onboardingStep2>div:last-child{justify-content:flex-end!important; margin-top:16px!important; padding-top:4px!important;}
 /* Onboarding gabungan: dua pertanyaan berada dalam satu layar agar alur lebih singkat. */
@@ -4427,7 +4429,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
             <!-- Status penguasaan BPKB ditentukan sejak awal agar daftar berkas tahap berikutnya jelas. -->
             <div style="margin-top:4px; padding-top:14px;">
-                <div style="font-size:1.05rem; font-weight:800; color:#0F172A; margin-bottom:8px;">STATUS PENGUASAAN BPKB (Buku Pemilik Kendaraan Bermotor)</div>
+                <div style="font-size:1.05rem; font-weight:800; color:#0F172A; margin-bottom:8px;">STATUS PENGUASAAN BPKB</div>
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:10px;">
                     <div id="cardBpkbAwalSendiri" onclick="selectBpkbStatusMode('bpkb')" style="cursor:pointer; border:2px solid #005FAC; background:#EFF6FF; border-radius:9px; padding:12px; transition:all 0.15s ease;">
                         <div style="display:flex; align-items:flex-start; gap:8px;">
