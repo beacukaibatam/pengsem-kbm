@@ -3276,6 +3276,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 /* Kartu pilihan mengikuti isi masing-masing, bukan tinggi kartu terpanjang. */
 #viewFormulir #onboardingStep1>div:nth-child(2),
 #viewFormulir #onboardingStep2>div:nth-child(2){align-items:start!important}
+/* Navigasi Langkah Awal 2 berada di bawah kartu jawaban dan selalu rata kanan. */
+#viewFormulir #onboardingStep2>div:last-child{justify-content:flex-end!important; margin-top:16px!important; padding-top:4px!important;}
 /* Onboarding gabungan: dua pertanyaan berada dalam satu layar agar alur lebih singkat. */
 #viewFormulir .main-container.onboarding-combined{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:10px}
 #viewFormulir .main-container.onboarding-combined #onboardingStep1,
