@@ -362,11 +362,14 @@
         }
 
         /* Satu titik simpan draf yang konsisten di seluruh tahap formulir. */
+        .draft-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            min-height: 42px;
+            margin: 0 0 10px;
+        }
         #btnGlobalSaveDraft {
-            position: fixed;
-            right: 24px;
-            bottom: 22px;
-            z-index: 1200;
             display: none;
             align-items: center;
             gap: 7px;
@@ -385,9 +388,8 @@
             display: none !important;
         }
         @media (max-width: 600px) {
+            .draft-toolbar { margin: 0 0 8px; }
             #btnGlobalSaveDraft {
-                right: 12px;
-                bottom: calc(12px + env(safe-area-inset-bottom));
                 min-height: 40px;
                 padding: 8px 12px;
                 font-size: 0.78rem;
@@ -4240,11 +4242,13 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
     <!-- ================= PORTAL VIEW 2: FORMULIR PEMOHON ================= -->
     <div id="viewFormulir" style="display:none;">
+        <!-- tombol Simpan Draf dipindahkan ke toolbar di dalam main-container -->
+        <!--
         <button type="button" id="btnGlobalSaveDraft" class="btn btn-primary" onclick="manualSaveDraft()" aria-label="Simpan draf formulir">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline></svg>
             <span class="draft-save-label">Simpan Draf</span>
             <span class="draft-save-time" id="globalDraftSaveTime"></span>
-        </button>
+        </button> -->
 <!-- Wizard Progress Bar (Di Luar Header, Menempel / Stay saat Halaman Discroll) -->
     <!-- Bilah Pelacak Tahapan Flat 3 Langkah -->
     <div class="stepper-flat-bar">
@@ -4287,6 +4291,13 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
     </div>
 
     <div class="main-container">
+        <div class="draft-toolbar" aria-label="Penyimpanan draf formulir">
+            <button type="button" id="btnGlobalSaveDraft" class="btn btn-primary" onclick="manualSaveDraft()" aria-label="Simpan draf formulir">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline></svg>
+                <span class="draft-save-label">Simpan Draf</span>
+                <span class="draft-save-time" id="globalDraftSaveTime"></span>
+            </button>
+        </div>
 
         <!-- ================= ONBOARDING PERTANYAAN STATUS & PANDUAN DOKUMEN (BAGIAN B & C) ================= -->
         <!-- Langkah 1: Status Pengurusan Permohonan -->
