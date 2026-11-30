@@ -10183,6 +10183,13 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         }
 
         async function restoreFormDraft() {
+            // Tandai proses pemulihan sejak sebelum request dimulai. Inisialisasi
+            // formulir memanggil syncValues(), yang biasanya menjadwalkan autosave;
+            // tanpa guard ini, snapshot kosong dapat menimpa draf server sebelum
+            // respons draft-load selesai (data dokumen lalu hilang setelah refresh).
+            clearTimeout(_draftAutosaveTimer);
+            _draftAutosaveTimer = null;
+            _draftRestoring = true;
             try {
                 let token = '';
                 try { token = localStorage.getItem('kbm_session_token') || ''; } catch (e) {}
@@ -10291,8 +10298,6 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         }
                     }
                 }
-
-                _draftRestoring = true;
 
                 if (draft.ocr) {
                     Object.assign(docOcrStore.ktp, draft.ocr.ktp || {});
