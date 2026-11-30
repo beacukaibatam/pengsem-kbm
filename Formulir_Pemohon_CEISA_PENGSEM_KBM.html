@@ -4404,7 +4404,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                     <input type="radio" name="radioBalikNama" id="rbBalikNamaTidak" value="tidak" onchange="selectBalikNamaOption('tidak')">
                                     <span>
                                         <span id="balikNamaNoText">Tidak</span>
-                                        <span id="balikNamaNoHint" style="display:block; margin-top:2px; color:#64748B; font-size:0.73rem; font-weight:500; line-height:1.35;">(Siapkan kuitansi jual beli bermeterai dan KTP pemilik sebelumnya.)</span>
+                                        <span id="balikNamaNoHint" style="display:block; margin-top:2px; color:#64748B; font-size:0.73rem; font-weight:500; line-height:1.35;">(Siapkan surat jual beli bermeterai dan KTP pemilik sebelumnya.)</span>
                                     </span>
                                 </label>
                             </div>
@@ -4418,7 +4418,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <input type="radio" name="radioKepemilikan" id="rbKepemilikanBelumBalikNama" value="milik_sendiri_belum_balik_nama" style="margin-top:2px; width:18px; height:18px; accent-color:#005FAC; cursor:pointer;">
                         <span style="font-weight:800; font-size:0.92rem; color:#0F172A; line-height:1.25;">Milik Sendiri - Nama Masih Pemilik Sebelumnya</span>
                     </div>
-                    <div style="font-size:0.75rem; color:#64748B; padding-left:26px;">Mohon siapkan kuitansi jual beli</div>
+                    <div style="font-size:0.75rem; color:#64748B; padding-left:26px;">Mohon siapkan surat jual beli</div>
                 </div>
 
                 <!-- Pilihan Sewa -->
@@ -7043,7 +7043,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 noText.innerText = 'Tidak';
             }
             const noHint = document.getElementById('balikNamaNoHint');
-            if (noHint) noHint.innerText = '(Siapkan kuitansi jual beli bermeterai dan KTP pemilik sebelumnya.)';
+            if (noHint) noHint.innerText = '(Siapkan surat jual beli bermeterai dan KTP pemilik sebelumnya.)';
         }
 
         function selectKuasaSubTipe(tipe) {
