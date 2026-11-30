@@ -6858,6 +6858,26 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (step2) step2.style.display = 'block';
         }
 
+        function returnRegisteredApplicantToDocumentGuide() {
+            if (!hasFixedRegisteredRole()) return;
+            onboardingCompleted = false;
+            const container = document.querySelector('#viewFormulir .main-container');
+            const step1 = document.getElementById('onboardingStep1');
+            const step2 = document.getElementById('onboardingStep2');
+            const guide = document.getElementById('onboardingDocGuide');
+            const wizardCard = document.getElementById('wizardStepBtn1')?.closest('.page-card');
+            if (container) container.classList.remove('onboarding-combined');
+            if (step1) step1.style.display = 'none';
+            if (step2) step2.style.display = 'none';
+            if (guide) guide.style.display = 'block';
+            if (wizardCard) wizardCard.style.display = 'none';
+            for (let i = 1; i <= 4; i++) {
+                const pageEl = document.getElementById('page-' + i);
+                if (pageEl) pageEl.classList.remove('active');
+            }
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
         function selectPengurusanMode(mode) {
             onboardingState.pengurusan = mode;
             const cardSendiri = document.getElementById('cardPengurusanSendiri');
@@ -7328,7 +7348,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             // Akun pemohon yang sudah terdaftar tidak boleh kembali ke pertanyaan
             // onboarding lama; tombol kembali dari panel formulir tetap di tahap KTP/NPWP.
             if (hasFixedRegisteredRole()) {
-                hideRegisteredApplicantOnboardingStatus();
+                returnRegisteredApplicantToDocumentGuide();
                 return;
             }
             onboardingCompleted = false;
@@ -7463,7 +7483,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (direction < 0 && formPanelIndex === 0) {
                 if (currentPage === 1) {
                     if (hasFixedRegisteredRole()) {
-                        hideRegisteredApplicantOnboardingStatus();
+                        returnRegisteredApplicantToDocumentGuide();
                         return;
                     }
                     editOnboardingAnswers();
