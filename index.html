@@ -6883,7 +6883,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             pengurusan: 'sendiri',
             kuasaTipe: '',
             kepemilikan: 'milik_sendiri',
-            balikNama: 'tidak',
+            // Wajib dipilih pengguna; jangan menganggap kendaraan sudah balik nama.
+            balikNama: '',
             bpkbStatus: 'bpkb'
         };
         let onboardingCompleted = false;
@@ -7041,7 +7042,21 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (rbSewa) rbSewa.checked = false;
                 if (subWrap) subWrap.style.display = 'block';
                 if (!onboardingState.balikNama) {
-                    selectBalikNamaOption('tidak');
+                    // Jangan memilih opsi secara otomatis. Status balik nama menentukan
+                    // dokumen lanjutan sehingga tombol Lanjut harus tetap terkunci.
+                    const lblYa = document.getElementById('lblBalikNamaYa');
+                    const lblTidak = document.getElementById('lblBalikNamaTidak');
+                    const rbYa = document.getElementById('rbBalikNamaYa');
+                    const rbTidak = document.getElementById('rbBalikNamaTidak');
+                    if (lblYa) { lblYa.style.borderColor = '#CBD5E1'; lblYa.style.background = '#FFFFFF'; lblYa.style.color = '#334155'; }
+                    if (lblTidak) { lblTidak.style.borderColor = '#CBD5E1'; lblTidak.style.background = '#FFFFFF'; lblTidak.style.color = '#334155'; }
+                    if (rbYa) rbYa.checked = false;
+                    if (rbTidak) rbTidak.checked = false;
+                    if (btnNext) {
+                        btnNext.disabled = true;
+                        btnNext.style.opacity = '0.5';
+                        btnNext.style.cursor = 'not-allowed';
+                    }
                 } else {
                     if (btnNext) {
                         btnNext.disabled = false;
@@ -7122,6 +7137,10 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
         function submitOnboardingStep2() {
             if (!onboardingState.kepemilikan || !onboardingState.bpkbStatus) return;
+            if (onboardingState.kepemilikan === 'milik_sendiri' && !onboardingState.balikNama) {
+                showValidationModal(['Pilih status BPKB/STNK: belum balik nama atau sudah balik nama/tangan pertama.'], 'rbBalikNamaYa', 0, 'Status Balik Nama');
+                return;
+            }
             const s2 = document.getElementById('onboardingStep2');
             const s1 = document.getElementById('onboardingStep1');
             const dg = document.getElementById('onboardingDocGuide');
@@ -9578,7 +9597,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 pengurusan: 'sendiri',
                 kuasaTipe: '',
                 kepemilikan: 'milik_sendiri',
-                balikNama: 'tidak',
+                balikNama: '',
                 bpkbStatus: 'bpkb'
             };
             uploadedKtpWakilDataUrl = '';
