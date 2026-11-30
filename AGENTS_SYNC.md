@@ -450,4 +450,5 @@
 | 2026-11-30 00:20 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Susun pilihan Pemohon/Kuasa Pemohon di bagian paling atas registrasi, tampilkan pertanyaan identitas setelah peran dipilih, dan berikan judul konteks sesuai peran yang dipilih. | Uji sintaks lulus, siap rilis |
 | 2026-11-30 08:45 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Perbaiki gulir registrasi pada ponsel dengan membebaskan tinggi dan overflow kolom autentikasi agar seluruh formulir, persetujuan, dan tombol Daftar dapat diakses. | Uji sintaks lulus, siap rilis |
 | 2026-11-30 08:55 | Codex | server.py, AGENTS_SYNC.md | Perbaiki validasi OTP penghapusan akun: pertahankan OTP JSON terbaru saat sinkronisasi dengan SQLite dan cocokkan OTP berdasarkan metadata akun yang sama ketika format identitas sesi berubah. | Uji sintaks lulus, siap rilis |
+| 2026-11-30 09:00 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Ubah label panduan “STNK Asli (2 Lembar)” menjadi “STNK Asli”. | Uji sintaks lulus, siap rilis |
 
