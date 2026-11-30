@@ -1856,7 +1856,11 @@ def load_db_otp():
     try:
         db_otps = database.load_all_registration_otps()
         if db_otps:
-            otps.update(db_otps)
+            # JSON ditulis terlebih dahulu pada setiap penerbitan OTP. Jika
+            # kedua sumber memuat kunci yang sama, pertahankan salinan JSON
+            # yang paling baru; SQLite tetap menjadi fallback lintas worker.
+            for otp_key, otp_value in db_otps.items():
+                otps.setdefault(otp_key, otp_value)
     except Exception as e:
         print('[!] Error syncing SQLite OTPs:', e)
 
@@ -3713,6 +3717,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 otps[otp_key] = {
                     'otp': otp_code,
                     'expires_at': time.time() + 300,
+                    'account_id': str(user.get('id') or ''),
                     'phone': phone,
                     'email': email,
                     'nama': nama,
@@ -3829,6 +3834,23 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
             otps = load_db_otp()
             otp_key = 'delete_account:' + acct_key
+            # Sesi lama dapat memuat bentuk identitas akun yang berbeda
+            # (misalnya id vs nomor WhatsApp). Cari hanya OTP penghapusan yang
+            # metadata-nya cocok dengan akun aktif, tanpa pernah menerima OTP
+            # milik akun lain.
+            if otp_key not in otps:
+                account_id = str(user.get('id') or '').strip()
+                account_phone = _normalize_phone_id(user.get('phone') or '')
+                account_email = str(user.get('email') or '').strip().lower()
+                for candidate_key, candidate in otps.items():
+                    if not str(candidate_key).startswith('delete_account:'):
+                        continue
+                    candidate_id = str(candidate.get('account_id') or '').strip()
+                    candidate_phone = _normalize_phone_id(candidate.get('phone') or '')
+                    candidate_email = str(candidate.get('email') or '').strip().lower()
+                    if (account_id and candidate_id == account_id) or (account_phone and candidate_phone == account_phone) or (account_email and candidate_email == account_email):
+                        otp_key = candidate_key
+                        break
             if otp_key not in otps:
                 self._send_json_error(400, 'Kode OTP belum diminta atau sudah kedaluwarsa. Silakan minta kode baru.')
                 return
