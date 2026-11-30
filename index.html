@@ -3322,12 +3322,14 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 #viewFormulir #onboardingStep2>div:first-child{padding-bottom:0!important;margin-bottom:8px!important}
 /* Navigasi Langkah Awal 2 berada di bawah kartu jawaban dan selalu rata kanan. */
 #viewFormulir #onboardingStep2>div:last-child{justify-content:flex-end!important; margin-top:16px!important; padding-top:4px!important;}
+#viewFormulir #onboardingStep2 .onboarding-foot-left{flex-wrap:wrap}
 /* Onboarding gabungan: dua pertanyaan berada dalam satu layar agar alur lebih singkat. */
 #viewFormulir .main-container.onboarding-combined{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:10px}
 #viewFormulir .main-container.onboarding-combined #onboardingStep1,
 #viewFormulir .main-container.onboarding-combined #onboardingStep2{display:block!important;margin:0!important;min-width:0}
 #viewFormulir .main-container.onboarding-combined #onboardingStep1>div:last-child{display:none!important}
 #viewFormulir .main-container.onboarding-combined #onboardingStep2>div:last-child button:first-child{display:none!important}
+#viewFormulir .main-container.onboarding-combined #onboardingStep2 .onboarding-foot-left button{display:none!important}
 #viewFormulir .main-container.onboarding-combined #onboardingStep2>div:last-child{justify-content:flex-end!important}
 #viewFormulir .main-container.onboarding-combined #onboardingStep1>div:first-child,
 #viewFormulir .main-container.onboarding-combined #onboardingStep2>div:first-child{margin-bottom:8px!important;padding-bottom:7px!important}
@@ -4452,14 +4454,15 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 </div>
             </div>
 
-            <div class="onboarding-abbreviation-note" style="font-size:0.70rem; color:#64748B; margin-top:10px; line-height:1.4;">
-                Catatan: BPKB = Buku Pemilik Kendaraan Bermotor; STNK = Surat Tanda Nomor Kendaraan.
-            </div>
-
             <div style="display:flex; justify-content:space-between; align-items:center;">
-                <button type="button" class="btn btn-secondary" onclick="backToOnboardingStep1()">
-                    ◂ Kembali ke Langkah 1
-                </button>
+                <div class="onboarding-foot-left" style="display:flex; align-items:center; gap:14px; min-width:0;">
+                    <div class="onboarding-abbreviation-note" style="font-size:0.70rem; color:#64748B; line-height:1.4;">
+                        Catatan: BPKB = Buku Pemilik Kendaraan Bermotor; STNK = Surat Tanda Nomor Kendaraan.
+                    </div>
+                    <button type="button" class="btn btn-secondary" onclick="backToOnboardingStep1()">
+                        ◂ Kembali ke Langkah 1
+                    </button>
+                </div>
                 <button type="button" class="btn btn-primary" id="btnNextOnboarding2" onclick="submitOnboardingStep2()" disabled style="opacity:0.5; cursor:not-allowed;">
                     Lanjut ➔
                 </button>
