@@ -376,10 +376,11 @@
             display: none;
             align-items: center;
             gap: 7px;
-            min-height: 42px;
-            padding: 9px 16px;
+            min-height: 32px;
+            padding: 5px 10px;
             border-radius: 9px;
             box-shadow: 0 6px 16px rgba(0, 68, 124, 0.24);
+            font-size: 0.74rem;
             white-space: nowrap;
         }
         #btnGlobalSaveDraft .draft-save-time {
@@ -392,9 +393,9 @@
         }
         @media (max-width: 600px) {
             #btnGlobalSaveDraft {
-                min-height: 40px;
-                padding: 8px 12px;
-                font-size: 0.78rem;
+                min-height: 30px;
+                padding: 5px 9px;
+                font-size: 0.70rem;
             }
             #btnGlobalSaveDraft .draft-save-time { display: none; }
         }
@@ -6805,7 +6806,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (success) {
                     const stamp = document.getElementById('globalDraftSaveTime');
                     if (stamp) stamp.textContent = 'Tersimpan ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                    showSuccessModal('Draf Tersimpan', 'Data formulir tersimpan ke server. Berkas yang sudah diunggah disiapkan untuk arsip Google Drive dan tetap dapat dipulihkan saat Anda masuk kembali.', 'Lanjutkan');
+                    showSuccessModal('Draf Tersimpan', 'Data dan berkas Anda tersimpan dan dapat dipulihkan saat Anda masuk kembali.', 'Lanjutkan');
                 } else {
                     showAppAlert('Gagal menyimpan draf ke database server. Mohon periksa koneksi internet Anda lalu coba lagi. JANGAN tutup atau muat ulang halaman sebelum draf berhasil disimpan.', 'error');
                 }
