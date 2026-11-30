@@ -1016,6 +1016,8 @@
             flex-direction: column;
             gap: 4px;
         }
+        /* Atribut HTML `hidden` harus tetap menang meskipun .form-group punya display:flex. */
+        #groupNomorSuratLeasing[hidden] { display: none !important; }
 
         .form-group.full {
             grid-column: span 2;
@@ -4928,9 +4930,9 @@
                             Dokumen Tambahan — BPKB di Leasing/Bank:
                         </div>
                         <div class="cards-grid-2col">
-                            <!-- Surat Keterangan BPKB dari Leasing/Bank -->
+                            <!-- Surat Keterangan Terkait BPKB dari Leasing/Bank -->
                             <div style="background:#FFFFFF; border:1px solid #FCD34D; border-radius:8px; padding:10px;">
-                                <div style="font-size:0.73rem; font-weight:700; color:#92400E; margin-bottom:6px;">1. Surat Keterangan BPKB dari Leasing/Bank</div>
+                                <div style="font-size:0.73rem; font-weight:700; color:#92400E; margin-bottom:6px;">1. Surat Keterangan Terkait BPKB</div>
                                 <div class="preview-box" id="previewSuratLeasingBox" onclick="document.getElementById('fileSuratLeasingInput').click()" style="aspect-ratio:1.58/1; margin-bottom:4px; cursor:pointer; background:#F8FAFC; border:1.5px dashed #CBD5E1; border-radius:6px; display:flex; align-items:center; justify-content:center;">
                                     <div id="phSuratLeasing" style="font-size:0.68rem; color:#64748B; text-align:center; padding:4px;">
                                         📷 Klik unggah Surat Keterangan
@@ -5090,7 +5092,7 @@
                                 <input type="text" id="kbm_nobpkb" class="form-input mono" placeholder="Nomor BPKB" oninput="syncValues()">
                             </div>
                             <div class="form-group" id="groupNomorSuratLeasing" hidden>
-                                <label class="form-label" for="kbm_nomor_surat_leasing">Nomor Surat Keterangan Leasing</label>
+                                <label class="form-label" for="kbm_nomor_surat_leasing">Nomor Surat Keterangan Terkait BPKB</label>
                                 <input type="text" id="kbm_nomor_surat_leasing" class="form-input mono" oninput="syncValues()">
                             </div>
                             <div class="form-group">
@@ -7523,7 +7525,7 @@
             if (stepNum === 2) {
                 checkField('kbm_nobpkb', 'Nomor BPKB');
                 if (currentOwnershipDocType === 'leasing') {
-                    checkField('kbm_nomor_surat_leasing', 'Nomor Surat Keterangan Leasing');
+                    checkField('kbm_nomor_surat_leasing', 'Nomor Surat Keterangan Terkait BPKB');
                     for (const [id, label] of [
                         ['imgOwnershipPreview', 'Unggah Surat Keterangan Leasing'],
                         ['imgPerjanjianKreditPreview', 'Unggah salinan/hasil pindai perjanjian kredit']
