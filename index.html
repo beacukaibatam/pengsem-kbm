@@ -4392,9 +4392,12 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                     <input type="radio" name="radioBalikNama" id="rbBalikNamaYa" value="ya" onchange="selectBalikNamaOption('ya')">
                                     <span id="balikNamaYesText">Ya, atas nama saya selaku pemohon</span>
                                 </label>
-                                <label style="background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:6px; padding:6px 14px; font-size:0.74rem; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px;" id="lblBalikNamaTidak">
+                                <label style="background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:6px; padding:6px 14px; font-size:0.74rem; font-weight:700; cursor:pointer; display:flex; align-items:flex-start; gap:6px;" id="lblBalikNamaTidak">
                                     <input type="radio" name="radioBalikNama" id="rbBalikNamaTidak" value="tidak" onchange="selectBalikNamaOption('tidak')">
-                                    <span id="balikNamaNoText">Tidak, kendaraan dibeli dari pemilik sebelumnya dan belum balik nama. Siapkan kuitansi jual beli bermeterai dan KTP pemilik sebelumnya.</span>
+                                    <span>
+                                        <span id="balikNamaNoText">Tidak</span>
+                                        <span id="balikNamaNoHint" style="display:block; margin-top:2px; color:#64748B; font-size:0.73rem; font-weight:500; line-height:1.35;">(Siapkan kuitansi jual beli bermeterai dan KTP pemilik sebelumnya.)</span>
+                                    </span>
                                 </label>
                             </div>
                         </div>
@@ -6998,8 +7001,10 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     : 'Ya, atas nama saya selaku pemohon';
             }
             if (noText) {
-                noText.innerText = 'Tidak, kendaraan dibeli dari pemilik sebelumnya dan belum balik nama. Siapkan kuitansi jual beli bermeterai dan KTP pemilik sebelumnya.';
+                noText.innerText = 'Tidak';
             }
+            const noHint = document.getElementById('balikNamaNoHint');
+            if (noHint) noHint.innerText = '(Siapkan kuitansi jual beli bermeterai dan KTP pemilik sebelumnya.)';
         }
 
         function selectKuasaSubTipe(tipe) {
