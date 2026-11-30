@@ -6789,7 +6789,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (success) {
                     const stamp = document.getElementById('globalDraftSaveTime');
                     if (stamp) stamp.textContent = 'Tersimpan ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                    showSuccessModal('Draf Tersimpan', 'Data formulir dan berkas berhasil disimpan ke database server. Data tetap utuh jika Anda keluar (logout) dan masuk kembali.', 'Lanjutkan');
+                    showSuccessModal('Draf Tersimpan', 'Data formulir tersimpan ke server. Berkas yang sudah diunggah disiapkan untuk arsip Google Drive dan tetap dapat dipulihkan saat Anda masuk kembali.', 'Lanjutkan');
                 } else {
                     showAppAlert('Gagal menyimpan draf ke database server. Mohon periksa koneksi internet Anda lalu coba lagi. JANGAN tutup atau muat ulang halaman sebelum draf berhasil disimpan.', 'error');
                 }
