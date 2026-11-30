@@ -4358,6 +4358,31 @@
                 </div>
             </div>
 
+            <!-- Status penguasaan BPKB ditentukan sejak awal agar daftar berkas tahap berikutnya jelas. -->
+            <div style="margin-top:4px; padding-top:14px; border-top:1px solid #E2E8F0;">
+                <div style="font-size:0.78rem; font-weight:800; color:#0F172A; margin-bottom:8px;">Status Penguasaan BPKB</div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:10px;">
+                    <div id="cardBpkbAwalSendiri" onclick="selectBpkbStatusMode('bpkb')" style="cursor:pointer; border:2px solid #005FAC; background:#EFF6FF; border-radius:9px; padding:12px; transition:all 0.15s ease;">
+                        <div style="display:flex; align-items:flex-start; gap:8px;">
+                            <input type="radio" name="radioStatusBpkbAwal" id="rbBpkbAwalSendiri" value="bpkb" checked style="margin-top:2px; accent-color:#005FAC; cursor:pointer;">
+                            <div>
+                                <div style="font-weight:800; font-size:0.82rem; color:#0F172A;">BPKB berada pada Pemohon</div>
+                                <div style="font-size:0.70rem; color:#475569; margin-top:3px;">Kendaraan telah lunas. Siapkan BPKB asli berwarna, 3 halaman.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="cardBpkbAwalLeasing" onclick="selectBpkbStatusMode('leasing')" style="cursor:pointer; border:1.5px solid #CBD5E1; background:#FFFFFF; border-radius:9px; padding:12px; transition:all 0.15s ease;">
+                        <div style="display:flex; align-items:flex-start; gap:8px;">
+                            <input type="radio" name="radioStatusBpkbAwal" id="rbBpkbAwalLeasing" value="leasing" style="margin-top:2px; accent-color:#005FAC; cursor:pointer;">
+                            <div>
+                                <div style="font-weight:800; font-size:0.82rem; color:#0F172A;">BPKB masih pada Leasing/Bank</div>
+                                <div style="font-size:0.70rem; color:#475569; margin-top:3px;">Kendaraan masih dalam pembiayaan. Siapkan Surat Keterangan Terkait BPKB dan salinan/hasil pindai perjanjian kredit.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div style="display:flex; justify-content:space-between; align-items:center;">
                 <button type="button" class="btn btn-secondary" onclick="backToOnboardingStep1()">
                     ◂ Kembali ke Langkah 1
@@ -4821,8 +4846,8 @@
             <div class="split-screen-grid">
                 <!-- SISI KIRI: Unggah BPKB / Leasing + Hubungan Kepemilikan -->
                 <div style="display:flex; flex-direction:column; gap:12px;">
-                    <!-- Dua Kartu Pilihan: BPKB Milik Sendiri vs BPKB di Leasing/Bank -->
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                    <!-- Status BPKB dipilih pada Langkah Awal 2; kontrol lama dipertahankan tersembunyi untuk kompatibilitas draf. -->
+                    <div id="ownershipDocTypeSelection" style="display:none; grid-template-columns:1fr 1fr; gap:10px;">
                         <div id="cardBpkbSendiri" onclick="switchOwnershipDocType('bpkb')" style="cursor:pointer; border:2px solid #005FAC; background:#F0F7FF; border-radius:8px; padding:12px; transition:all 0.15s ease;">
                             <div style="display:flex; align-items:center; gap:8px;">
                                 <input type="radio" name="optOwnershipDoc" onchange="switchOwnershipDocType(this.value)" id="optDocBpkb" value="bpkb" checked style="accent-color:#005FAC; cursor:pointer;">
@@ -4841,6 +4866,9 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div id="ownershipDocStatusSummary" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:9px 11px; font-size:0.72rem; color:#475569;">
+                        Status BPKB telah dipilih pada langkah awal. Sistem akan menampilkan berkas yang sesuai.
                     </div>
 
                     <!-- Scanner Card BPKB -->
@@ -6803,7 +6831,8 @@
             pengurusan: 'sendiri',
             kuasaTipe: '',
             kepemilikan: 'milik_sendiri',
-            balikNama: 'tidak'
+            balikNama: 'tidak',
+            bpkbStatus: 'bpkb'
         };
         let onboardingCompleted = false;
         let uploadedKtpWakilDataUrl = '';
@@ -6949,6 +6978,36 @@
             }
         }
 
+        function selectBpkbStatusMode(type, restoring = false) {
+            const mode = type === 'leasing' ? 'leasing' : 'bpkb';
+            onboardingState.bpkbStatus = mode;
+            const cardBpkb = document.getElementById('cardBpkbAwalSendiri');
+            const cardLeasing = document.getElementById('cardBpkbAwalLeasing');
+            const rbBpkb = document.getElementById('rbBpkbAwalSendiri');
+            const rbLeasing = document.getElementById('rbBpkbAwalLeasing');
+            if (mode === 'bpkb') {
+                if (cardBpkb) { cardBpkb.style.borderColor = '#005FAC'; cardBpkb.style.background = '#EFF6FF'; cardBpkb.style.borderWidth = '2px'; }
+                if (cardLeasing) { cardLeasing.style.borderColor = '#CBD5E1'; cardLeasing.style.background = '#FFFFFF'; cardLeasing.style.borderWidth = '1.5px'; }
+                if (rbBpkb) rbBpkb.checked = true;
+                if (rbLeasing) rbLeasing.checked = false;
+            } else {
+                if (cardLeasing) { cardLeasing.style.borderColor = '#005FAC'; cardLeasing.style.background = '#EFF6FF'; cardLeasing.style.borderWidth = '2px'; }
+                if (cardBpkb) { cardBpkb.style.borderColor = '#CBD5E1'; cardBpkb.style.background = '#FFFFFF'; cardBpkb.style.borderWidth = '1.5px'; }
+                if (rbLeasing) rbLeasing.checked = true;
+                if (rbBpkb) rbBpkb.checked = false;
+            }
+            const summary = document.getElementById('ownershipDocStatusSummary');
+            if (summary) {
+                summary.innerHTML = mode === 'leasing'
+                    ? '<strong>BPKB masih pada Leasing/Bank.</strong> Tahap berikutnya menampilkan unggah Surat Keterangan Terkait BPKB dan salinan/hasil pindai perjanjian kredit.'
+                    : '<strong>BPKB berada pada Pemohon.</strong> Tahap berikutnya menampilkan unggah BPKB asli berwarna sebanyak 3 halaman.';
+            }
+            // Sinkronkan pilihan awal dengan state dokumen yang dipakai seluruh alur unggah.
+            if (typeof switchOwnershipDocType === 'function' && (restoring || currentOwnershipDocType !== mode)) {
+                switchOwnershipDocType(mode, restoring);
+            }
+        }
+
         function selectBalikNamaOption(opt) {
             onboardingState.balikNama = opt;
             const lblYa = document.getElementById('lblBalikNamaYa');
@@ -6976,7 +7035,7 @@
         }
 
         function submitOnboardingStep2() {
-            if (!onboardingState.kepemilikan) return;
+            if (!onboardingState.kepemilikan || !onboardingState.bpkbStatus) return;
             const s2 = document.getElementById('onboardingStep2');
             const s1 = document.getElementById('onboardingStep1');
             const dg = document.getElementById('onboardingDocGuide');
@@ -7031,8 +7090,10 @@
                     sifat: 'Wajib Universal'
                 },
                 {
-                    nama: 'BPKB / Surat Leasing',
-                    ket: 'BPKB asli. Jika masih di leasing, siapkan surat keterangan dari leasing dan salinan/hasil pindai perjanjian kredit.',
+                    nama: onboardingState.bpkbStatus === 'leasing' ? 'Surat Keterangan Terkait BPKB' : 'BPKB Asli (3 Halaman)',
+                    ket: onboardingState.bpkbStatus === 'leasing'
+                        ? 'Surat keterangan dari Leasing/Bank dan salinan/hasil pindai perjanjian kredit.'
+                        : 'Halaman Identitas Pemilik, Halaman Identitas Kendaraan, dan Halaman Dokumen Persyaratan Registrasi Pertama.',
                     sifat: 'Wajib Universal'
                 },
                 {
@@ -7112,7 +7173,8 @@
                 'Surat Kuasa': 'Bermeterai, mencantumkan kendaraan dan rute',
                 'Surat Perjanjian Sewa': 'Bermeterai',
                 'SIM Pengemudi': 'Masih berlaku',
-                'BPKB / Surat Leasing': 'Leasing: surat keterangan + salinan/hasil pindai perjanjian kredit',
+                'BPKB Asli (3 Halaman)': '3 halaman BPKB asli berwarna',
+                'Surat Keterangan Terkait BPKB': 'Surat keterangan + perjanjian kredit',
                 'Foto Fisik Kendaraan': '4 sisi + foto nomor rangka dan nomor mesin (terpisah)'
             };
             const checklist = document.getElementById('docGuideCompact');
@@ -7134,7 +7196,8 @@
             if (subTitle) {
                 const textPengurusan = onboardingState.pengurusan === 'sendiri' ? 'Anda sebagai Pemohon (mengurus sendiri)' : `Anda sebagai Kuasa Pemohon (${onboardingState.kuasaTipe === 'keluarga_inti' ? 'keluarga inti' : 'bukan keluarga'})`;
                 const textKepemilikan = onboardingState.kepemilikan === 'milik_sendiri' ? `Milik Sendiri (${onboardingState.balikNama === 'ya' ? 'Belum Balik Nama' : 'Sudah Balik Nama'})` : 'Sewa / Rental';
-                subTitle.innerHTML = `Status Anda: <strong>${textPengurusan}</strong> • Kepemilikan: <strong>${textKepemilikan}</strong>. Total <strong>${items.length} berkas</strong> wajib disiapkan:`;
+                const textBpkb = onboardingState.bpkbStatus === 'leasing' ? 'BPKB masih pada Leasing/Bank' : 'BPKB berada pada Pemohon';
+                subTitle.innerHTML = `Status Anda: <strong>${textPengurusan}</strong> • Kepemilikan: <strong>${textKepemilikan}</strong> • Penguasaan BPKB: <strong>${textBpkb}</strong>. Total <strong>${items.length} berkas</strong> wajib disiapkan:`;
             }
             const editStatusBtn = document.getElementById('btnEditOnboardingStatus');
             if (editStatusBtn) editStatusBtn.textContent = hasFixedRegisteredRole() ? 'Ubah Kepemilikan' : 'Ubah Status Pengurusan';
@@ -7271,6 +7334,7 @@
                 selectKuasaSubTipe(onboardingState.kuasaTipe);
             }
             selectKepemilikanMode(onboardingState.kepemilikan || 'milik_sendiri');
+            selectBpkbStatusMode(onboardingState.bpkbStatus || 'bpkb', true);
             if (onboardingState.kepemilikan === 'milik_sendiri' && onboardingState.balikNama) {
                 selectBalikNamaOption(onboardingState.balikNama);
             }
@@ -9418,7 +9482,8 @@
                 pengurusan: 'sendiri',
                 kuasaTipe: '',
                 kepemilikan: 'milik_sendiri',
-                balikNama: 'tidak'
+                balikNama: 'tidak',
+                bpkbStatus: 'bpkb'
             };
             uploadedKtpWakilDataUrl = '';
             uploadedSuratKuasaDataUrl = '';
@@ -9448,6 +9513,7 @@
             // Kembalikan seleksi visual kartu onboarding ke default
             if (typeof selectPengurusanMode === 'function') selectPengurusanMode('sendiri');
             if (typeof selectKepemilikanMode === 'function') selectKepemilikanMode('milik_sendiri');
+            if (typeof selectBpkbStatusMode === 'function') selectBpkbStatusMode('bpkb', true);
             const rbKuasa = document.getElementById('rbPengurusanKuasa');
             if (rbKuasa) rbKuasa.checked = false;
             const rbSendiri = document.getElementById('rbPengurusanSendiri');
@@ -10201,7 +10267,9 @@
                     const duration = (Date.parse(draft.fields.tgl_kembali) - Date.parse(draft.fields.tgl_keluar)) / 86400000;
                     if (Number.isInteger(duration) && duration >= 1 && duration <= 45) document.getElementById('jumlah_hari').value = duration;
                 }
-                switchOwnershipDocType(draft.ownership_doc_type === 'leasing' ? 'leasing' : 'bpkb', true);
+                const restoredBpkbStatus = draft.ownership_doc_type === 'leasing' || draftOnboard.bpkbStatus === 'leasing' ? 'leasing' : 'bpkb';
+                onboardingState.bpkbStatus = restoredBpkbStatus;
+                selectBpkbStatusMode(restoredBpkbStatus, true);
                 if (draft.images) {
                     Object.entries(draft.images).forEach(([id, src]) => {
                         const el = document.getElementById(id);
