@@ -4450,7 +4450,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <div style="display:flex; align-items:flex-start; gap:8px;">
                             <input type="radio" name="radioStatusBpkbAwal" id="rbBpkbAwalLeasing" value="leasing" style="margin-top:2px; accent-color:#005FAC; cursor:pointer;">
                             <div>
-                                <div style="font-weight:800; font-size:0.82rem; color:#0F172A;">BPKB masih pada Leasing/Bank</div>
+                                <div style="font-weight:800; font-size:0.82rem; color:#0F172A;">BPKB Masih pada Perusahaan Pembiayaan (<em>Leasing</em>)/Bank</div>
                                 <div style="font-size:0.70rem; color:#475569; margin-top:3px;">Kendaraan masih dalam pembiayaan. Siapkan Surat Keterangan Terkait BPKB dan salinan/hasil pindai perjanjian kredit.</div>
                             </div>
                         </div>
@@ -7244,7 +7244,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 summary.innerHTML = isRental
                     ? '<strong>BPKB berada pada pihak penyewa.</strong> Tahap berikutnya menampilkan unggah BPKB asli dan dokumen kendaraan sewaan.'
                     : mode === 'leasing'
-                    ? '<strong>BPKB masih pada Leasing/Bank.</strong> Tahap berikutnya menampilkan unggah Surat Keterangan Terkait BPKB dan salinan/hasil pindai perjanjian kredit.'
+                    ? '<strong>BPKB masih pada Perusahaan Pembiayaan (Leasing)/Bank.</strong> Tahap berikutnya menampilkan unggah Surat Keterangan Terkait BPKB dan salinan/hasil pindai perjanjian kredit.'
                     : '<strong>BPKB berada pada Pemohon.</strong> Tahap berikutnya menampilkan unggah BPKB asli berwarna sebanyak 3 halaman.';
             }
             // Sinkronkan pilihan awal dengan state dokumen yang dipakai seluruh alur unggah.
@@ -7446,7 +7446,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (subTitle) {
                 const textPengurusan = onboardingState.pengurusan === 'sendiri' ? 'Anda sebagai Pemohon (mengurus sendiri)' : `Anda sebagai Kuasa Pemohon (${onboardingState.kuasaTipe === 'keluarga_inti' ? 'keluarga inti' : 'bukan keluarga'})`;
                 const textKepemilikan = onboardingState.kepemilikan === 'milik_sendiri' ? `Milik Sendiri (${onboardingState.balikNama === 'ya' ? 'Belum Balik Nama' : 'Sudah Balik Nama'})` : 'Sewa / Rental';
-                const textBpkb = onboardingState.bpkbStatus === 'leasing' ? 'BPKB masih pada Leasing/Bank' : 'BPKB berada pada Pemohon';
+                const textBpkb = onboardingState.bpkbStatus === 'leasing' ? 'BPKB masih pada Perusahaan Pembiayaan (Leasing)/Bank' : 'BPKB berada pada Pemohon';
                 subTitle.innerHTML = `Status Anda: <strong>${textPengurusan}</strong> • Kepemilikan: <strong>${textKepemilikan}</strong> • Penguasaan BPKB: <strong>${textBpkb}</strong>. Total <strong>${items.length} berkas</strong> wajib disiapkan:`;
             }
             const editStatusBtn = document.getElementById('btnEditOnboardingStatus');
