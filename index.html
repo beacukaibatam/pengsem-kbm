@@ -4419,7 +4419,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Milik Sendiri</span>
                     </div>
                     <div style="font-size:0.75rem; color:#475569; padding-left:26px;">
-                        <span id="kepemilikanSendiriHint">Pastikan BPKB/STNK sudah atas nama Anda sebagai pemohon.</span>
+                        <span id="kepemilikanSendiriHint">BPKB/STNK atas nama Anda sebagai pemohon.</span>
                         
                         <!-- Pertanyaan Biner Balik Nama BPKB/STNK -->
                         <div id="subBalikNamaWrap" style="display:none; margin-top:12px; padding:10px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px;">
@@ -4435,7 +4435,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                     <input type="radio" name="radioBalikNama" id="rbBalikNamaTidak" value="tidak" onchange="selectBalikNamaOption('tidak')">
                                     <span>
                                         <span id="balikNamaNoText">Tidak</span>
-                                    <span id="balikNamaNoHint" style="display:block; margin-top:2px; color:#64748B; font-size:0.73rem; font-weight:500; line-height:1.35;">(Siapkan Foto / Hasil Pindai surat jual beli bermeterai dan KTP pemilik sebelumnya.)</span>
+                                    <span id="balikNamaNoHint" style="display:block; margin-top:2px; color:#64748B; font-size:0.73rem; font-weight:500; line-height:1.35;">(Siapkan foto/hasil pindai bukti jual beli bermeterai dan KTP pemilik sebelumnya.)</span>
                                     </span>
                                 </label>
                             </div>
@@ -4449,17 +4449,17 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <input type="radio" name="radioKepemilikan" id="rbKepemilikanBelumBalikNama" value="milik_sendiri_belum_balik_nama" style="margin-top:2px; width:18px; height:18px; accent-color:#005FAC; cursor:pointer;">
                         <span style="font-weight:800; font-size:0.92rem; color:#0F172A; line-height:1.25;">Milik Sendiri - Nama Masih Pemilik Sebelumnya</span>
                     </div>
-                    <div style="font-size:0.75rem; color:#64748B; padding-left:26px;">Mohon siapkan Foto / Hasil Pindai surat jual beli.</div>
+                    <div style="font-size:0.75rem; color:#64748B; padding-left:26px;">Siapkan foto/hasil pindai bukti jual beli.</div>
                 </div>
 
                 <!-- Pilihan Sewa -->
                 <div id="cardKepemilikanSewa" onclick="selectVehicleStatus('sewa')" style="cursor:pointer; border:2px solid #CBD5E1; background:#FFFFFF; border-radius:10px; padding:16px; transition:all 0.15s ease;">
                     <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
                         <input type="radio" name="radioKepemilikan" id="rbKepemilikanSewa" value="sewa" style="width:18px; height:18px; accent-color:#005FAC; cursor:pointer;">
-                        <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Sewa</span>
+                        <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Kendaraan Sewaan</span>
                     </div>
                     <div style="font-size:0.75rem; color:#475569; padding-left:26px;">
-                        Siapkan Foto / Hasil Pindai KTP penyewa.
+                        Siapkan foto/hasil pindai KTP penyewa.
                     </div>
                 </div>
             </div>
@@ -4472,8 +4472,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <div style="display:flex; align-items:flex-start; gap:8px;">
                             <input type="radio" name="radioStatusBpkbAwal" id="rbBpkbAwalSendiri" value="bpkb" checked style="margin-top:2px; width:18px; height:18px; accent-color:#005FAC; cursor:pointer;">
                             <div>
-                                <div style="font-weight:800; font-size:0.92rem; color:#0F172A; line-height:1.25;">BPKB berada pada Pemohon</div>
-                                <div style="font-size:0.75rem; color:#475569; margin-top:3px;">Kendaraan telah lunas. Siapkan Foto / Hasil Pindai BPKB asli.</div>
+                                <div style="font-weight:800; font-size:0.92rem; color:#0F172A; line-height:1.25;">BPKB berada pada pemohon</div>
+                                <div style="font-size:0.75rem; color:#475569; margin-top:3px;">Kendaraan telah lunas. Siapkan foto/hasil pindai BPKB asli.</div>
                             </div>
                         </div>
                     </div>
@@ -4481,8 +4481,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <div style="display:flex; align-items:flex-start; gap:8px;">
                             <input type="radio" name="radioStatusBpkbAwal" id="rbBpkbAwalLeasing" value="leasing" style="margin-top:2px; width:18px; height:18px; accent-color:#005FAC; cursor:pointer;">
                             <div>
-                                <div style="font-weight:800; font-size:0.92rem; color:#0F172A; line-height:1.25;">BPKB Masih pada Perusahaan Pembiayaan (<em>Leasing</em>)/Bank</div>
-                                <div style="font-size:0.75rem; color:#475569; margin-top:3px;">Kendaraan masih dalam pembiayaan. Siapkan Foto / Hasil Pindai surat keterangan terkait BPKB dan perjanjian kredit.</div>
+                                <div style="font-weight:800; font-size:0.92rem; color:#0F172A; line-height:1.25;">BPKB masih pada perusahaan pembiayaan (<em>leasing</em>)/bank</div>
+                                <div style="font-size:0.75rem; color:#475569; margin-top:3px;">Kendaraan masih dalam masa cicilan. Siapkan foto/hasil pindai surat keterangan BPKB.</div>
                             </div>
                         </div>
                     </div>
@@ -4491,7 +4491,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                             <input type="radio" name="radioStatusBpkbAwal" id="rbBpkbAwalPenyewa" value="sewa" style="margin-top:2px; width:18px; height:18px; accent-color:#005FAC; cursor:pointer;">
                             <div>
                                 <div style="font-weight:800; font-size:0.92rem; color:#0F172A; line-height:1.25;">BPKB berada pada pihak penyewa</div>
-                                <div style="font-size:0.75rem; color:#475569; margin-top:3px;">Kendaraan disewa. Siapkan Foto / Hasil Pindai BPKB asli yang dikuasai pihak penyewa.</div>
+                                <div style="font-size:0.75rem; color:#475569; margin-top:3px;">Kendaraan berstatus sewaan. Siapkan foto/hasil pindai BPKB asli dari pihak penyewa.</div>
                             </div>
                         </div>
                     </div>
@@ -4501,7 +4501,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             <div style="display:flex; justify-content:space-between; align-items:center;">
                 <div class="onboarding-foot-left" style="display:flex; align-items:center; gap:14px; min-width:0;">
                     <div class="onboarding-abbreviation-note" style="font-size:0.62rem; color:#64748B; line-height:1.25;">
-                        Ket:<br>
+                        Keterangan:<br>
                         BPKB: Buku Pemilik Kendaraan Bermotor;<br>
                         STNK: Surat Tanda Nomor Kendaraan.
                     </div>
@@ -7076,8 +7076,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const isKuasa = onboardingState.pengurusan === 'kuasa';
             if (ownHint) {
                 ownHint.innerText = isKuasa
-                    ? 'Pastikan BPKB/STNK sudah atas nama pemohon yang Anda wakili.'
-                    : 'Pastikan BPKB/STNK sudah atas nama Anda sebagai pemohon.';
+                    ? 'BPKB/STNK atas nama pemohon yang Anda wakili.'
+                    : 'BPKB/STNK atas nama Anda sebagai pemohon.';
             }
             if (question) {
                 question.innerText = isKuasa
@@ -7093,7 +7093,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 noText.innerText = 'Tidak';
             }
             const noHint = document.getElementById('balikNamaNoHint');
-            if (noHint) noHint.innerText = '(Siapkan Foto / Hasil Pindai surat jual beli bermeterai dan KTP pemilik sebelumnya.)';
+            if (noHint) noHint.innerText = '(Siapkan foto/hasil pindai bukti jual beli bermeterai dan KTP pemilik sebelumnya.)';
         }
 
         function selectKuasaSubTipe(tipe) {
@@ -7295,7 +7295,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     ? '<strong>BPKB berada pada pihak penyewa.</strong> Tahap berikutnya menampilkan unggah BPKB asli dan dokumen kendaraan sewaan.'
                     : mode === 'leasing'
                     ? '<strong>BPKB masih pada Perusahaan Pembiayaan (Leasing)/Bank.</strong> Tahap berikutnya menampilkan unggah Surat Keterangan Terkait BPKB dan salinan/hasil pindai perjanjian kredit.'
-                    : '<strong>BPKB berada pada Pemohon.</strong> Tahap berikutnya menampilkan unggah BPKB asli berwarna sebanyak 3 halaman.';
+                    : '<strong>BPKB berada pada pemohon.</strong> Tahap berikutnya menampilkan unggah BPKB asli berwarna sebanyak 3 halaman.';
             }
             // Sinkronkan pilihan awal dengan state dokumen yang dipakai seluruh alur unggah.
             if (typeof switchOwnershipDocType === 'function' && (restoring || currentOwnershipDocType !== mode)) {
@@ -7496,8 +7496,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
             if (subTitle) {
                 const textPengurusan = onboardingState.pengurusan === 'sendiri' ? 'Anda sebagai Pemohon (mengurus sendiri)' : `Anda sebagai Kuasa Pemohon (${onboardingState.kuasaTipe === 'keluarga_inti' ? 'keluarga inti' : 'bukan keluarga'})`;
-                const textKepemilikan = onboardingState.kepemilikan === 'milik_sendiri' ? `Milik Sendiri (${onboardingState.balikNama === 'ya' ? 'Belum Balik Nama' : 'Sudah Balik Nama'})` : 'Sewa / Rental';
-                const textBpkb = onboardingState.bpkbStatus === 'leasing' ? 'BPKB masih pada Perusahaan Pembiayaan (Leasing)/Bank' : 'BPKB berada pada Pemohon';
+                const textKepemilikan = onboardingState.kepemilikan === 'milik_sendiri' ? `Milik Sendiri (${onboardingState.balikNama === 'ya' ? 'Belum Balik Nama' : 'Sudah Balik Nama'})` : 'Kendaraan Sewaan';
+                const textBpkb = onboardingState.bpkbStatus === 'leasing' ? 'BPKB masih pada perusahaan pembiayaan (leasing)/bank' : 'BPKB berada pada pemohon';
                 subTitle.innerHTML = `Status Anda: <strong>${textPengurusan}</strong> • Kepemilikan: <strong>${textKepemilikan}</strong> • Penguasaan BPKB: <strong>${textBpkb}</strong>. Total <strong>${items.length} berkas</strong> wajib disiapkan:`;
             }
             const editStatusBtn = document.getElementById('btnEditOnboardingStatus');
@@ -7599,7 +7599,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         function updateOnboardingSummaryBanner() {
             const txt = document.getElementById('onboardingSummaryText');
             const textPengurusan = onboardingState.pengurusan === 'sendiri' ? 'Diurus Sendiri' : `Dikuasakan (${onboardingState.kuasaTipe === 'keluarga_inti' ? 'Keluarga Inti' : 'Bukan Keluarga'})`;
-            const textKepemilikan = onboardingState.kepemilikan === 'milik_sendiri' ? `Milik Sendiri (${onboardingState.balikNama === 'ya' ? 'Belum Balik Nama' : 'Sudah Balik Nama'})` : 'Sewa / Rental';
+            const textKepemilikan = onboardingState.kepemilikan === 'milik_sendiri' ? `Milik Sendiri (${onboardingState.balikNama === 'ya' ? 'Belum Balik Nama' : 'Sudah Balik Nama'})` : 'Kendaraan Sewaan';
             if (txt) txt.innerText = `${textPengurusan} • ${textKepemilikan}`;
             const narrative = document.getElementById('narasiStatusPengurusan');
             if (narrative) {
