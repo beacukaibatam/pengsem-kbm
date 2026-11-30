@@ -4363,7 +4363,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px; margin-bottom:16px;">
                 <!-- Pilihan Milik Sendiri -->
-                <div id="cardKepemilikanSendiri" onclick="selectKepemilikanMode('milik_sendiri')" style="cursor:pointer; border:2px solid #CBD5E1; background:#FFFFFF; border-radius:10px; padding:16px; transition:all 0.15s ease;">
+                <div id="cardKepemilikanSendiri" onclick="if (!event.target.closest('#subBalikNamaWrap')) selectKepemilikanMode('milik_sendiri')" style="cursor:pointer; border:2px solid #CBD5E1; background:#FFFFFF; border-radius:10px; padding:16px; transition:all 0.15s ease;">
                     <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
                         <input type="radio" name="radioKepemilikan" id="rbKepemilikanSendiri" value="milik_sendiri" style="width:18px; height:18px; accent-color:#005FAC; cursor:pointer;">
                         <span style="font-weight:800; font-size:0.92rem; color:#0F172A;">Milik Sendiri</span>
