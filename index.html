@@ -1590,6 +1590,41 @@
             background: #004B8C;
         }
 
+        /* Popup akun pemohon: menempel pada badge PEMOHON, seperti popup logout. */
+        .account-popover {
+            display: none;
+            position: fixed;
+            z-index: 100000;
+            width: min(430px, calc(100vw - 24px));
+            max-height: calc(100vh - 24px);
+            overflow-y: auto;
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.04);
+            padding: 0;
+            box-sizing: border-box;
+            animation: popupSpring 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .account-popover-arrow {
+            position: absolute;
+            top: -7px;
+            right: 18px;
+            width: 14px;
+            height: 14px;
+            background: #FFFFFF;
+            border-left: 1.5px solid #E2E8F0;
+            border-top: 1.5px solid #E2E8F0;
+            transform: rotate(45deg);
+        }
+        .account-popover .notif-popup-card {
+            max-width: none;
+            width: 100%;
+            border: 0;
+            border-radius: 14px;
+            box-shadow: none;
+        }
+
         /* ================= POPUP NOTIFIKASI SERAGAM (FLAT & COMPACT, GAYA LOGOUT POPOVER) =================
            Class terpisah dari .modern-popup-card/.popup-btn-success/.popup-btn-error agar tidak
            mengubah modal lain yang masih memakai class lama. */
@@ -3486,11 +3521,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 <div id="headerUserInfoBox" style="display:flex; flex-direction:column; text-align:right; align-items:flex-end;">
                     <div id="headerUserNama" style="font-size:0.86rem; font-weight:800; color:#FFFFFF; line-height:1.2;">Memuat profil...</div>
                     <div id="headerUserDetail" style="display:none;"></div>
-                    <button type="button" id="headerRoleBadge" onclick="toggleDeleteAccountVisibility(event)" title="Tampilkan opsi akun" style="display:inline-block; font-size:0.66rem; font-weight:800; padding:2px 8px; border-radius:4px; margin-top:3px; text-transform:uppercase; letter-spacing:0.3px; border:0; cursor:pointer;">PEMOHON</button>
-                    <button type="button" id="btnDeleteAccountPortal" onclick="openDeleteAccountModal()" title="Hapus Akun" aria-label="Hapus Akun" style="display:none; align-items:center; gap:5px; font-size:0.65rem; font-weight:800; color:#FECACA; background:rgba(185,28,28,.18); border:1px solid rgba(254,202,202,.55); border-radius:6px; padding:3px 7px; margin-top:4px; cursor:pointer;">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                        Hapus Akun
-                    </button>
+                    <button type="button" id="headerRoleBadge" onclick="toggleDeleteAccountVisibility(event)" title="Buka opsi akun" style="display:inline-block; font-size:0.66rem; font-weight:800; padding:2px 8px; border-radius:4px; margin-top:3px; text-transform:uppercase; letter-spacing:0.3px; border:0; cursor:pointer;">PEMOHON</button>
                 </div>
                 <button type="button" id="btnLogoutPortal" class="btn-logout-header" onclick="handleLogout()" title="Keluar dari Portal" aria-label="Keluar dari Portal">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -5703,7 +5734,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
     </div>
 
     <!-- ================= MODAL HAPUS AKUN PEMOHON (WAJIB ALASAN + OTP WA/EMAIL) ================= -->
-    <div class="notif-popup-overlay" id="modalDeleteAccount">
+    <div class="account-popover" id="modalDeleteAccount">
+        <div class="account-popover-arrow"></div>
         <div class="notif-popup-card" style="max-width: 430px; text-align: left;">
             <button type="button" class="notif-popup-close" onclick="closeDeleteAccountModal()" title="Tutup">&times;</button>
             <h3 class="notif-popup-title is-danger">Hapus Akun Pemohon</h3>
@@ -16137,18 +16169,13 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
         function toggleDeleteAccountVisibility(event) {
             if (event) event.stopPropagation();
-            const btnDel = document.getElementById('btnDeleteAccountPortal');
-            if (!btnDel || !currentAuthSession || currentAuthSession.role !== 'pemohon') return;
-            const visible = btnDel.style.display !== 'none' && btnDel.style.display !== '';
-            btnDel.style.display = visible ? 'none' : 'inline-flex';
+            if (!currentAuthSession || currentAuthSession.role !== 'pemohon') return;
+            openDeleteAccountModal(event);
         }
 
         async function applyUserRoleUI(role, user) {
             if (typeof resetIdleTimer === 'function') resetIdleTimer(); // Mulai/reset idle-timeout begitu sesi aktif
             updateHeaderUserProfile(role, user);
-            const btnDel = document.getElementById('btnDeleteAccountPortal');
-            // Tombol Hapus Akun hanya muncul setelah badge peran PEMOHON diklik.
-            if (btnDel) btnDel.style.display = 'none';
             const landing = document.getElementById('viewAuthLanding');
             const nav = document.getElementById('mainPortalNav');
             const badge = document.getElementById('authUserBadge');
@@ -16275,8 +16302,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         function applyUnauthenticatedUI() {
             resetAllFormDataAndState();
             if (typeof resetIdleTimer === 'function') resetIdleTimer(); // Pastikan idle-timeout mati saat tidak ada sesi
-            const btnDel = document.getElementById('btnDeleteAccountPortal');
-            if (btnDel) btnDel.style.display = 'none';
+            closeDeleteAccountModal();
             const badge = document.getElementById('authUserBadge');
             const btnOpenAuth = document.getElementById('btnOpenAuthModal');
             const tabDash = document.getElementById('tabBtnDashboard');
@@ -17134,9 +17160,23 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         }
 
         // ================= HAPUS AKUN PEMOHON (WAJIB ALASAN + OTP WA/EMAIL) =================
-        function openDeleteAccountModal() {
+        function openDeleteAccountModal(event) {
             const modal = document.getElementById('modalDeleteAccount');
-            if (modal) modal.style.display = 'flex';
+            const badge = document.getElementById('headerRoleBadge');
+            if (!modal || !badge || !currentAuthSession || currentAuthSession.role !== 'pemohon') return;
+            if (event) event.stopPropagation();
+            const rect = badge.getBoundingClientRect();
+            const popupWidth = Math.min(430, window.innerWidth - 24);
+            const right = Math.max(12, window.innerWidth - rect.right);
+            const left = Math.min(Math.max(12, window.innerWidth - right - popupWidth), window.innerWidth - popupWidth - 12);
+            modal.style.width = popupWidth + 'px';
+            modal.style.left = left + 'px';
+            modal.style.right = 'auto';
+            modal.style.top = '12px';
+            modal.style.display = 'block';
+            const popupHeight = modal.offsetHeight || 0;
+            const top = Math.max(12, Math.min(rect.bottom + 10, window.innerHeight - popupHeight - 12));
+            modal.style.top = top + 'px';
             const reason = document.getElementById('deleteAccountReason');
             const otp = document.getElementById('deleteAccountOtp');
             const status = document.getElementById('deleteAccountOtpStatus');
@@ -17150,6 +17190,15 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const modal = document.getElementById('modalDeleteAccount');
             if (modal) modal.style.display = 'none';
         }
+
+        // Tutup popup akun jika pengguna mengeklik di luar popup atau badge PEMOHON.
+        document.addEventListener('click', function(e) {
+            const modal = document.getElementById('modalDeleteAccount');
+            const badge = document.getElementById('headerRoleBadge');
+            if (!modal || modal.style.display === 'none') return;
+            if (modal.contains(e.target) || (badge && badge.contains(e.target))) return;
+            closeDeleteAccountModal();
+        });
 
         function updateDeleteAccountButtonState() {
             const reason = document.getElementById('deleteAccountReason');
