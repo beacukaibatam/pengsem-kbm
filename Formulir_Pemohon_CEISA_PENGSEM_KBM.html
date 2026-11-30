@@ -7325,6 +7325,12 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         }
 
         function editOnboardingAnswers() {
+            // Akun pemohon yang sudah terdaftar tidak boleh kembali ke pertanyaan
+            // onboarding lama; tombol kembali dari panel formulir tetap di tahap KTP/NPWP.
+            if (hasFixedRegisteredRole()) {
+                hideRegisteredApplicantOnboardingStatus();
+                return;
+            }
             onboardingCompleted = false;
             const p1 = document.getElementById('page-1');
             if (p1) p1.classList.remove('active');
@@ -7456,6 +7462,10 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         function moveApplicantFormPanel(direction) {
             if (direction < 0 && formPanelIndex === 0) {
                 if (currentPage === 1) {
+                    if (hasFixedRegisteredRole()) {
+                        hideRegisteredApplicantOnboardingStatus();
+                        return;
+                    }
                     editOnboardingAnswers();
                     return;
                 }
