@@ -6853,9 +6853,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const container = document.querySelector('#viewFormulir .main-container');
             const step1 = document.getElementById('onboardingStep1');
             const step2 = document.getElementById('onboardingStep2');
+            const backStep1 = document.querySelector('#onboardingStep2 button[onclick*="backToOnboardingStep1"]');
             if (container) container.classList.remove('onboarding-combined');
             if (step1) step1.style.display = 'none';
             if (step2) step2.style.display = 'block';
+            if (backStep1) backStep1.style.display = 'none';
         }
 
         function returnRegisteredApplicantToDocumentGuide() {
@@ -6871,6 +6873,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (step2) step2.style.display = 'none';
             if (guide) guide.style.display = 'block';
             if (wizardCard) wizardCard.style.display = 'none';
+            renderDocGuideTable();
             for (let i = 1; i <= 4; i++) {
                 const pageEl = document.getElementById('page-' + i);
                 if (pageEl) pageEl.classList.remove('active');
@@ -6961,9 +6964,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const dg = document.getElementById('onboardingDocGuide');
             const container = document.querySelector('#viewFormulir .main-container');
             if (hasFixedRegisteredRole()) {
-                if (container) container.classList.remove('onboarding-combined');
-                if (s1) s1.style.display = 'none';
-                if (s2) s2.style.display = 'block';
+                returnRegisteredApplicantToDocumentGuide();
                 return;
             }
             if (container) container.classList.add('onboarding-combined');
