@@ -4259,8 +4259,57 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     'saved_at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
                 }
 
+                # Saat pemohon menekan tombol Simpan Draf secara eksplisit,
+                # arsipkan juga salinan berkas yang sudah diunggah ke Google
+                # Drive melalui bridge Apps Script. Penyimpanan draf SQLite
+                # tetap menjadi sumber pemulihan formulir; Drive hanya arsip
+                # berkas, sehingga kegagalan bridge tidak menghapus draf.
+                archive_to_drive = bool(patch.pop('archive_to_drive', False))
+                archive_results = []
+
                 database.save_form_draft(identifier, patch)
-                self._send_json_response({'status': 'ok', 'updated_at': datetime.datetime.now().isoformat()})
+                if archive_to_drive:
+                    sess_user = (sess or {}).get('user', {}) or {}
+                    draft_fields = patch.get('fields') if isinstance(patch.get('fields'), dict) else {}
+                    archive_record = {
+                        'id': f"DRAF_{sess_user.get('id') or identifier}",
+                        'nama_pemohon': draft_fields.get('pemohon_nama') or sess_user.get('nama') or 'PEMOHON',
+                        'nopol': draft_fields.get('kbm_nopol') or 'BELUM_NOPOL',
+                    }
+                    image_labels = {
+                        'imgKtpPreview': 'KTP_PEMOHON',
+                        'imgNpwpPreview': 'NPWP_PEMOHON',
+                        'imgKtpWakilPreview': 'KTP_WAKIL',
+                        'imgSuratKuasaPreview': 'SURAT_KUASA_ATAU_KK',
+                        'imgStnkPreview': 'STNK_LEMBAR_1',
+                        'imgStnk2Preview': 'STNK_LEMBAR_2',
+                        'imgOwnershipPreview': 'BPKB_ATAU_SURAT_LEASING',
+                        'imgOwnership2Preview': 'BPKB_LEMBAR_2',
+                        'imgOwnership3Preview': 'BPKB_LEMBAR_3',
+                        'imgPerjanjianKreditPreview': 'PERJANJIAN_KREDIT',
+                        'imgPhDepan': 'FOTO_KENDARAAN_DEPAN',
+                        'imgPhBelakang': 'FOTO_KENDARAAN_BELAKANG',
+                        'imgPhKanan': 'FOTO_KENDARAAN_SAMPING_KANAN',
+                        'imgPhKiri': 'FOTO_KENDARAAN_SAMPING_KIRI',
+                        'imgPhRangka': 'FOTO_NOMOR_RANGKA',
+                        'imgPhMesin': 'FOTO_NOMOR_MESIN',
+                    }
+                    images = patch.get('images') if isinstance(patch.get('images'), dict) else {}
+                    for image_id, data_url in images.items():
+                        label = image_labels.get(image_id)
+                        if not label or not isinstance(data_url, str) or not data_url.startswith('data:'):
+                            continue
+                        meta = save_and_archive_document(archive_record, label, data_url)
+                        if meta:
+                            archive_results.append(meta)
+                    for image_id, data_url in images.items():
+                        if not image_id.startswith('imgLeasing') or not isinstance(data_url, str) or not data_url.startswith('data:'):
+                            continue
+                        meta = save_and_archive_document(archive_record, image_id.upper(), data_url)
+                        if meta:
+                            archive_results.append(meta)
+
+                self._send_json_response({'status': 'ok', 'updated_at': datetime.datetime.now().isoformat(), 'archived_files': archive_results})
             except Exception as e:
                 self._send_json_error(500, str(e))
             return

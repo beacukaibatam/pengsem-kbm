@@ -361,6 +361,40 @@
             animation: fadeIn 0.2s ease-in-out;
         }
 
+        /* Satu titik simpan draf yang konsisten di seluruh tahap formulir. */
+        #btnGlobalSaveDraft {
+            position: fixed;
+            right: 24px;
+            bottom: 22px;
+            z-index: 1200;
+            display: none;
+            align-items: center;
+            gap: 7px;
+            min-height: 42px;
+            padding: 9px 16px;
+            border-radius: 9px;
+            box-shadow: 0 6px 16px rgba(0, 68, 124, 0.24);
+            white-space: nowrap;
+        }
+        #btnGlobalSaveDraft .draft-save-time {
+            font-size: 0.66rem;
+            font-weight: 600;
+            opacity: 0.88;
+        }
+        #viewFormulir button[onclick*="manualSaveDraft"]:not(#btnGlobalSaveDraft) {
+            display: none !important;
+        }
+        @media (max-width: 600px) {
+            #btnGlobalSaveDraft {
+                right: 12px;
+                bottom: calc(12px + env(safe-area-inset-bottom));
+                min-height: 40px;
+                padding: 8px 12px;
+                font-size: 0.78rem;
+            }
+            #btnGlobalSaveDraft .draft-save-time { display: none; }
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(3px); }
             to { opacity: 1; transform: translateY(0); }
@@ -4206,6 +4240,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
     <!-- ================= PORTAL VIEW 2: FORMULIR PEMOHON ================= -->
     <div id="viewFormulir" style="display:none;">
+        <button type="button" id="btnGlobalSaveDraft" class="btn btn-primary" onclick="manualSaveDraft()" aria-label="Simpan draf formulir">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline></svg>
+            <span class="draft-save-label">Simpan Draf</span>
+            <span class="draft-save-time" id="globalDraftSaveTime"></span>
+        </button>
 <!-- Wizard Progress Bar (Di Luar Header, Menempel / Stay saat Halaman Discroll) -->
     <!-- Bilah Pelacak Tahapan Flat 3 Langkah -->
     <div class="stepper-flat-bar">
@@ -6732,6 +6771,12 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         }
 
         async function manualSaveDraft() {
+            // Ambil nilai terbaru dari semua tahap dan batalkan timer lama agar
+            // klik manual selalu menyimpan snapshot terakhir, bukan snapshot
+            // yang tertinggal sebelum pengguna berpindah halaman.
+            try { syncValues(); } catch (e) {}
+            clearTimeout(_draftAutosaveTimer);
+            _draftAutosaveTimer = null;
             const btns = document.querySelectorAll('.btn-save-draft, button[onclick*="manualSaveDraft"]');
             const origTexts = [];
             btns.forEach((b, idx) => {
@@ -6740,8 +6785,10 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 b.innerHTML = '<span style="display:inline-flex; align-items:center; gap:6px;">⏳ Menyimpan...</span>';
             });
             try {
-                const success = await _runAutosave();
+                const success = await _runAutosave(true);
                 if (success) {
+                    const stamp = document.getElementById('globalDraftSaveTime');
+                    if (stamp) stamp.textContent = 'Tersimpan ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
                     showSuccessModal('Draf Tersimpan', 'Data formulir dan berkas berhasil disimpan ke database server. Data tetap utuh jika Anda keluar (logout) dan masuk kembali.', 'Lanjutkan');
                 } else {
                     showAppAlert('Gagal menyimpan draf ke database server. Mohon periksa koneksi internet Anda lalu coba lagi. JANGAN tutup atau muat ulang halaman sebelum draf berhasil disimpan.', 'error');
@@ -10135,7 +10182,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             _draftAutosaveTimer = setTimeout(_runAutosave, 1500);
         }
 
-        async function _runAutosave() {
+        async function _runAutosave(archiveToDrive = false) {
             try {
                 if (_draftRestoring) return false;
                 let token = '';
@@ -10148,6 +10195,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     ownership_doc_type: currentOwnershipDocType,
                     ocr: docOcrStore,
                     images: _collectDraftImagesSnapshot(),
+                    archive_to_drive: !!archiveToDrive,
                     saved_by: {
                         id: (currentAuthSession.user || {}).id || '',
                         nama: (currentAuthSession.user || {}).nama || '',
@@ -13781,6 +13829,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const btnDash = document.getElementById('tabBtnDashboard');
             const btnForm = document.getElementById('tabBtnFormulir');
             const portalNav = document.getElementById('mainPortalNav');
+            const globalDraftBtn = document.getElementById('btnGlobalSaveDraft');
 
             if (viewLanding) { viewLanding.style.setProperty('display', 'none', 'important'); viewLanding.classList.add('auth-hidden'); }
             if (portalNav) {
@@ -13794,6 +13843,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (view === 'dashboard') {
                 if (viewDash) viewDash.style.setProperty('display', 'block', 'important');
                 if (viewForm) viewForm.style.setProperty('display', 'none', 'important');
+                if (globalDraftBtn) globalDraftBtn.style.display = 'none';
                 if (btnDash) btnDash.classList.add('active');
                 if (btnForm) btnForm.classList.remove('active');
                 loadPermohonanData();
@@ -13801,12 +13851,14 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 // Tampilan status permohonan pemohon (Dashboard terfilter khusus permohonan pemohon sendiri)
                 if (viewDash) viewDash.style.setProperty('display', 'block', 'important');
                 if (viewForm) viewForm.style.setProperty('display', 'none', 'important');
+                if (globalDraftBtn) globalDraftBtn.style.display = 'none';
                 if (btnDash) btnDash.classList.add('active');
                 if (btnForm) btnForm.classList.remove('active');
                 loadPermohonanData();
             } else {
                 if (viewDash) viewDash.style.setProperty('display', 'none', 'important');
                 if (viewForm) viewForm.style.setProperty('display', 'block', 'important');
+                if (globalDraftBtn) globalDraftBtn.style.display = 'inline-flex';
                 if (btnDash) btnDash.classList.remove('active');
                 if (btnForm) btnForm.classList.add('active');
                 setTimeout(updateHeaderHeight, 30);
@@ -15728,6 +15780,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const nav = document.getElementById('mainPortalNav');
             const dash = document.getElementById('viewDashboard');
             const form = document.getElementById('viewFormulir');
+            const globalDraftBtn = document.getElementById('btnGlobalSaveDraft');
             const appHeader = document.querySelector('.app-header');
 
             if (landing) { landing.classList.remove('auth-hidden'); landing.style.setProperty('display', 'flex', 'important'); }
@@ -15735,6 +15788,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (nav) nav.style.setProperty('display', 'none', 'important');
             if (dash) dash.style.setProperty('display', 'none', 'important');
             if (form) form.style.setProperty('display', 'none', 'important');
+            if (globalDraftBtn) globalDraftBtn.style.display = 'none';
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
