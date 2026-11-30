@@ -477,6 +477,37 @@ def parse_npwp_image(img_cv):
             res['nama'] = cand.upper()
             break
 
+    # 4. Alamat NPWP untuk kartu lama maupun kartu baru.
+    npwp_lines = [l.strip() for l in (easy_lines + tess_lines) if str(l).strip()]
+    address_line = ''
+    rt_rw = ''
+    kabupaten = ''
+    for idx, line in enumerate(npwp_lines):
+        upper_line = line.upper()
+        if re.match(r'^ALAMAT(?:\s+WAJIB\s+PAJAK)?\b', upper_line):
+            inline = re.sub(r'^ALAMAT(?:\s+WAJIB\s+PAJAK)?\s*[:\-]?\s*', '', line, flags=re.IGNORECASE).strip()
+            candidate = inline if len(inline) >= 5 else (npwp_lines[idx + 1] if idx + 1 < len(npwp_lines) else '')
+            candidate = re.sub(r'[^A-Za-z0-9\s.,/\-]', '', candidate).strip()
+            if len(candidate) >= 5:
+                address_line = candidate
+                break
+        if (re.search(r'\bJALAN\b', upper_line) or re.search(r'\bJL\.?\b', upper_line) or
+                any(k in upper_line for k in ('PERUM', 'BLOK', 'DUSUN', 'KAMPUNG', 'KOMPLEK'))):
+            if not any(k in upper_line for k in ('KEMENTERIAN', 'DIREKTORAT', 'KPP PRATAMA', 'WAJIB PAJAK')):
+                candidate = re.sub(r'[^A-Za-z0-9\s.,/\-]', '', line).strip()
+                if len(candidate) >= 5 and not address_line:
+                    address_line = candidate
+    full_npwp_text = '\n'.join(npwp_lines).upper()
+    m_rt_rw = re.search(r'RT[.\s]*(\d{1,3})[\s,]*RW[.\s]*(\d{1,3})', full_npwp_text)
+    if m_rt_rw:
+        rt_rw = f"RT/RW {m_rt_rw.group(1).zfill(3)}/{m_rt_rw.group(2).zfill(3)}"
+    m_kab = re.search(r'\b(KAB(?:UPATEN)?|KOTA)[.\s]+([A-Z][A-Z\s]{3,30})', full_npwp_text)
+    if m_kab:
+        kabupaten = f"{m_kab.group(1)} {m_kab.group(2).strip()}"
+    alamat_parts = [p for p in (address_line, rt_rw, kabupaten) if p]
+    if alamat_parts:
+        res['alamat'] = ', '.join(alamat_parts)
+
     # Mengembalikan Nomor NPWP dan Nama untuk validasi kesesuaian dengan KTP pemohon
     clean_res = {}
     if res.get('npwp'):
@@ -485,6 +516,8 @@ def parse_npwp_image(img_cv):
         clean_res['nama'] = res['nama']
     if res.get('nik'):
         clean_res['nik'] = res['nik']
+    if res.get('alamat'):
+        clean_res['alamat'] = re.sub(r'\s+', ' ', str(res['alamat'])).strip().upper()
         
     return clean_res, full_text
 
@@ -1152,7 +1185,7 @@ def extract_with_vision_ai(image_bytes, target=''):
                 "jenis_kelamin, agama, pekerjaan. Jika tidak terbaca isi string kosong. Jangan menebak atau mengubah digit NIK. Hanya JSON murni."
             ),
             'npwp': (
-                "Ekstrak hanya nomor dan nama yang benar-benar terlihat pada kartu NPWP Indonesia ini ke dalam JSON murni dengan kunci: "
+                "Kartu NPWP Indonesia dapat menggunakan dua tata letak: kartu lama menempatkan nomor NPWP lalu nama, NIK, dan alamat; kartu baru menempatkan nomor NPWP besar, nama di bawahnya, NIK di sisi kanan, dan alamat pada blok bagian bawah. Baca kedua pola tersebut. Ekstrak data yang benar-benar terlihat ke dalam JSON murni dengan kunci: "
                 "npwp (PERTAHANKAN format penulisan asli persis seperti di kartu, misal 15 digit bertitik/strip XX.XXX.XXX.X-XXX.XXX atau 16 digit), "
                 "nama (NAMA LENGKAP wajib pajak), alamat (alamat lengkap yang benar-benar terlihat pada kartu NPWP). "
                 "Jangan menebak atau mengoreksi digit/huruf/alamat yang tidak terbaca. Hanya JSON murni."
