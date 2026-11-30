@@ -137,14 +137,16 @@ def _bapenda_select_options(page_html, select_name):
 
 def _bapenda_pick_option(options, query, fallback_first=True):
     query = str(query or '').upper()
+    normalized_query = re.sub(r'[^A-Z0-9]', '', query)
     tokens = [t for t in re.findall(r'[A-Z0-9]+', query) if len(t) >= 2]
     best = None
     best_score = 0
     for option in options:
         label = option['text'].upper()
+        normalized_label = re.sub(r'[^A-Z0-9]', '', label)
         score = sum(1 for token in tokens if token in label)
-        if query and query in label:
-            score += 100
+        if normalized_query and normalized_query in normalized_label:
+            score += 1000
         if score > best_score:
             best, best_score = option, score
     return best or (options[0] if (fallback_first and options) else None)
@@ -180,13 +182,18 @@ def lookup_njkb_bapenda(merek='', tipe='', tahun='', jenis=''):
     # label jenis detailnya baru muncul sebagai MINIBUS pada langkah berikutnya.
     if gol_options and not any(tok in gol['text'].upper() for tok in re.findall(r'[A-Z0-9]+', str(gol_query).upper()) if len(tok) >= 2):
         stwgn = next((opt for opt in gol_options if 'STWGN' in opt['text'].upper() or 'STATION WAGON' in opt['text'].upper()), None)
-        if stwgn and any(token in str(tipe).upper() for token in ('AVANZA', 'AYLA', 'XENIA', 'CALYA', 'AGYA', 'MPV', 'MINIBUS', 'MOBILIO', 'ERTIGA', 'SIGRA')):
+        if stwgn and any(token in str(tipe).upper() for token in ('AVANZA', 'AYLA', 'XENIA', 'CALYA', 'AGYA', 'MPV', 'MINIBUS', 'MOBILIO', 'ERTIGA', 'SIGRA', 'CRETA', 'SUV', 'CROSSOVER')):
             gol = stwgn
     if not gol:
         return {'status': 'error', 'message': 'Golongan kendaraan Bapenda tidak ditemukan.'}
     page, csrf = request_page({'gol': gol['id']}, csrf)
     jen_options = _bapenda_select_options(page, 'jen')
-    jen = _bapenda_pick_option(jen_options, jenis or tipe, True)
+    detail_query = f'{jenis} {tipe}'.strip()
+    jen = _bapenda_pick_option(jen_options, detail_query, True)
+    if jen_options and not any(tok in jen['text'].upper() for tok in re.findall(r'[A-Z0-9]+', detail_query.upper()) if len(tok) >= 2):
+        minibus = next((opt for opt in jen_options if 'MINIBUS' in opt['text'].upper()), None)
+        if minibus and any(token in str(tipe).upper() for token in ('AVANZA', 'AYLA', 'XENIA', 'CALYA', 'AGYA', 'MOBILIO', 'ERTIGA', 'SIGRA', 'CRETA', 'SUV', 'CROSSOVER')):
+            jen = minibus
     if not jen:
         return {'status': 'error', 'message': 'Jenis kendaraan Bapenda tidak ditemukan.'}
     page, csrf = request_page({'gol': gol['id'], 'jen': jen['id']}, csrf)
