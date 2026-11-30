@@ -6634,38 +6634,51 @@
         function updateStnkComparison() {
             const box = document.getElementById('stnkComparisonBox');
             if (!box) return;
-            const bpkbNopol = (document.getElementById('kbm_nopol')?.value || '').trim().toUpperCase();
-            const bpkbRangka = (document.getElementById('kbm_norangka')?.value || '').trim().toUpperCase();
-            const bpkbMesin = (document.getElementById('kbm_nomesin')?.value || '').trim().toUpperCase();
+            const bpkb = extractedBPKB || {};
+            const stnk1 = docOcrStore.stnk1 || {};
+            const stnk2 = docOcrStore.stnk2 || {};
+            const stnk = Object.assign({}, stnk2);
+            Object.entries(stnk1).forEach(([key, value]) => {
+                if (value !== undefined && value !== null && String(value).trim() !== '') stnk[key] = value;
+            }); // lembar 1 diprioritaskan tanpa menghapus data nonkosong lembar 2
+            const val = (...items) => String(items.find(v => v !== undefined && v !== null && String(v).trim() !== '') || '').trim().toUpperCase();
+            const bpkbNopol = val(bpkb.no_polisi, bpkb.nopol, document.getElementById('kbm_nopol')?.value);
+            const bpkbRangka = val(bpkb.no_rangka, bpkb.norangka, document.getElementById('kbm_norangka')?.value);
+            const bpkbMesin = val(bpkb.no_mesin, bpkb.nomesin, document.getElementById('kbm_nomesin')?.value);
+            const bpkbNama = val(bpkb.nama_pemilik);
+            const stnkNopol = val(stnk.no_polisi, stnk.nopol);
+            const stnkRangka = val(stnk.no_rangka, stnk.norangka);
+            const stnkMesin = val(stnk.no_mesin, stnk.nomesin);
+            const stnkNama = val(stnk.nama_pemilik);
 
-            const stnkNopol = (extractedSTNK?.no_polisi || extractedSTNK?.nopol || '').trim().toUpperCase();
-            const stnkRangka = (extractedSTNK?.no_rangka || extractedSTNK?.norangka || '').trim().toUpperCase();
-            const stnkMesin = (extractedSTNK?.no_mesin || extractedSTNK?.nomesin || '').trim().toUpperCase();
-
-            if (!stnkNopol && !stnkRangka && !stnkMesin) {
+            if (!stnkNopol && !stnkRangka && !stnkMesin && !stnkNama) {
                 box.innerHTML = `<div style="font-size:0.75rem; color:#64748B;">Menunggu berkas STNK Lembar 1 &amp; 2 diunggah untuk komparasi silang terhadap BPKB...</div>`;
                 box.style.background = '#F8FAFC';
                 box.style.borderColor = '#E2E8F0';
                 return;
             }
 
-            const nopolMatch = !stnkNopol || !bpkbNopol || (stnkNopol.replace(/\s+/g,'') === bpkbNopol.replace(/\s+/g,''));
-            const rangkaMatch = !stnkRangka || !bpkbRangka || (stnkRangka.replace(/[^A-Z0-9]/g,'') === bpkbRangka.replace(/[^A-Z0-9]/g,''));
-            const mesinMatch = !stnkMesin || !bpkbMesin || (stnkMesin.replace(/[^A-Z0-9]/g,'') === bpkbMesin.replace(/[^A-Z0-9]/g,''));
+            const same = (a, b, loose = false) => a && b && (loose ? a.replace(/[^A-Z0-9]/g,'') === b.replace(/[^A-Z0-9]/g,'') : a === b);
+            const nopolMatch = same(stnkNopol, bpkbNopol, true);
+            const rangkaMatch = same(stnkRangka, bpkbRangka, true);
+            const mesinMatch = same(stnkMesin, bpkbMesin, true);
+            const namaMatch = same(stnkNama, bpkbNama) || (stnkNama && bpkbNama && (stnkNama.includes(bpkbNama) || bpkbNama.includes(stnkNama)));
 
-            const allMatch = nopolMatch && rangkaMatch && mesinMatch;
+            const fieldsComplete = [nopolMatch, rangkaMatch, mesinMatch, namaMatch].every(Boolean);
+            const allMatch = fieldsComplete;
 
             box.style.background = allMatch ? '#ECFDF5' : '#FEF3C7';
             box.style.borderColor = allMatch ? '#A7F3D0' : '#FCD34D';
 
             function renderItem(label, valBpkb, valStnk, match) {
+                const available = !!(valBpkb && valStnk);
                 return `
                     <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 8px; background:#FFFFFF; border:1px solid ${match ? '#A7F3D0' : '#FCD34D'}; border-radius:6px; font-size:0.72rem;">
                         <div>
                             <span style="color:#64748B;">${label}:</span>
-                            <strong style="color:#0F172A; margin-left:4px;" class="mono">${escapeHtml(valStnk || valBpkb || '-')}</strong>
+                            <strong style="color:#0F172A; margin-left:4px;" class="mono">${escapeHtml(valStnk || 'Belum terbaca')}</strong>
                         </div>
-                        <span style="font-weight:800; color:${match ? '#059669' : '#B45309'};">${match ? '✓ Cocok dgn BPKB' : '⚠️ Beda dgn BPKB'}</span>
+                        <span style="font-weight:800; color:${match ? '#059669' : '#B45309'};">${match ? '✓ Cocok dgn BPKB' : (available ? '⚠️ Beda dgn BPKB' : '⚠️ Belum lengkap')}</span>
                     </div>`;
             }
 
@@ -6677,6 +6690,7 @@
                     ${renderItem('Nomor Polisi', bpkbNopol, stnkNopol, nopolMatch)}
                     ${renderItem('Nomor Rangka', bpkbRangka, stnkRangka, rangkaMatch)}
                     ${renderItem('Nomor Mesin', bpkbMesin, stnkMesin, mesinMatch)}
+                    ${renderItem('Nama Pemilik', bpkbNama, stnkNama, namaMatch)}
                 </div>`;
         }
 
@@ -10938,7 +10952,7 @@
                         return;
                     }
                     const serverParsed = (ocrRes && ocrRes.parsed) ? ocrRes.parsed : {};
-                    const clientParsed = parseStnkTextRobust(rawText);
+                    const clientParsed = parseStnkTextRobust(rawText, 'stnk_1');
                     const finalData = Object.assign({}, clientParsed, serverParsed);
                     docOcrStore.stnk1 = Object.assign({}, docOcrStore.stnk1, finalData);
 
@@ -11003,7 +11017,7 @@
                         return;
                     }
                     const serverParsed = (ocrRes && ocrRes.parsed) ? ocrRes.parsed : {};
-                    const clientParsed = parseStnkTextRobust(rawText);
+                    const clientParsed = parseStnkTextRobust(rawText, 'stnk_2');
                     const finalData = Object.assign({}, clientParsed, serverParsed);
                     docOcrStore.stnk2 = Object.assign({}, docOcrStore.stnk2, finalData);
 
@@ -11906,7 +11920,7 @@
             syncValues();
         }
 
-        function parseStnkTextRobust(rawText) {
+        function parseStnkTextRobust(rawText, target = 'stnk_1') {
             const upper = rawText.toUpperCase();
             const lines = rawText.split('\n').map(l => l.trim().toUpperCase()).filter(Boolean);
             const res = {};
@@ -11944,9 +11958,9 @@
                 if (m2nr) res.nomesin = m2nr[1];
             }
 
-            const stnkMatch = upper.match(/(?:NO[\.\s]*STNK|STNK|SKPD|NO[\.\s]*SKPD|NOMOR|NO[\.\s]*KOHIR)[\s:\.-]*([0-9A-Z\.-]{6,16})/) || 
-                              upper.match(/\b([0-9]{7,8}(?:\.[A-Z0-9])?)\b/);
-            if (stnkMatch) res.nostnk = stnkMatch[1];
+            const stnkMatch = target === 'stnk_2' ? null : (upper.match(/(?:NO[\.\s]*STNK|NOMOR[\.\s]*STNK|STNK\s*NO)[\s:\.-]*([0-9A-Z\.-]{6,16})/) ||
+                              upper.match(/\b([0-9]{7,8}\.[A-Z0-9])\b/));
+            if (stnkMatch && target !== 'stnk_2') res.nostnk = stnkMatch[1];
             else res.nostnk = '';
 
             let thn = '';
@@ -12019,7 +12033,18 @@
         }
 
         function applyStnkData(data) {
-            extractedSTNK = data;
+            // Gabungkan hasil dua lembar; data dari Lembar 2 tidak boleh
+            // menimpa nomor STNK yang hanya sah berasal dari Lembar 1.
+            const mergedStnk = Object.assign({}, extractedSTNK || {});
+            Object.entries(data || {}).forEach(([key, value]) => {
+                if (value !== undefined && value !== null && String(value).trim() !== '') {
+                    mergedStnk[key] = value;
+                } else if (!(key in mergedStnk)) {
+                    mergedStnk[key] = value;
+                }
+            });
+            extractedSTNK = mergedStnk;
+            data = extractedSTNK;
             if (data.nopol || data.no_polisi) {
                 const val = data.nopol || data.no_polisi;
                 document.getElementById('kbm_nopol').value = val;
@@ -12053,9 +12078,10 @@
             let njkbVal = data.njkb;
             let isNjkbFallback = false;
             if (!njkbVal) {
-                const yr = (data.tahun || document.getElementById('kbm_tahun').value || '').match(/\d{4}/);
+                const vehicleSource = Object.assign({}, extractedBPKB || {}, extractedSTNK || {}, data || {});
+                const yr = (data.tahun || vehicleSource.tahun || document.getElementById('kbm_tahun').value || '').match(/\d{4}/);
                 if (yr) {
-                    njkbVal = lookupNjkbBapenda(data.merek || data.merk || document.getElementById('kbm_merek').value, yr[0]);
+                    njkbVal = lookupNjkbBapenda(data.merek || data.merk || vehicleSource.merek || vehicleSource.merk || document.getElementById('kbm_merek').value, yr[0]);
                     if (njkbVal) isNjkbFallback = true;
                 }
             }

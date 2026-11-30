@@ -521,7 +521,7 @@ def parse_npwp_image(img_cv):
         
     return clean_res, full_text
 
-def parse_stnk_image(img_cv):
+def parse_stnk_image(img_cv, target='stnk_1'):
     """Parser STNK Kendaraan Bermotor: Plat Nomor BP, VIN Rangka, Mesin, Merk/Type, Warna, Nomor STNK & Nama Pemilik"""
     h, w = img_cv.shape[:2]
     scale = max(2.0, min(3.0, 1600 / w))
@@ -555,9 +555,17 @@ def parse_stnk_image(img_cv):
         res["no_mesin"] = m_mesin.group(1)
         
     # 4. Nomor STNK / Nomor Register SKPD
-    m_stnk = re.search(r"(?:NO[\.\s]*STNK|STNK|SKPD|NO[\.\s]*SKPD|NOMOR|NO[\.\s]*KOHIR)[\s\:\.\-]*([0-9A-Z\.\-]{6,16})", upper)
-    if not m_stnk:
-        m_stnk = re.search(r"\b([0-9]{7,8}(?:\.[A-Z0-9])?)\b", upper)
+    # Nomor STNK hanya berasal dari STNK lembar 1. Jangan mengambil nomor
+    # registrasi/pajak dari TBPKP (lembar 2), karena formatnya mirip angka
+    # nomor STNK dan dapat mengisi kolom yang salah.
+    m_stnk = None if target == 'stnk_2' else re.search(
+        r"(?:NO[\.\s]*STNK|NOMOR[\.\s]*STNK|STNK\s*NO)[\s\:\.\-]*([0-9A-Z\.\-]{6,16})",
+        upper
+    )
+    if not m_stnk and target != 'stnk_2':
+        # Fallback hanya angka 7–8 digit yang memiliki akhiran kode (mis. .E),
+        # bukan nomor pajak/ketetapan pada TBPKP.
+        m_stnk = re.search(r"\b([0-9]{7,8}\.[A-Z0-9])\b", upper)
     if m_stnk:
         res["no_stnk"] = m_stnk.group(1).strip()
     else:
@@ -1404,6 +1412,12 @@ def _sanitize_vision_result(parsed, target):
                 out['alamat'] = alamat
             else:
                 out.pop('alamat', None)
+    elif target == 'stnk_2':
+        # TBPKP/lembar pajak tidak memuat nomor STNK yang sah untuk kolom
+        # permohonan. Jangan biarkan model Vision mengembalikan nomor pajak
+        # lalu menimpa nomor STNK dari lembar 1.
+        out.pop('no_stnk', None)
+        out.pop('nostnk', None)
     return out
 
 
@@ -1426,11 +1440,11 @@ def process_ocr(image_bytes, target='', engine='auto'):
     elif target == 'npwp':
         parsed, combined_text = parse_npwp_image(img_cv)
     elif target in ('stnk', 'stnk_1', 'stnk_2'):
-        parsed, combined_text = parse_stnk_image(img_cv)
+        parsed, combined_text = parse_stnk_image(img_cv, target)
     elif target in ('bpkb', 'leasing', 'ownership'):
         parsed, combined_text = parse_ownership_image(img_cv)
     elif target in ('vehicle', 'kbm_unified'):
-        parsed_stnk, text_stnk = parse_stnk_image(img_cv)
+        parsed_stnk, text_stnk = parse_stnk_image(img_cv, 'stnk_1')
         parsed_bpkb, text_bpkb = parse_ownership_image(img_cv)
         parsed = {}
         parsed.update(parsed_stnk)
@@ -1439,7 +1453,7 @@ def process_ocr(image_bytes, target='', engine='auto'):
     elif target in ('fullset', 'all', 'master'):
         parsed_ktp, text_ktp = parse_ktp_image(img_cv)
         parsed_npwp, text_npwp = parse_npwp_image(img_cv)
-        parsed_stnk, text_stnk = parse_stnk_image(img_cv)
+        parsed_stnk, text_stnk = parse_stnk_image(img_cv, 'stnk_1')
         parsed_bpkb, text_bpkb = parse_ownership_image(img_cv)
         parsed = {}
         parsed.update(parsed_ktp)
