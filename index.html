@@ -9832,7 +9832,12 @@
             switch (key) {
                 case 'ktp':        return accGetImg('imgKtpPreview');
                 case 'npwp':       return accGetImg('imgNpwpPreview');
-                case 'wakil':      return accGetImg('imgKtpWakilPreview') && accGetImg('imgSuratKuasaPreview');
+                case 'wakil': {
+                    // Slot pratinjau yang sama dipakai bergantian untuk Surat Kuasa
+                    // atau Kartu Keluarga sesuai pilihan hubungan kuasa.
+                    const dokumenRelasi = accGetImg('imgSuratKuasaPreview');
+                    return accGetImg('imgKtpWakilPreview') && dokumenRelasi;
+                }
                 case 'bpkb':       return accGetImg('imgOwnershipPreview') && accGetImg('imgOwnership2Preview') && accGetImg('imgOwnership3Preview');
                 case 'sim':        return accGetImg('imgSimPreview');
                 case 'foto':       return (typeof carPhotosData !== 'undefined') && [0, 1, 2, 3].filter(i => !!carPhotosData[i]).length === 4;
@@ -9915,7 +9920,10 @@
                     // BPKB memiliki tiga slot halaman yang harus tetap terlihat agar
                     // pemohon dapat mengunggah halaman Identitas Pemilik, Identitas
                     // Kendaraan, dan Dokumen Persyaratan Registrasi Pertama.
-                    const keepPreview = k === 'ktp' || k === 'npwp' || k === 'bpkb';
+                    // Semua kartu dengan lebih dari satu berkas wajib tetap terbuka
+                    // setelah unggahan pertama: BPKB (3 halaman), berkas kuasa
+                    // (KTP + Surat Kuasa/KK), serta KTP/NPWP untuk konsistensi UI.
+                    const keepPreview = k === 'ktp' || k === 'npwp' || k === 'bpkb' || k === 'wakil';
                     const openState = !done || keepPreview;
                     const collapsedState = done && !keepPreview;
                     el.classList.toggle('done', done);
