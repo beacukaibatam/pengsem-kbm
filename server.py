@@ -1145,6 +1145,25 @@ def _optimize_image_for_vision(image_bytes, max_dim=1600):
         pass
     return image_bytes, _detect_image_mime(image_bytes)
 
+
+def _rotate_image_for_ocr(image_bytes, rotation_degrees):
+    """Put an image upright using a Vision-reported quarter-turn angle."""
+    try:
+        if not image_bytes or image_bytes.startswith(b'%PDF'):
+            return image_bytes
+        angle = int(round(float(rotation_degrees))) % 360
+        if angle not in (90, 180, 270):
+            return image_bytes
+        arr = cv2.imdecode(np.frombuffer(image_bytes, np.uint8), cv2.IMREAD_COLOR)
+        if arr is None:
+            return image_bytes
+        code = {90: cv2.ROTATE_90_CLOCKWISE, 180: cv2.ROTATE_180, 270: cv2.ROTATE_90_COUNTERCLOCKWISE}[angle]
+        rotated = cv2.rotate(arr, code)
+        ok, encoded = cv2.imencode('.jpg', rotated, [int(cv2.IMWRITE_JPEG_QUALITY), 94])
+        return encoded.tobytes() if ok else image_bytes
+    except Exception:
+        return image_bytes
+
 def _order_points_4(pts):
     rect = np.zeros((4, 2), dtype='float32')
     s = pts.sum(axis=1)
@@ -1394,6 +1413,12 @@ def extract_with_vision_ai(image_bytes, target=''):
         }
 
         prompt_text = prompts.get(target, "Ekstrak seluruh teks dan informasi penting dalam format JSON. Hanya JSON murni.")
+        prompt_text = (
+            "Sebelum membaca isi, tentukan orientasi halaman. Jika gambar perlu diputar agar teks tegak, "
+            "isi kunci rotation_degrees dengan salah satu angka 0, 90, 180, atau 270 (derajat searah jarum jam "
+            "yang diperlukan untuk membuat teks tegak). Jika sudah tegak, isi 0. Jangan mengarang data.\n\n"
+            + prompt_text
+        )
 
         # Klasifikasi jenis dokumen DITARUH DI DEPAN sebagai langkah terpisah (bukan ditempel di akhir
         # prompt ekstraksi) supaya model benar-benar menjawabnya, bukan hanya fokus mengekstrak field
@@ -1554,13 +1579,22 @@ def process_ocr(image_bytes, target='', engine='auto'):
         parsed_vision, text_vision = extract_with_vision_ai(image_bytes, target)
         parsed_vision = _sanitize_vision_result(parsed_vision, target)
         if parsed_vision and any(parsed_vision.values()):
+            rotation = parsed_vision.get('rotation_degrees', parsed_vision.get('orientation_degrees', 0))
+            normalized_bytes = _rotate_image_for_ocr(image_bytes, rotation)
+            if normalized_bytes is not image_bytes:
+                reparsed, retext = extract_with_vision_ai(normalized_bytes, target)
+                reparsed = _sanitize_vision_result(reparsed, target)
+                if reparsed and any(reparsed.values()):
+                    parsed_vision, text_vision = reparsed, retext
+            parsed_vision.pop('rotation_degrees', None)
+            parsed_vision.pop('orientation_degrees', None)
             print(f"[+] Vision AI sukses mengekstrak target: {target}")
-            return text_vision, parsed_vision
+            return text_vision, parsed_vision, normalized_bytes
             
     # Pilihan 2: Deep Learning OCR Lokal (100% Offline via Apple Silicon GPU MPS)
     img_cv = decode_file_bytes_to_cv2(image_bytes)
     if img_cv is None:
-        return "Gagal mendekode berkas gambar/PDF", {}
+        return "Gagal mendekode berkas gambar/PDF", {}, image_bytes
         
     if target == 'ktp':
         parsed, combined_text = parse_ktp_image(img_cv)
@@ -1593,7 +1627,7 @@ def process_ocr(image_bytes, target='', engine='auto'):
         combined_text = "\n".join(easy_lines)
         parsed = {}
         
-    return combined_text, parsed
+    return combined_text, parsed, image_bytes
 
 class ThreadingHTTPServer(socketserver.ThreadingTCPServer):
     allow_reuse_address = True
@@ -4747,7 +4781,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 warped_bytes, cropped_image_url = auto_warp_document_opencv(raw_bytes, target)
                 input_for_ocr = warped_bytes if cropped_image_url else raw_bytes
 
-                extracted_text, parsed_data = process_ocr(input_for_ocr, target, engine)
+                extracted_text, parsed_data, normalized_bytes = process_ocr(input_for_ocr, target, engine)
+                # Jika Vision AI menemukan rotasi 90/180/270 derajat, ulangi crop pada
+                # gambar yang sudah ditegakkan agar pratinjau yang tersimpan juga tegak.
+                if normalized_bytes is not input_for_ocr:
+                    _, normalized_crop_url = auto_warp_document_opencv(normalized_bytes, target)
+                    if normalized_crop_url:
+                        cropped_image_url = normalized_crop_url
+                    else:
+                        mime = _detect_image_mime(normalized_bytes)
+                        cropped_image_url = f'data:{mime};base64,' + base64.b64encode(normalized_bytes).decode('utf-8')
                 is_mismatch, detected_doc_type = check_document_type_mismatch(target, parsed_data, extracted_text)
 
                 # Jika terbukti salah slot (mis. STNK diunggah ke kolom KTP), JANGAN PERNAH mengisi formulir!
