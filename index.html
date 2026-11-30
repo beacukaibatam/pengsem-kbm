@@ -3233,6 +3233,9 @@
 }
 
 #viewFormulir .form-panel-hidden,#viewFormulir .form-panel-nav[hidden],#viewFormulir .form-panel-nav button[hidden]{display:none!important}
+/* Status pengurusan hanya ditentukan saat registrasi; jangan tampilkan lagi
+   pada formulir portal untuk akun yang sudah masuk, termasuk akun lama. */
+body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 #viewFormulir .form-panel-single-column{grid-template-columns:minmax(0,1fr)}
 .form-panel-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
 .form-panel-nav span{font-size:.75rem;color:#64748B}
