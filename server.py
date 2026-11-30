@@ -3911,16 +3911,23 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self._send_json_error(400, 'Kode OTP salah. Pastikan Anda memasukkan 6 digit angka yang dikirim ke WhatsApp/Email.')
                 return
 
-            # OTP valid — hapus sesi OTP lalu eksekusi penghapusan akun
+            # OTP valid — arsipkan dan bersihkan data akun secara atomik dari sisi alur.
+            # Jangan menghapus OTP atau data akun bila tahap pengarsipan gagal;
+            # pemohon harus menerima respons API yang dapat ditindaklanjuti, bukan
+            # koneksi terputus atau akun yang hanya terhapus sebagian.
+            try:
+                archived = database.archive_and_delete_pemohon_data(user, reason=reason)
+            except Exception as cleanup_error:
+                print(f'[!] Gagal mengarsipkan data akun pemohon: {cleanup_error}')
+                self._send_json_error(500, 'Penghapusan akun belum dapat diselesaikan. Data Anda tetap dipertahankan; silakan coba lagi atau hubungi Client Coordinator.')
+                return
+            if not archived:
+                self._send_json_error(500, 'Penghapusan akun belum dapat diselesaikan karena arsip data tidak berhasil dibuat. Silakan coba lagi atau hubungi Client Coordinator.')
+                return
+
+            # OTP hanya dianggap terpakai setelah arsip akun berhasil dibuat.
             otps.pop(otp_key, None)
             save_db_otp(otps)
-
-            # Eksekusi pengarsipan & pembersihan komprehensif di SQLite:
-            # 1. Simpan salinan data akun ke tabel archived_accounts
-            # 2. Hapus akun dari tabel users aktif SQLite
-            # 3. Pindahkan SEMUA variasi draf pemohon ke archived_form_drafts lalu hapus dari form_drafts aktif
-            # 4. Tandai permohonan lama (jika ada) sebagai is_archived = 1
-            database.archive_and_delete_pemohon_data(user, reason=reason)
 
             # Bersihkan dari memori db_users.json
             users = load_db_users()

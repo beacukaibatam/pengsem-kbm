@@ -16782,11 +16782,14 @@
             if (reasonVal.length < 5) { showAppAlert('Alasan penghapusan minimal 5 karakter.', 'warning'); return; }
             if (otpVal.length !== 6) { showAppAlert('Masukkan kode OTP 6 digit yang dikirim ke WhatsApp/Email Anda.', 'warning'); return; }
             if (btn) { btn.disabled = true; btn.innerText = '⏳ Menghapus...'; }
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timeoutId = controller ? setTimeout(() => controller.abort(), 30000) : null;
             try {
                 const resp = await fetch(`${API_BASE_URL}/api/auth/delete-account`, {
                     method: 'POST',
                     headers: _deleteAccountAuthHeaders(),
-                    body: JSON.stringify({ reason: reasonVal, otp: otpVal })
+                    body: JSON.stringify({ reason: reasonVal, otp: otpVal }),
+                    signal: controller ? controller.signal : undefined
                 });
                 const data = await resp.json().catch(() => ({}));
                 if (resp.ok) {
@@ -16814,8 +16817,12 @@
                     updateDeleteAccountButtonState();
                 }
             } catch (e) {
-                showAppAlert('⛔ Gagal menghubungi server. Mohon periksa koneksi Anda.', 'error');
+                const msg = e && e.name === 'AbortError'
+                    ? '⛔ Server tidak merespons dalam 30 detik. Akun tidak dihapus; silakan coba lagi.'
+                    : '⛔ Server tidak dapat dihubungi. Periksa koneksi internet, lalu coba lagi. Akun tidak dihapus.';
+                showAppAlert(msg, 'error');
             } finally {
+                if (timeoutId) clearTimeout(timeoutId);
                 if (btn) { btn.disabled = false; btn.innerText = '🗑 Hapus Akun'; updateDeleteAccountButtonState(); }
             }
         }
