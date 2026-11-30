@@ -8570,11 +8570,6 @@
 
             // NJKB & PPN 11%
             let njkbVal = data.njkb;
-            if (!njkbVal) {
-                const yr = (data.tahun_warna || data.tahun || '').match(/\d{4}/);
-                const yrNum = yr ? yr[0] : '2020';
-                njkbVal = lookupNjkbBapenda(data.merk || data.merek || document.getElementById('kbm_merek').value, yrNum);
-            }
             if (njkbVal) {
                 const ppn = Math.round(njkbVal * 0.11);
                 hitunganJaminanPpn = ppn;
@@ -8599,6 +8594,7 @@
             }
 
             syncValues();
+            requestOfficialNjkbFromBpkb(data);
         }
 
         let activeUploadTarget = 'ktp';
@@ -11814,6 +11810,7 @@
             applyTahunWarnaFromOcr(data, true);
             reconcileVehicleData();
             checkOwnershipNameMatch();
+            requestOfficialNjkbFromBpkb(data);
         }
 
         function applyLeasingData(data) {
@@ -11890,6 +11887,33 @@
                 }
             }
             return 58000000;
+        }
+
+        let officialNjkbLookupSeq = 0;
+        async function requestOfficialNjkbFromBpkb(data) {
+            const merek = data?.merek || data?.merk || '';
+            const tipe = data?.type || data?.tipe || data?.model || '';
+            const tahun = data?.tahun || document.getElementById('kbm_tahun')?.value || '';
+            if (!merek || !tipe || !String(tahun).match(/\d{4}/)) return;
+            const seq = ++officialNjkbLookupSeq;
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/njkb/lookup`, {
+                    method: 'POST', headers: Object.assign({'Content-Type': 'application/json'}, _authHeaders()),
+                    body: JSON.stringify({ merek, tipe, jenis: data?.jenis || data?.jenis_kendaraan || '', tahun })
+                });
+                const result = await response.json();
+                if (seq !== officialNjkbLookupSeq || !response.ok || result.status !== 'success' || !result.njkb) return;
+                applyStnkData({ njkb: Number(result.njkb), njkb_source: 'bapenda' });
+                const tag = document.getElementById('tagNjkbAuto');
+                if (tag) {
+                    tag.innerText = 'Terbaca dari Basis Data Bapenda Kepri';
+                    tag.style.display = 'inline-flex';
+                    tag.style.background = '#DCFCE7';
+                    tag.style.color = '#166534';
+                }
+            } catch (err) {
+                console.warn('NJKB Bapenda tidak dapat diambil:', err);
+            }
         }
 
         function onNjkbManualInput() {
@@ -12077,14 +12101,6 @@
             // jangan menebak tahun dengan angka contoh kalau datanya memang belum ada.
             let njkbVal = data.njkb;
             let isNjkbFallback = false;
-            if (!njkbVal) {
-                const vehicleSource = Object.assign({}, extractedBPKB || {}, extractedSTNK || {}, data || {});
-                const yr = (data.tahun || vehicleSource.tahun || document.getElementById('kbm_tahun').value || '').match(/\d{4}/);
-                if (yr) {
-                    njkbVal = lookupNjkbBapenda(data.merek || data.merk || vehicleSource.merek || vehicleSource.merk || document.getElementById('kbm_merek').value, yr[0]);
-                    if (njkbVal) isNjkbFallback = true;
-                }
-            }
 
             if (njkbVal) {
                 const ppn = Math.round(njkbVal * 0.11);
@@ -12099,7 +12115,11 @@
                     elNjkb.classList.add('filled');
                     if (tagNjkb) {
                         tagNjkb.style.display = 'inline-flex';
-                        if (isNjkbFallback) {
+                        if (data.njkb_source === 'bapenda') {
+                            tagNjkb.innerText = 'Terbaca dari Basis Data Bapenda Kepri';
+                            tagNjkb.style.background = '#DCFCE7';
+                            tagNjkb.style.color = '#166534';
+                        } else if (isNjkbFallback) {
                             tagNjkb.innerText = '⚠️ Estimasi Tabel Bapenda (Perlu Verifikasi Manual Petugas)';
                             tagNjkb.style.background = '#FEF3C7';
                             tagNjkb.style.color = '#92400E';

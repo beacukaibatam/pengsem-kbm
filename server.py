@@ -20,6 +20,7 @@ import uuid
 import time
 import datetime
 import http.cookies
+import html as html_lib
 import numpy as np
 from PIL import Image
 
@@ -109,6 +110,114 @@ except ImportError:
     qrcode = None
 
 PORT = int(os.environ.get('PORT', 8080))
+
+# Sumber NJKB resmi Bapenda Provinsi Kepulauan Riau. Portal Bapenda memakai
+# formulir bertahap (golongan -> jenis -> merek -> tipe), sehingga pencarian
+# harus dilakukan melalui sesi HTTP yang sama agar token CSRF dan cookie tetap
+# berlaku. Hasil disimpan singkat untuk mencegah permintaan berulang.
+BAPENDA_NJKB_URL = 'https://bapenda.kepriprov.go.id/info-njkb'
+_BAPENDA_NJKB_CACHE = {}
+_BAPENDA_NJKB_CACHE_TTL = 900
+
+def _bapenda_select_options(page_html, select_name):
+    """Ambil pasangan value/label dari select HTML Bapenda."""
+    match = re.search(
+        rf'<select[^>]+name=["\']{re.escape(select_name)}["\'][^>]*>(.*?)</select>',
+        page_html, flags=re.IGNORECASE | re.DOTALL
+    )
+    if not match:
+        return []
+    out = []
+    for value, label in re.findall(r'<option[^>]+value=["\']([^"\']+)["\'][^>]*>(.*?)</option>', match.group(1), flags=re.IGNORECASE | re.DOTALL):
+        label = re.sub(r'<[^>]+>', '', label)
+        label = html_lib.unescape(re.sub(r'\s+', ' ', label)).strip()
+        if value.strip() and label and 'PILIH' not in label.upper():
+            out.append({'id': value.strip(), 'text': label})
+    return out
+
+def _bapenda_pick_option(options, query, fallback_first=True):
+    query = str(query or '').upper()
+    tokens = [t for t in re.findall(r'[A-Z0-9]+', query) if len(t) >= 2]
+    best = None
+    best_score = 0
+    for option in options:
+        label = option['text'].upper()
+        score = sum(1 for token in tokens if token in label)
+        if query and query in label:
+            score += 100
+        if score > best_score:
+            best, best_score = option, score
+    return best or (options[0] if (fallback_first and options) else None)
+
+def lookup_njkb_bapenda(merek='', tipe='', tahun='', jenis=''):
+    """Cari NJKB resmi berdasarkan identitas kendaraan dari BPKB."""
+    year = int(re.search(r'\d{4}', str(tahun or '')).group(0)) if re.search(r'\d{4}', str(tahun or '')) else 0
+    cache_key = '|'.join([str(merek).strip().upper(), str(tipe).strip().upper(), str(jenis).strip().upper(), str(year)])
+    cached = _BAPENDA_NJKB_CACHE.get(cache_key)
+    if cached and (time.time() - cached.get('_ts', 0)) < _BAPENDA_NJKB_CACHE_TTL:
+        return {k: v for k, v in cached.items() if k != '_ts'}
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor())
+    headers = {'User-Agent': 'Mozilla/5.0 (compatible; PENGSEM-KBM/1.0)'}
+    def request_page(params=None, csrf=''):
+        body = None
+        req_headers = dict(headers)
+        if params is not None:
+            payload = {'csrf_test_name': csrf}
+            payload.update({k: str(v) for k, v in params.items() if v not in (None, '')})
+            body = urllib.parse.urlencode(payload).encode('utf-8')
+            req_headers.update({'Referer': BAPENDA_NJKB_URL, 'Content-Type': 'application/x-www-form-urlencoded'})
+        req = urllib.request.Request(BAPENDA_NJKB_URL, data=body, headers=req_headers)
+        with opener.open(req, timeout=15) as response:
+            page = response.read().decode('utf-8', errors='replace')
+        token = re.search(r'name=["\']csrf_test_name["\']\s+value=["\']([^"\']+)', page, re.I)
+        return page, token.group(1) if token else csrf
+    page, csrf = request_page()
+    gol_options = _bapenda_select_options(page, 'gol')
+    gol_query = jenis or tipe
+    gol = _bapenda_pick_option(gol_options, gol_query, True)
+    # Bapenda mengelompokkan mobil penumpang/MPV (termasuk Avanza, Ayla,
+    # Xenia, dan sejenisnya) pada golongan "STWGN & SEJENISNYA", sedangkan
+    # label jenis detailnya baru muncul sebagai MINIBUS pada langkah berikutnya.
+    if gol_options and not any(tok in gol['text'].upper() for tok in re.findall(r'[A-Z0-9]+', str(gol_query).upper()) if len(tok) >= 2):
+        stwgn = next((opt for opt in gol_options if 'STWGN' in opt['text'].upper() or 'STATION WAGON' in opt['text'].upper()), None)
+        if stwgn and any(token in str(tipe).upper() for token in ('AVANZA', 'AYLA', 'XENIA', 'CALYA', 'AGYA', 'MPV', 'MINIBUS', 'MOBILIO', 'ERTIGA', 'SIGRA')):
+            gol = stwgn
+    if not gol:
+        return {'status': 'error', 'message': 'Golongan kendaraan Bapenda tidak ditemukan.'}
+    page, csrf = request_page({'gol': gol['id']}, csrf)
+    jen_options = _bapenda_select_options(page, 'jen')
+    jen = _bapenda_pick_option(jen_options, jenis or tipe, True)
+    if not jen:
+        return {'status': 'error', 'message': 'Jenis kendaraan Bapenda tidak ditemukan.'}
+    page, csrf = request_page({'gol': gol['id'], 'jen': jen['id']}, csrf)
+    mer_options = _bapenda_select_options(page, 'mer')
+    mer = _bapenda_pick_option(mer_options, merek, False)
+    if not mer:
+        return {'status': 'error', 'message': f'Merek {merek or "kendaraan"} tidak ditemukan di Bapenda.'}
+    page, csrf = request_page({'gol': gol['id'], 'jen': jen['id'], 'mer': mer['id']}, csrf)
+    tipe_options = _bapenda_select_options(page, 'tip')
+    tip = _bapenda_pick_option(tipe_options, tipe, False)
+    if not tip:
+        return {'status': 'error', 'message': f'Tipe {tipe or "kendaraan"} tidak ditemukan pada merek {mer["text"]}.'}
+    page, csrf = request_page({'gol': gol['id'], 'jen': jen['id'], 'mer': mer['id'], 'tip': tip['id']}, csrf)
+    table = re.search(r'<table[^>]*>(.*?)</table>', page, re.I | re.S)
+    values = {}
+    if table:
+        for row in re.findall(r'<tr[^>]*>(.*?)</tr>', table.group(1), re.I | re.S):
+            cols = [html_lib.unescape(re.sub(r'<[^>]+>', '', c)).strip() for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', row, re.I | re.S)]
+            if len(cols) >= 2 and re.fullmatch(r'\d{4}', cols[0]):
+                amount = re.sub(r'[^0-9]', '', cols[1])
+                if amount:
+                    values[int(cols[0])] = int(amount)
+    result = {'status': 'success' if year in values else 'partial', 'merek': mer['text'], 'tipe_resmi': tip['text'], 'tahun': year, 'historical_table': values, 'source_url': BAPENDA_NJKB_URL}
+    if year in values:
+        result['njkb'] = values[year]
+        result['jaminan_ppn_11'] = round(values[year] * 0.11)
+    else:
+        result['message'] = f'NJKB tahun {year} tidak tersedia pada tipe resmi Bapenda.'
+    result['_ts'] = time.time()
+    _BAPENDA_NJKB_CACHE[cache_key] = result
+    return {k: v for k, v in result.items() if k != '_ts'}
 
 # Inisialisasi Database SQLite WAL
 try:
@@ -4553,6 +4662,26 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             except Exception as e:
                 print("[!] Error in WhatsApp Webhook:", e)
                 return
+
+        if self.path == '/api/njkb/lookup':
+            token, sess = get_session_from_request(self)
+            if not sess:
+                self._send_json_error(401, 'Sesi login tidak valid. Silakan masuk kembali.')
+                return
+            try:
+                content_length = int(self.headers.get('Content-Length', 0))
+                body = json.loads(self.rfile.read(content_length).decode('utf-8'))
+                result = lookup_njkb_bapenda(
+                    merek=body.get('merek') or body.get('merk'),
+                    tipe=body.get('tipe') or body.get('type') or body.get('model'),
+                    jenis=body.get('jenis'),
+                    tahun=body.get('tahun')
+                )
+                self._send_json_response(result, code=200 if result.get('status') in ('success', 'partial') else 422)
+            except Exception as exc:
+                print(f'[!] NJKB Bapenda lookup error: {exc}')
+                self._send_json_error(502, 'Data NJKB Bapenda tidak dapat diambil saat ini. Silakan verifikasi manual.')
+            return
 
         if self.path == '/api/ocr':
             token, sess = get_session_from_request(self)
