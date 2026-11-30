@@ -4384,17 +4384,17 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         
                         <!-- Pertanyaan Biner Balik Nama BPKB/STNK -->
                         <div id="subBalikNamaWrap" style="display:none; margin-top:12px; padding:10px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px;">
-                            <label style="font-size:0.73rem; font-weight:800; color:#0F172A; display:block; margin-bottom:6px;">
-                                BPKB/STNK belum balik nama?
+                            <label id="balikNamaQuestion" style="font-size:0.73rem; font-weight:800; color:#0F172A; display:block; margin-bottom:6px;">
+                                Apakah nama pemilik pada BPKB/STNK sudah atas nama Anda?
                             </label>
                             <div style="display:flex; gap:10px;">
                                 <label style="background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:6px; padding:6px 14px; font-size:0.74rem; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px;" id="lblBalikNamaYa">
                                     <input type="radio" name="radioBalikNama" id="rbBalikNamaYa" value="ya" onchange="selectBalikNamaOption('ya')">
-                                    <span>Ya, ada bukti jual beli</span>
+                                    <span id="balikNamaYesText">Ya, atas nama saya selaku pemohon</span>
                                 </label>
                                 <label style="background:#FFFFFF; border:1.5px solid #CBD5E1; border-radius:6px; padding:6px 14px; font-size:0.74rem; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px;" id="lblBalikNamaTidak">
                                     <input type="radio" name="radioBalikNama" id="rbBalikNamaTidak" value="tidak" onchange="selectBalikNamaOption('tidak')">
-                                    <span>Tidak, sudah balik nama / tangan pertama</span>
+                                    <span id="balikNamaNoText">Tidak, kendaraan dibeli dari pemilik sebelumnya dan belum balik nama. Siapkan kuitansi jual beli bermeterai dan KTP pemilik sebelumnya.</span>
                                 </label>
                             </div>
                         </div>
@@ -6944,6 +6944,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
         function selectPengurusanMode(mode) {
             onboardingState.pengurusan = mode;
+            updateBalikNamaCopy();
             const cardSendiri = document.getElementById('cardPengurusanSendiri');
             const cardKuasa = document.getElementById('cardPengurusanKuasa');
             const rbSendiri = document.getElementById('rbPengurusanSendiri');
@@ -6978,6 +6979,26 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         btnNext.style.cursor = 'pointer';
                     }
                 }
+            }
+        }
+
+        function updateBalikNamaCopy() {
+            const question = document.getElementById('balikNamaQuestion');
+            const yesText = document.getElementById('balikNamaYesText');
+            const noText = document.getElementById('balikNamaNoText');
+            const isKuasa = onboardingState.pengurusan === 'kuasa';
+            if (question) {
+                question.innerText = isKuasa
+                    ? 'Apakah nama pemilik pada BPKB/STNK sudah sesuai dengan pihak yang Anda wakili?'
+                    : 'Apakah nama pemilik pada BPKB/STNK sudah atas nama Anda?';
+            }
+            if (yesText) {
+                yesText.innerText = isKuasa
+                    ? 'Ya, atas nama pemilik kendaraan yang saya wakili'
+                    : 'Ya, atas nama saya selaku pemohon';
+            }
+            if (noText) {
+                noText.innerText = 'Tidak, kendaraan dibeli dari pemilik sebelumnya dan belum balik nama. Siapkan kuitansi jual beli bermeterai dan KTP pemilik sebelumnya.';
             }
         }
 
