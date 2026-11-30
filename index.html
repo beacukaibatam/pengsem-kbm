@@ -6839,7 +6839,10 @@
         let uploadedSuratKuasaDataUrl = '';
 
         function hasFixedRegisteredRole() {
-            return !!(currentAuthSession && currentAuthSession.user && (currentAuthSession.user.account_type === 'pemohon' || currentAuthSession.user.account_type === 'kuasa'));
+            // Semua sesi yang sudah terautentikasi sebagai pemohon adalah akun terdaftar.
+            // Atribut account_type tidak selalu ada pada akun lama, sehingga tidak boleh
+            // membuat pengguna lama kembali melihat pertanyaan status pengurusan.
+            return !!(currentAuthSession && currentAuthSession.role === 'pemohon' && currentAuthSession.user);
         }
 
         function selectPengurusanMode(mode) {
