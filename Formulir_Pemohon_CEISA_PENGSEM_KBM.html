@@ -4363,6 +4363,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
         <!-- Langkah 2: Status Kepemilikan Kendaraan -->
         <section class="page-card" id="onboardingStep2" style="display:none; padding:20px 24px; margin-bottom:16px;">
+            <div style="border-bottom:1.5px solid #E2E8F0; padding-bottom:12px; margin-bottom:16px;">
                 <h2 style="font-size:1.05rem; font-weight:800; color:#0F172A; margin:0 0 4px 0;">
                     STATUS KENDARAAN
                 </h2>
@@ -16086,7 +16087,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (typeof resetIdleTimer === 'function') resetIdleTimer(); // Mulai/reset idle-timeout begitu sesi aktif
             updateHeaderUserProfile(role, user);
             const btnDel = document.getElementById('btnDeleteAccountPortal');
-            if (btnDel) btnDel.style.display = (role === 'pemohon') ? 'inline-flex' : 'none';
+            // Tombol Hapus Akun hanya muncul setelah badge peran PEMOHON diklik.
+            if (btnDel) btnDel.style.display = 'none';
             const landing = document.getElementById('viewAuthLanding');
             const nav = document.getElementById('mainPortalNav');
             const badge = document.getElementById('authUserBadge');
