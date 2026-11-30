@@ -4427,7 +4427,7 @@
                         <span class="wizard-step-title">1. KTP &amp; NPWP</span>
                         <span id="wizardStepBadge1" class="wizard-step-badge">Aktif</span>
                     </div>
-                    <div style="font-size:0.68rem; color:#64748B; margin-top:2px;">Identitas &amp; Patokan</div>
+                    <div style="font-size:0.68rem; color:#64748B; margin-top:2px;">Identitas</div>
                 </button>
                 <button type="button" onclick="goToPage(2)" id="wizardStepBtn2" class="wizard-step-btn">
                     <div style="font-weight:800; font-size:0.80rem; display:flex; justify-content:space-between; align-items:center;">
@@ -4453,19 +4453,19 @@
             </div>
         </div>
 
-        <!-- Pita Patokan Terkunci (Muncul di Tahap 2, 3, dan 4) -->
+        <!-- Pita identitas terkunci (Muncul di Tahap 2, 3, dan 4) -->
         <div id="anchorBanner" style="display:none; align-items:center; justify-content:space-between; background:#ECFDF5; border:1.5px solid #A7F3D0; border-radius:8px; padding:8px 14px; margin-bottom:12px; font-size:0.76rem; flex-wrap:wrap; gap:8px;">
             <div style="display:flex; align-items:center; gap:8px; color:#065F46; font-weight:700;">
                 <span style="background:#059669; color:#FFFFFF; font-size:0.65rem; font-weight:800; padding:2px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:4px;">
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                    PATOKAN TERKUNCI
+                    IDENTITAS TERKUNCI
                 </span>
                 <span id="anchorSummaryText">-</span>
             </div>
             <button type="button" onclick="goToPage(1)" class="btn btn-secondary" style="font-size:0.70rem; padding:3px 10px; border-color:#A7F3D0; color:#065F46; background:#FFFFFF;">Ubah di Tahap 1 ➔</button>
         </div>
 
-        <!-- ================= PAGE 1: TAHAP 1 — KTP & NPWP (IDENTITAS & PATOKAN TERKUNCI) ================= -->
+        <!-- ================= PAGE 1: TAHAP 1 — KTP & NPWP (IDENTITAS TERKUNCI) ================= -->
         <section class="page-card active" id="page-1" style="padding:16px 20px;">
             <div class="page-header" style="margin-bottom:12px; padding-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                 <div>
@@ -4474,14 +4474,10 @@
                         Tahap 1: Identitas Pemohon (KTP &amp; NPWP)
                     </h2>
                     <p style="font-size:0.75rem; color:#64748B; margin:0; line-height:1.35;">
-                        Unggah foto asli KTP &amp; NPWP. Data identitas diekstrak otomatis dan dikunci sebagai patokan resmi.
+                        Unggah foto asli KTP &amp; NPWP. Data identitas diekstrak otomatis dan dikunci sebagai referensi resmi.
                     </p>
                 </div>
                 <div style="display:flex; align-items:center; gap:6px;">
-                    <span style="background:#EFF6FF; color:#005FAC; border:1px solid #BFDBFE; font-size:0.68rem; font-weight:800; padding:2px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:4px;">
-                        <svg class="flat-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2.4"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
-                        OCR Vision AI Otomatis
-                    </span>
                     <span class="pabean-badge-waiting" style="font-size:0.68rem; padding:2px 8px; font-weight:800;">Langkah 1 dari 4</span>
                 </div>
             </div>
@@ -4726,14 +4722,14 @@
                                     <span style="font-size:0.65rem; background:#DCFCE7; color:#15803D; border:1px solid #86EFAC; padding:1px 6px; border-radius:4px; font-weight:800;">✓ Serasi</span>
                                 </div>
                                 <div style="font-size:0.70rem; color:#166534; margin-top:2px;" id="identitasMatchDetail">
-                                    Data identitas pada KTP dan NPWP terverifikasi serasi dan siap disimpan sebagai patokan terkunci.
+                                    Data identitas pada KTP dan NPWP terverifikasi serasi dan siap disimpan.
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- SISI KANAN: Form Identitas & Patokan Terkunci -->
+                <!-- SISI KANAN: Form Identitas Terkunci -->
                 <div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-sizing:border-box;">
                     <div>
                         <div style="border-bottom:1px solid #E2E8F0; padding-bottom:8px; margin-bottom:12px;">
@@ -4742,7 +4738,7 @@
                                 Data Identitas Pemohon (Hasil Pindai KTP dan NPWP)
                             </div>
                             <div style="font-size:0.72rem; color:#64748B; margin-top:2px;">
-                                Periksa atau koreksi langsung kolom di bawah sebelum disimpan sebagai patokan terkunci.
+                                Periksa atau koreksi langsung kolom di bawah sebelum disimpan.
                             </div>
                         </div>
 
@@ -4797,23 +4793,23 @@
                             💾 Simpan Draf
                         </button>
                         <button type="button" class="btn btn-primary" onclick="saveStep1AndContinue()">
-                            Simpan Patokan &amp; Lanjut ke BPKB ➔
+                            Simpan &amp; Lanjut ke BPKB ➔
                         </button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= PAGE 2: TAHAP 2 — BPKB / LEASING (KOMPARASI KE PATOKAN KTP) ================= -->
+        <!-- ================= PAGE 2: TAHAP 2 — BPKB / LEASING (KOMPARASI KE DATA KTP) ================= -->
         <section class="page-card" id="page-2" style="padding:16px 20px;">
             <div class="page-header" style="margin-bottom:12px; padding-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                 <div>
                     <h2 style="font-size:0.98rem; font-weight:800; color:#0F172A; display:flex; align-items:center; gap:8px; margin:0 0 3px 0;">
                         <svg class="flat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                        Tahap 2: Dokumen Kepemilikan (BPKB 3 Halaman / Leasing) &amp; Komparasi Patokan
+                        Tahap 2: Dokumen Kepemilikan (BPKB 3 Halaman / Leasing) &amp; Komparasi Identitas
                     </h2>
                     <p style="font-size:0.75rem; color:#64748B; margin:0; line-height:1.35;">
-                        Klik langsung pada kotak halaman di sisi kiri untuk mengunggah foto. Hasil pembacaan dibandingkan terhadap Patokan KTP yang sudah Anda simpan.
+                        Klik langsung pada kotak halaman di sisi kiri untuk mengunggah foto. Hasil pembacaan dibandingkan terhadap data KTP yang sudah Anda simpan.
                     </p>
                 </div>
                 <span class="pabean-badge-waiting" style="font-size:0.72rem;">Tahap 2 dari 4</span>
@@ -5068,13 +5064,13 @@
                     </div>
                 </div>
 
-                <!-- SISI KANAN: Pengingat Komparasi Live BPKB vs Patokan KTP & Form Data BPKB -->
+                <!-- SISI KANAN: Pengingat Komparasi Live BPKB vs Data KTP & Form Data BPKB -->
                 <div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-sizing:border-box;">
                     <div>
-                        <!-- Kotak Pengingat Komparasi Live: BPKB vs Patokan KTP -->
+                        <!-- Kotak Pengingat Komparasi Live: BPKB vs Data KTP -->
                         <div id="bpkbComparisonBox" style="border:1.5px solid #E2E8F0; background:#F8FAFC; border-radius:8px; padding:10px 12px; margin-bottom:12px;">
                             <div style="font-size:0.75rem; color:#64748B;">
-                                Menunggu berkas BPKB diunggah untuk komparasi nama terhadap Patokan KTP...
+                                Menunggu berkas BPKB diunggah untuk komparasi nama terhadap data KTP...
                             </div>
                         </div>
 
@@ -5153,7 +5149,7 @@
             </div>
         </section>
 
-        <!-- ================= PAGE 3: TAHAP 3 — STNK 2 LEMBAR (KOMPARASI KE PATOKAN BPKB, NJKB & PPN) ================= -->
+        <!-- ================= PAGE 3: TAHAP 3 — STNK 2 LEMBAR (KOMPARASI KE DATA BPKB, NJKB & PPN) ================= -->
         <section class="page-card" id="page-3" style="padding:16px 20px;">
             <div class="page-header" style="margin-bottom:12px; padding-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                 <div>
@@ -5284,7 +5280,7 @@
                 <!-- SISI KANAN: Hasil Komparasi STNK vs BPKB & Form Pajak/NJKB -->
                 <div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; box-sizing:border-box;">
                     <div>
-                        <!-- Box Komparasi Live STNK vs Patokan BPKB -->
+                        <!-- Box Komparasi Live STNK vs Data BPKB -->
                         <div id="stnkComparisonBox" style="border:1.5px solid #E2E8F0; background:#F8FAFC; border-radius:8px; padding:10px 12px; margin-bottom:12px;">
                             <div style="font-size:0.75rem; color:#64748B;">
                                 Menunggu berkas STNK Lembar 1 &amp; 2 diunggah untuk komparasi silang terhadap BPKB...
@@ -6593,7 +6589,7 @@
             const bpkbNama = (extractedBPKB?.nama_pemilik || '').trim().toUpperCase();
 
             if (!bpkbNama) {
-                box.innerHTML = `<div style="font-size:0.75rem; color:#64748B;">Menunggu berkas BPKB diunggah untuk komparasi nama terhadap Patokan KTP...</div>`;
+                box.innerHTML = `<div style="font-size:0.75rem; color:#64748B;">Menunggu berkas BPKB diunggah untuk komparasi nama terhadap data KTP...</div>`;
                 box.style.background = '#F8FAFC';
                 box.style.borderColor = '#E2E8F0';
                 return;
@@ -6609,7 +6605,7 @@
                 box.innerHTML = `
                     <div style="font-weight:800; font-size:0.80rem; color:#059669; display:flex; align-items:center; gap:6px;">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                        Nama Pemilik BPKB Cocok 100% dengan Patokan KTP (${escapeHtml(pemohonNama)})
+                        Nama Pemilik BPKB Cocok 100% dengan data KTP (${escapeHtml(pemohonNama)})
                     </div>
                     <div style="font-size:0.72rem; color:#065F46; margin-top:2px;">
                         Prinsip 1 nama terpenuhi. Data kendaraan serasi dengan identitas pemohon yang sudah disimpan.
@@ -6620,11 +6616,11 @@
                 box.innerHTML = `
                     <div style="font-weight:800; font-size:0.80rem; color:#92400E; display:flex; align-items:center; gap:6px;">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                        Pengingat Komparasi: Nama di BPKB Berbeda dengan Patokan KTP Terkunci
+                        Pengingat Komparasi: Nama di BPKB Berbeda dengan Data KTP Terkunci
                     </div>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; font-size:0.72rem;">
                         <div style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:6px; padding:6px 8px;">
-                            <div style="color:#64748B; font-size:0.65rem;">Patokan KTP (Terkunci)</div>
+                            <div style="color:#64748B; font-size:0.65rem;">Data KTP (Terkunci)</div>
                             <div style="font-weight:800; color:#0F172A;">${escapeHtml(pemohonNama || '-')}</div>
                         </div>
                         <div style="background:#FFFFFF; border:1px solid #FCD34D; border-radius:6px; padding:6px 8px;">
@@ -6678,7 +6674,7 @@
 
             box.innerHTML = `
                 <div style="font-weight:800; font-size:0.80rem; color:${allMatch ? '#059669' : '#92400E'}; margin-bottom:6px;">
-                    ${allMatch ? '✓ Validasi Silang: STNK Serasi dengan Patokan BPKB' : '⚠️ Validasi Silang: Terdapat Perbedaan STNK vs BPKB'}
+                    ${allMatch ? '✓ Validasi Silang: STNK Serasi dengan Data BPKB' : '⚠️ Validasi Silang: Terdapat Perbedaan STNK vs BPKB'}
                 </div>
                 <div style="display:flex; flex-direction:column; gap:4px;">
                     ${renderItem('Nomor Polisi', bpkbNopol, stnkNopol, nopolMatch)}
@@ -9211,7 +9207,7 @@
                     matchText = `Nama pada KTP (<strong>${ktpNama}</strong>) serasi dengan Nama pada NPWP (<strong>${npwpNama}</strong>).`;
                 } else {
                     isMatch = true;
-                    matchText = `Berkas KTP dan NPWP lengkap dan terverifikasi untuk patokan identitas resmi.`;
+                    matchText = `Berkas KTP dan NPWP lengkap dan terverifikasi untuk referensi identitas resmi.`;
                 }
             }
 
@@ -11363,12 +11359,20 @@
             let npwpStreet = '';
             let npwpRtrw = '';
             let npwpKab = '';
+            let npwpAddressLine = '';
             const mNpwpRt = upper.match(/RT[\.\s]*(\d{1,3})[\s,]*RW[\.\s]*(\d{1,3})/);
             if (mNpwpRt) npwpRtrw = `RT/RW ${mNpwpRt[1].padStart(3, '0')}/${mNpwpRt[2].padStart(3, '0')}`;
 
-            for (let l of lines) {
+            for (let i = 0; i < lines.length; i++) {
+                const l = lines[i];
                 const lu = l.toUpperCase();
-                if (lu.includes('JALAN') || lu.includes('JL') || lu.includes('JAHE') || lu.includes('PERUM') || lu.includes('BLOK') || lu.includes('BAWAL') || lu.includes('DUSUN')) {
+                if (/^ALAMAT(?:\s+WAJIB\s+PAJAK)?\b/.test(lu)) {
+                    const inline = l.replace(/^ALAMAT(?:\s+WAJIB\s+PAJAK)?\s*[:\-]?\s*/i, '').trim();
+                    const next = lines[i + 1] || '';
+                    npwpAddressLine = (inline.length >= 4 ? inline : next).replace(/[^A-Za-z0-9\s.,\/\-]/g, '').trim();
+                    if (npwpAddressLine.length >= 4) break;
+                }
+                if (lu.includes('JALAN') || /\bJL\.?\b/.test(lu) || lu.includes('JAHE') || lu.includes('PERUM') || lu.includes('BLOK') || lu.includes('BAWAL') || lu.includes('DUSUN') || lu.includes('KAMPUNG') || lu.includes('KOMPLEK')) {
                     if (!lu.includes('KEMENTERIAN') && !lu.includes('DIREKTORAT') && !lu.includes('FOTO') && !lu.includes('SCAN')) {
                         let cl = l.replace(/[^A-Za-z0-9\s\.\,\/]/g, '').trim();
                         if (cl.length >= 4) {
@@ -11381,7 +11385,7 @@
             const mKab = upper.match(/(?:KAB|KOTA)[\.\s]+([A-Z\s]{4,25})/);
             if (mKab) npwpKab = mKab[0].trim();
 
-            const npParts = [npwpStreet, npwpRtrw, npwpKab].filter(Boolean);
+            const npParts = [npwpAddressLine || npwpStreet, npwpRtrw, npwpKab].filter(Boolean);
             if (npParts.length >= 1) res.alamat = npParts.join(', ');
 
             return res;
