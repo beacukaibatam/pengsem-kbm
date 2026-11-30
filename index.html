@@ -10137,6 +10137,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
         async function _runAutosave() {
             try {
+                if (_draftRestoring) return false;
                 let token = '';
                 try { token = localStorage.getItem('kbm_session_token') || ''; } catch (e) {}
                 if (!token) return false;
