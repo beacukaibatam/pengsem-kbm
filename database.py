@@ -167,6 +167,47 @@ def init_db():
     );
     ''')
 
+    # Arsip akun/draf yang dihapus tetap disimpan untuk audit, sementara data
+    # aktif dihapus agar pendaftaran ulang tidak mewarisi keadaan lama.
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS archived_accounts (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        original_id TEXT,
+        username TEXT,
+        nama TEXT,
+        nik TEXT,
+        phone TEXT,
+        email TEXT,
+        role TEXT,
+        reason TEXT,
+        deleted_at TEXT,
+        snapshot_json TEXT
+    );
+    ''')
+    cursor.execute('CREATE INDEX IF NOT EXISTS idx_archived_accounts_phone ON archived_accounts(phone);')
+    cursor.execute('CREATE INDEX IF NOT EXISTS idx_archived_accounts_nik ON archived_accounts(nik);')
+    cursor.execute('CREATE INDEX IF NOT EXISTS idx_archived_accounts_email ON archived_accounts(email);')
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS archived_form_drafts (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        pemohon_identifier TEXT,
+        data_json TEXT,
+        archived_at TEXT,
+        reason TEXT
+    );
+    ''')
+    cursor.execute('CREATE INDEX IF NOT EXISTS idx_archived_drafts_ident ON archived_form_drafts(pemohon_identifier);')
+
+    for ddl in (
+        'ALTER TABLE permohonan ADD COLUMN is_archived INTEGER DEFAULT 0',
+        'ALTER TABLE permohonan ADD COLUMN archived_at TEXT',
+        'ALTER TABLE permohonan ADD COLUMN archived_reason TEXT',
+    ):
+        try:
+            cursor.execute(ddl)
+        except sqlite3.OperationalError:
+            pass
+
     conn.commit()
     conn.close()
     logger.info("Database SQLite WAL initialized at: %s", DATABASE_PATH)
@@ -839,3 +880,95 @@ def clear_form_draft(pemohon_identifier):
     conn.commit()
     conn.close()
     return True
+
+
+def archive_and_delete_pemohon_data(user_dict, reason="Permintaan Pemohon"):
+    """Arsipkan lalu hapus seluruh data aktif akun pemohon secara atomik.
+
+    Salinan akun dan draf disimpan untuk audit; akun, draf aktif, dan
+    permohonan terkait tidak lagi dianggap aktif. Kegagalan pada salah satu
+    langkah membatalkan seluruh transaksi dan mengembalikan ``False``.
+    """
+    if not isinstance(user_dict, dict) or not user_dict:
+        return False
+
+    uid = str(user_dict.get('id') or '').strip()
+    phone = str(user_dict.get('phone') or '').strip().replace('+', '').replace('-', '').replace(' ', '')
+    nik = str(user_dict.get('nik') or '').strip().replace(' ', '').replace('-', '')
+    email = str(user_dict.get('email') or '').strip().lower()
+    username = str(user_dict.get('username') or '').strip()
+    now_str = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+    phone_variants = {p for p in (phone,
+        ('0' + phone[2:] if phone.startswith('62') else ''),
+        ('62' + phone[1:] if phone.startswith('0') else '')) if p}
+    identifiers = set()
+    if uid:
+        identifiers.update((uid, f"pemohon:uid_{uid}"))
+    if username:
+        identifiers.update((username, f"pemohon:{username}", f"pemohon:usr_{username}"))
+    if nik:
+        identifiers.update((nik, f"pemohon:{nik}", f"pemohon:nik_{nik}"))
+    for p in phone_variants:
+        identifiers.update((p, f"pemohon:{p}", f"pemohon:ph_{p}"))
+
+    conn = get_db_connection()
+    try:
+        cursor = conn.cursor()
+        cursor.execute('''
+            INSERT INTO archived_accounts
+              (original_id, username, nama, nik, phone, email, role, reason, deleted_at, snapshot_json)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (uid, username or phone, user_dict.get('nama', ''), nik, phone, email,
+              user_dict.get('role', 'pemohon'), reason, now_str,
+              json.dumps(user_dict, ensure_ascii=False)))
+
+        # Hapus hanya akun yang cocok dengan identitas sesi yang sudah diverifikasi.
+        user_where, user_params = [], []
+        if uid:
+            user_where.append('id = ?'); user_params.append(int(uid) if uid.isdigit() else uid)
+        for column, value in (('username', username), ('nik', nik), ('email', email)):
+            if value:
+                user_where.append(f'{column} = ?'); user_params.append(value)
+        if phone_variants:
+            user_where.append('phone IN (' + ','.join('?' for _ in phone_variants) + ')')
+            user_params.extend(sorted(phone_variants))
+        if user_where:
+            cursor.execute('DELETE FROM users WHERE ' + ' OR '.join(user_where), tuple(user_params))
+
+        # Pindahkan semua draf yang memakai identifier baku atau memuat identitas ini.
+        cursor.execute('SELECT pemohon_identifier, data_json FROM form_drafts')
+        drafts = []
+        for d_ident, d_json in cursor.fetchall():
+            blob = d_json or ''
+            if d_ident in identifiers or any(token and token in blob for token in (uid, nik, *phone_variants)):
+                drafts.append((d_ident, d_json))
+        for d_ident, d_json in drafts:
+            cursor.execute('''
+                INSERT INTO archived_form_drafts
+                  (pemohon_identifier, data_json, archived_at, reason)
+                VALUES (?, ?, ?, ?)
+            ''', (d_ident, d_json, now_str, reason))
+            cursor.execute('DELETE FROM form_drafts WHERE pemohon_identifier = ?', (d_ident,))
+
+        # Tandai permohonan terkait sebagai arsip, jangan menghapus jejak proses.
+        perm_where, perm_params = [], []
+        if nik:
+            perm_where.append('nik = ?'); perm_params.append(nik)
+        if phone_variants:
+            perm_where.append('no_wa_pemohon IN (' + ','.join('?' for _ in phone_variants) + ')')
+            perm_params.extend(sorted(phone_variants))
+        if perm_where:
+            cursor.execute('''
+                UPDATE permohonan
+                   SET is_archived = 1, archived_at = ?, archived_reason = ?
+                 WHERE ''' + ' OR '.join(perm_where), (now_str, reason, *perm_params))
+
+        conn.commit()
+        return True
+    except Exception as exc:
+        conn.rollback()
+        logger.error('Error archiving and deleting pemohon data: %s', exc)
+        return False
+    finally:
+        conn.close()
