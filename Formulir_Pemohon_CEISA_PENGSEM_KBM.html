@@ -363,11 +363,14 @@
 
         /* Satu titik simpan draf yang konsisten di seluruh tahap formulir. */
         .draft-toolbar {
+            display: none !important;
+        }
+        .draft-header-actions {
             display: flex;
-            justify-content: flex-end;
             align-items: center;
-            min-height: 42px;
-            margin: 0 0 10px;
+            justify-content: flex-end;
+            gap: 6px;
+            flex-wrap: wrap;
         }
         #btnGlobalSaveDraft {
             display: none;
@@ -388,7 +391,6 @@
             display: none !important;
         }
         @media (max-width: 600px) {
-            .draft-toolbar { margin: 0 0 8px; }
             #btnGlobalSaveDraft {
                 min-height: 40px;
                 padding: 8px 12px;
@@ -7609,6 +7611,25 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             renderApplicantFormPanel();
         });
 
+        function positionGlobalDraftButton(pageNum = currentPage) {
+            const btn = document.getElementById('btnGlobalSaveDraft');
+            const header = document.querySelector('#page-' + pageNum + ' .page-header');
+            if (!btn || !header) return;
+            let actions = header.querySelector('.draft-header-actions');
+            if (!actions) {
+                actions = document.createElement('div');
+                actions.className = 'draft-header-actions';
+                const meta = header.children.length > 1 ? header.lastElementChild : null;
+                if (meta) {
+                    header.replaceChild(actions, meta);
+                    actions.appendChild(meta);
+                } else {
+                    header.appendChild(actions);
+                }
+            }
+            actions.appendChild(btn);
+        }
+
         function setStepActive(pageNum) {
             formPanelIndex = 0;
             document.querySelector('.form-wizard-stages')?.classList.remove('form-wizard-expanded');
@@ -7617,6 +7638,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 const pageEl = document.getElementById('page-' + i);
                 if (pageEl) pageEl.classList.toggle('active', i === pageNum);
             }
+            positionGlobalDraftButton(pageNum);
             renderApplicantFormPanel(pageNum);
             updateWizardNav(pageNum);
             updateAnchorBanner(pageNum);
@@ -13929,6 +13951,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (globalDraftBtn) globalDraftBtn.style.display = 'inline-flex';
                 if (btnDash) btnDash.classList.remove('active');
                 if (btnForm) btnForm.classList.add('active');
+                positionGlobalDraftButton(currentPage || 1);
                 setTimeout(updateHeaderHeight, 30);
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
