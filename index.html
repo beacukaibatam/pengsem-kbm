@@ -4455,6 +4455,15 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                             </div>
                         </div>
                     </div>
+                    <div id="cardBpkbAwalPenyewa" onclick="selectBpkbStatusMode('sewa')" style="display:none; cursor:pointer; border:1.5px solid #CBD5E1; background:#FFFFFF; border-radius:9px; padding:12px; transition:all 0.15s ease;">
+                        <div style="display:flex; align-items:flex-start; gap:8px;">
+                            <input type="radio" name="radioStatusBpkbAwal" id="rbBpkbAwalPenyewa" value="sewa" style="margin-top:2px; accent-color:#005FAC; cursor:pointer;">
+                            <div>
+                                <div style="font-weight:800; font-size:0.82rem; color:#0F172A;">BPKB berada pada pihak penyewa</div>
+                                <div style="font-size:0.70rem; color:#475569; margin-top:3px;">Kendaraan merupakan kendaraan sewaan. Siapkan BPKB asli yang dikuasai pihak penyewa.</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -7181,34 +7190,60 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         function selectVehicleStatus(status) {
             if (status === 'sewa') {
                 selectKepemilikanMode('sewa');
+                selectBpkbStatusMode('sewa');
             } else {
                 selectKepemilikanMode('milik_sendiri');
                 selectBalikNamaOption(status === 'milik_sendiri_belum_balik_nama' ? 'ya' : 'tidak');
+                selectBpkbStatusMode(onboardingState.bpkbStatus === 'leasing' ? 'leasing' : 'bpkb');
             }
             updateVehicleStatusCards();
         }
 
         function selectBpkbStatusMode(type, restoring = false) {
+            if (onboardingState.kepemilikan === 'sewa' && type !== 'sewa') {
+                type = 'sewa';
+            }
+            const isRental = type === 'sewa';
             const mode = type === 'leasing' ? 'leasing' : 'bpkb';
             onboardingState.bpkbStatus = mode;
             const cardBpkb = document.getElementById('cardBpkbAwalSendiri');
             const cardLeasing = document.getElementById('cardBpkbAwalLeasing');
+            const cardPenyewa = document.getElementById('cardBpkbAwalPenyewa');
             const rbBpkb = document.getElementById('rbBpkbAwalSendiri');
             const rbLeasing = document.getElementById('rbBpkbAwalLeasing');
-            if (mode === 'bpkb') {
+            const rbPenyewa = document.getElementById('rbBpkbAwalPenyewa');
+            if (cardPenyewa) cardPenyewa.style.display = isRental ? 'block' : 'none';
+            [cardBpkb, cardLeasing].forEach(card => {
+                if (card) {
+                    card.style.pointerEvents = isRental ? 'none' : 'auto';
+                    card.style.opacity = isRental ? '0.58' : '1';
+                }
+            });
+            if (isRental) {
+                if (cardPenyewa) { cardPenyewa.style.borderColor = '#005FAC'; cardPenyewa.style.background = '#EFF6FF'; cardPenyewa.style.borderWidth = '2px'; }
+                if (cardBpkb) { cardBpkb.style.borderColor = '#CBD5E1'; cardBpkb.style.background = '#FFFFFF'; cardBpkb.style.borderWidth = '1.5px'; }
+                if (cardLeasing) { cardLeasing.style.borderColor = '#CBD5E1'; cardLeasing.style.background = '#FFFFFF'; cardLeasing.style.borderWidth = '1.5px'; }
+                if (rbPenyewa) rbPenyewa.checked = true;
+                if (rbBpkb) rbBpkb.checked = false;
+                if (rbLeasing) rbLeasing.checked = false;
+            } else if (mode === 'bpkb') {
                 if (cardBpkb) { cardBpkb.style.borderColor = '#005FAC'; cardBpkb.style.background = '#EFF6FF'; cardBpkb.style.borderWidth = '2px'; }
                 if (cardLeasing) { cardLeasing.style.borderColor = '#CBD5E1'; cardLeasing.style.background = '#FFFFFF'; cardLeasing.style.borderWidth = '1.5px'; }
+                if (rbPenyewa) rbPenyewa.checked = false;
                 if (rbBpkb) rbBpkb.checked = true;
                 if (rbLeasing) rbLeasing.checked = false;
             } else {
                 if (cardLeasing) { cardLeasing.style.borderColor = '#005FAC'; cardLeasing.style.background = '#EFF6FF'; cardLeasing.style.borderWidth = '2px'; }
                 if (cardBpkb) { cardBpkb.style.borderColor = '#CBD5E1'; cardBpkb.style.background = '#FFFFFF'; cardBpkb.style.borderWidth = '1.5px'; }
+                if (rbPenyewa) rbPenyewa.checked = false;
                 if (rbLeasing) rbLeasing.checked = true;
                 if (rbBpkb) rbBpkb.checked = false;
             }
             const summary = document.getElementById('ownershipDocStatusSummary');
             if (summary) {
-                summary.innerHTML = mode === 'leasing'
+                summary.innerHTML = isRental
+                    ? '<strong>BPKB berada pada pihak penyewa.</strong> Tahap berikutnya menampilkan unggah BPKB asli dan dokumen kendaraan sewaan.'
+                    : mode === 'leasing'
                     ? '<strong>BPKB masih pada Leasing/Bank.</strong> Tahap berikutnya menampilkan unggah Surat Keterangan Terkait BPKB dan salinan/hasil pindai perjanjian kredit.'
                     : '<strong>BPKB berada pada Pemohon.</strong> Tahap berikutnya menampilkan unggah BPKB asli berwarna sebanyak 3 halaman.';
             }
@@ -7555,7 +7590,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 selectKuasaSubTipe(onboardingState.kuasaTipe);
             }
             selectKepemilikanMode(onboardingState.kepemilikan || 'milik_sendiri');
-            selectBpkbStatusMode(onboardingState.bpkbStatus || 'bpkb', true);
+            selectBpkbStatusMode(onboardingState.kepemilikan === 'sewa' ? 'sewa' : (onboardingState.bpkbStatus || 'bpkb'), true);
             if (onboardingState.kepemilikan === 'milik_sendiri' && onboardingState.balikNama) {
                 selectBalikNamaOption(onboardingState.balikNama);
             }
@@ -10417,7 +10452,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     if (onboardingState.kepemilikan === 'milik_sendiri' && onboardingState.balikNama) {
                         selectBalikNamaOption(onboardingState.balikNama);
                     }
-                    selectBpkbStatusMode(onboardingState.bpkbStatus || 'bpkb', true);
+                    selectBpkbStatusMode(onboardingState.kepemilikan === 'sewa' ? 'sewa' : (onboardingState.bpkbStatus || 'bpkb'), true);
                     const s1 = document.getElementById('onboardingStep1');
                     const s2 = document.getElementById('onboardingStep2');
                     const dg = document.getElementById('onboardingDocGuide');
