@@ -4971,7 +4971,10 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                             </div>
 
                             <div class="form-group full" id="groupAlamatNpwp">
-                                <label class="form-label" for="pemohon_alamat_npwp">Alamat Sesuai NPWP</label>
+                                <label class="form-label" for="pemohon_alamat_npwp">
+                                    Alamat Sesuai NPWP
+                                    <span class="tag-auto" id="tagAlamatNpwpAuto" style="display:none;">Terisi Otomatis - Ketik Untuk Perbaiki</span>
+                                </label>
                                 <textarea id="pemohon_alamat_npwp" class="form-input" rows="2" placeholder="Alamat yang tercantum di NPWP" oninput="syncValues()" style="resize:vertical; min-height:64px; line-height:1.45;"></textarea>
                             </div>
                         </div>
@@ -9772,7 +9775,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             });
 
             // Sembunyikan tag auto-filled
-            ['tagNikAuto', 'tagNamaAuto', 'tagAlamatAuto', 'tagNpwpAuto', 'tagNopolAuto', 'tagMerekAuto', 'tagRangkaAuto', 'tagMesinAuto', 'tagTahunAuto', 'tagWarnaAuto'].forEach(tid => {
+            ['tagNikAuto', 'tagNamaAuto', 'tagAlamatAuto', 'tagAlamatNpwpAuto', 'tagNpwpAuto', 'tagNopolAuto', 'tagMerekAuto', 'tagRangkaAuto', 'tagMesinAuto', 'tagTahunAuto', 'tagWarnaAuto'].forEach(tid => {
                 const tag = document.getElementById(tid);
                 if (tag) tag.style.display = 'none';
             });
@@ -9939,7 +9942,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 }
                 const elAlamat = document.getElementById('pemohon_alamat');
                 if (elAlamat) elAlamat.value = '';
-                ['tagNikAuto', 'tagNamaAuto', 'tagAlamatAuto'].forEach(id => {
+                ['tagNikAuto', 'tagNamaAuto', 'tagAlamatAuto', 'tagAlamatNpwpAuto'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el) el.style.display = 'none';
                 });
@@ -9961,6 +9964,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (elNpwp) elNpwp.value = '';
                 const tag = document.getElementById('tagNpwpAuto');
                 if (tag) tag.style.display = 'none';
+                const tagAlamat = document.getElementById('tagAlamatNpwpAuto');
+                if (tagAlamat) tagAlamat.style.display = 'none';
                 setDocCardState('npwp', 'initial', 'Menunggu berkas NPWP diunggah...');
                 checkAndRevealIdentitasSection();
                 renderCrossValidationPanel();
@@ -12010,6 +12015,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 address.value = data.alamat;
                 address.classList.add('filled');
                 address.classList.remove('input-error');
+                const tagAlamat = document.getElementById('tagAlamatNpwpAuto');
+                if (tagAlamat) tagAlamat.style.display = 'inline-flex';
             }
             checkAndRevealIdentitasSection();
             // Sesuai SOP & regulasi: Nomor NPWP diisi otomatis
