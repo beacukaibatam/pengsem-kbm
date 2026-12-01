@@ -5449,21 +5449,13 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <div id="cbuWarningBanner" style="display:none; background:#FEF2F2; border:2px solid #EF4444; border-radius:8px; padding:10px 14px; margin-bottom:10px; color:#991B1B; font-size:0.75rem; line-height:1.45;"></div>
                     </div>
 
-                    <!-- Navigasi Bawah Tahap 2 -->
-                    <div class="nav-actions" style="margin-top:16px; padding-top:12px; border-top:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center;">
-                        <button type="button" class="btn btn-secondary" onclick="goToPage(1)">
-                            ⬅ Kembali ke KTP
-                        </button>
-                        <div style="display:flex; gap:8px; align-items:center;">
-                            <button type="button" class="btn btn-secondary btn-save-draft" onclick="manualSaveDraft()">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline></svg>
-                                💾 Simpan Draf
-                            </button>
-                            <button type="button" class="btn btn-primary" onclick="saveStep2AndContinue()">
-                                Simpan BPKB &amp; Lanjut ke STNK ➔
-                            </button>
-                        </div>
-                    </div>
+                </div>
+            </div>
+            <!-- Navigasi Bawah Tahap 2 -->
+            <div class="nav-actions" style="margin-top:16px; padding-top:12px; border-top:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center;">
+                <button type="button" class="btn btn-secondary" onclick="goToPage(1)">⬅ Kembali ke KTP</button>
+                <div class="stage2-bottom-actions" style="display:flex; gap:8px; align-items:center;">
+                    <button type="button" class="btn btn-primary" onclick="saveStep2AndContinue()">Lanjut ➔</button>
                 </div>
             </div>
         </section>
@@ -5657,21 +5649,13 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         </div>
                     </div>
 
-                    <!-- Navigasi Bawah Tahap 3 -->
-                    <div class="nav-actions" style="margin-top:16px; padding-top:12px; border-top:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center;">
-                        <button type="button" class="btn btn-secondary" onclick="goToPage(2)">
-                            ⬅ Kembali ke BPKB
-                        </button>
-                        <div style="display:flex; gap:8px; align-items:center;">
-                            <button type="button" class="btn btn-secondary btn-save-draft" onclick="manualSaveDraft()">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline></svg>
-                                💾 Simpan Draf
-                            </button>
-                            <button type="button" class="btn btn-primary" onclick="saveStep3AndContinue()">
-                                Simpan STNK &amp; Lanjut ke Foto &amp; Rute ➔
-                            </button>
-                        </div>
-                    </div>
+                </div>
+            </div>
+            <!-- Navigasi Bawah Tahap 3 -->
+            <div class="nav-actions" style="margin-top:16px; padding-top:12px; border-top:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center;">
+                <button type="button" class="btn btn-secondary" onclick="goToPage(2)">⬅ Kembali ke BPKB</button>
+                <div class="stage3-bottom-actions" style="display:flex; gap:8px; align-items:center;">
+                    <button type="button" class="btn btn-primary" onclick="saveStep3AndContinue()">Lanjut ➔</button>
                 </div>
             </div>
         </section>
@@ -5834,14 +5818,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             </div>
 
             <!-- Navigasi Bawah & Tombol Pengajuan -->
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:8px;">
+            <div class="nav-actions" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:8px;">
                 <button type="button" class="btn btn-secondary" onclick="goToPage(3)">
                     ⬅ Kembali ke STNK
                 </button>
-                <div style="display:flex; gap:8px;">
-                    <button type="button" class="btn btn-secondary" onclick="manualSaveDraft()">
-                        💾 Simpan Draf
-                    </button>
+                <div class="stage4-bottom-actions" style="display:flex; gap:8px;">
                     <button type="button" class="btn btn-secondary" onclick="openPdfModal()">
                         Preview Dokumen Lengkap
                     </button>
@@ -7888,15 +7869,16 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (page === 3) {
                 const stnk = byId('accWrapStnk');
                 const fields = byId('kbm_nostnk').closest('.form-grid');
-                const actions = split.querySelector('.nav-actions');
+                const actions = stage.querySelector('.nav-actions');
                 return compact ? [[stnk], [fields, actions]] : [[stnk, fields, actions]];
             }
             const docs = [...byId('accCardSim').parentElement.children];
             const route = byId('rute_tujuan').closest('.form-grid').parentElement;
-            const review = [...stage.children].filter(node => node !== stage.firstElementChild && node !== docs[0].parentElement && node !== route && !node.classList.contains('form-panel-nav'));
+            const actions = stage.querySelector('.nav-actions');
+            const review = [...stage.children].filter(node => node !== stage.firstElementChild && node !== docs[0].parentElement && node !== route && node !== actions && !node.classList.contains('form-panel-nav'));
             return compact
-                ? [docs.slice(0, 2), docs.slice(2, 3), docs.slice(3), [route], review]
-                : [docs, [route], review];
+                ? [docs.slice(0, 2).concat(actions), docs.slice(2, 3).concat(actions), docs.slice(3).concat(actions), [route, actions], review.concat(actions)]
+                : [docs.concat(actions), [route, actions], review.concat(actions)];
         }
 
         function renderApplicantFormPanel(page = currentPage, target = null) {
@@ -7938,7 +7920,9 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 stage.append(nav);
                 formPanelControls.set(page, nav);
             }
-            nav.hidden = false;
+            const staticSinglePanel = panels.length === 1;
+            nav.hidden = page !== 4 && staticSinglePanel;
+            nav.children[1].hidden = staticSinglePanel;
             nav.children[1].textContent = `${formPanelIndex + 1} / ${panels.length}`;
             nav.children[1].setAttribute('aria-expanded', String(!!document.querySelector('.form-wizard-expanded')));
             nav.lastElementChild.hidden = formPanelIndex === panels.length - 1;
@@ -7970,12 +7954,16 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
         function positionGlobalDraftButton(pageNum = currentPage) {
             const btn = document.getElementById('btnGlobalSaveDraft');
-            if (pageNum === 1) {
-                const stage1Actions = document.querySelector('#page-1 .stage1-bottom-actions');
-                if (btn && stage1Actions) {
-                    stage1Actions.prepend(btn);
-                    return;
-                }
+            const bottomTargets = {
+                1: '#page-1 .stage1-bottom-actions',
+                2: '#page-2 .stage2-bottom-actions',
+                3: '#page-3 .stage3-bottom-actions',
+                4: '#page-4 .stage4-bottom-actions'
+            };
+            const bottomActions = document.querySelector(bottomTargets[pageNum]);
+            if (btn && bottomActions) {
+                bottomActions.prepend(btn);
+                return;
             }
             const header = document.querySelector('#page-' + pageNum + ' .page-header');
             if (!btn || !header) return;
