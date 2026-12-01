@@ -11486,6 +11486,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     const serverParsed = (ocrRes && ocrRes.parsed) ? ocrRes.parsed : {};
                     const clientParsed = parseStnkTextRobust(rawText, 'stnk_1');
                     const finalData = Object.assign({}, clientParsed, serverParsed);
+                    // Jika server hanya menangkap angka sebelum akhiran (.E),
+                    // pertahankan hasil klien yang lebih lengkap.
+                    if (clientParsed.nostnk && (!serverParsed.no_stnk || String(serverParsed.no_stnk).length < clientParsed.nostnk.length || !String(serverParsed.no_stnk).includes('.'))) {
+                        finalData.no_stnk = clientParsed.nostnk;
+                    }
                     docOcrStore.stnk1 = Object.assign({}, docOcrStore.stnk1, finalData);
 
                     const hasData = !!(finalData.no_polisi || finalData.no_stnk || finalData.nostnk || finalData.no_rangka || finalData.nama_pemilik);
