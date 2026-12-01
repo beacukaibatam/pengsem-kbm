@@ -466,6 +466,7 @@
         .acc-item { transition: opacity 0.2s ease; margin-bottom: 0; }
         .acc-item-header { cursor: pointer; user-select: none; }
         #accWrapKtp > .acc-item-header, #accWrapNpwp > .acc-item-header { cursor: default; }
+        #accWrapBpkb > .acc-item-header { cursor: default; }
         #labelKtpTitle { cursor: default; -webkit-user-select: none; user-select: none; }
         #badgeKtpAi, #badgeKtpCrop, #badgeNpwpAi, #badgeNpwpCrop { display: none !important; }
         #accWrapKtp > .acc-item-header, #accWrapNpwp > .acc-item-header { gap: 4px; }
@@ -10295,17 +10296,20 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 const header = el.children[0];
                 if (header) {
                     header.classList.add('acc-item-header');
-                    header.addEventListener('click', function () {
-                        if (el.classList.contains('locked')) return;
-                        if (el.classList.contains('done') && key !== 'ktp' && key !== 'npwp') el.classList.toggle('collapsed');
-                    });
+                    if (key !== 'bpkb') {
+                        header.addEventListener('click', function () {
+                            if (el.classList.contains('locked')) return;
+                            if (el.classList.contains('done') && key !== 'ktp' && key !== 'npwp') el.classList.toggle('collapsed');
+                        });
+                    }
                     const controls = document.createElement('span');
                     controls.className = 'acc-item-controls';
                     controls.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-left:6px;flex-shrink:0;';
-                    controls.innerHTML =
-                        '<span class="acc-badge-lengkap">✓ Lengkap</span>' +
-                        '<button type="button" class="acc-btn-ubah">Ubah</button>' +
-                        '<span class="acc-item-chevron"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="9 18 15 12 9 6"></polyline></svg></span>';
+                    controls.innerHTML = key === 'bpkb'
+                        ? '<span class="acc-badge-lengkap">✓ Lengkap</span>'
+                        : '<span class="acc-badge-lengkap">✓ Lengkap</span>' +
+                          '<button type="button" class="acc-btn-ubah">Ubah</button>' +
+                          '<span class="acc-item-chevron"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="9 18 15 12 9 6"></polyline></svg></span>';
                     header.appendChild(controls);
                     const ubah = controls.querySelector('.acc-btn-ubah');
                     if (ubah) ubah.addEventListener('click', function (ev) {
