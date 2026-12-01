@@ -861,11 +861,13 @@
         .image-lightbox-toolbar {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             background: rgba(255,255,255,0.1);
             border-radius: 999px;
             padding: 6px 10px;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
         .image-lightbox-toolbar button {
             background: rgba(255,255,255,0.15);
@@ -892,6 +894,58 @@
             min-width: 42px;
             text-align: center;
         }
+        .image-lightbox-rotate-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 5px 12px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 92vw;
+        }
+        .image-lightbox-rotate-bar button {
+            background: rgba(255,255,255,0.14);
+            border: none;
+            color: #fff;
+            height: 26px;
+            padding: 0 8px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
+        }
+        .image-lightbox-rotate-bar button:hover { background: rgba(255,255,255,0.28); }
+        .image-lightbox-rotate-bar input[type="range"] {
+            width: 165px;
+            max-width: 36vw;
+            accent-color: #38BDF8;
+            cursor: pointer;
+        }
+        .image-lightbox-rotate-val {
+            color: #FDE047;
+            font-size: 0.74rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            min-width: 46px;
+            text-align: center;
+        }
+        .lightbox-ratio-badge {
+            background: rgba(2, 132, 199, 0.85);
+            color: #FFFFFF;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            display: none;
+        }
         /* .preview-box img TIDAK dimasukkan di sini (lihat baris ~81 & ~438) — HARUS tetap
            pointer-events:none, itu akar fix bug scroll trackpad macet. Klik-untuk-zoom pada
            gambar dokumen dokumen dipakai via tombol kaca-pembesar (.preview-zoom-btn) saja. */
@@ -907,7 +961,7 @@
         .image-lightbox-viewport {
             overflow: auto;
             width: 90vw;
-            height: 80vh;
+            height: 76vh;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -921,23 +975,47 @@
             cursor: grabbing !important;
         }
         .image-lightbox-viewport img {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) rotate(0deg);
+            transform-origin: center center;
             object-fit: contain;
             border-radius: 6px;
             box-shadow: 0 8px 30px rgba(0,0,0,0.5);
             background: #fff;
             display: block;
+            max-width: none;
+            max-height: none;
         }
         .image-lightbox-imgwrap {
             position: relative;
-            display: inline-block;
+            display: block;
+            overflow: hidden;
+            flex-shrink: 0;
+            border-radius: 6px;
         }
         .lightbox-crop-rect {
             position: absolute;
             border: 2px dashed #FACC15;
-            background: rgba(250, 204, 21, 0.12);
-            box-shadow: 0 0 0 9999px rgba(0,0,0,0.45);
+            background: rgba(250, 204, 21, 0.10);
+            box-shadow: 0 0 0 9999px rgba(0,0,0,0.48);
             cursor: move;
+            box-sizing: border-box;
+            z-index: 3;
         }
+        .lightbox-crop-grid-h1,
+        .lightbox-crop-grid-h2,
+        .lightbox-crop-grid-v1,
+        .lightbox-crop-grid-v2 {
+            position: absolute;
+            pointer-events: none;
+            background: rgba(255, 255, 255, 0.42);
+        }
+        .lightbox-crop-grid-h1 { left: 0; right: 0; top: 33.333%; height: 1px; }
+        .lightbox-crop-grid-h2 { left: 0; right: 0; top: 66.666%; height: 1px; }
+        .lightbox-crop-grid-v1 { top: 0; bottom: 0; left: 33.333%; width: 1px; }
+        .lightbox-crop-grid-v2 { top: 0; bottom: 0; left: 66.666%; width: 1px; }
         .lightbox-crop-handle {
             position: absolute;
             width: 14px;
@@ -945,9 +1023,10 @@
             background: #FACC15;
             border: 2px solid #fff;
             border-radius: 50%;
+            z-index: 4;
         }
         .image-lightbox-apply-crop {
-            margin-top: 12px;
+            margin-top: 10px;
             background: #16A34A;
             color: #fff;
             border: none;
@@ -1098,16 +1177,7 @@
         }
 
         .tag-auto {
-            font-size: 0.65rem;
-            color: #047857;
-            font-weight: 600;
-            background: #ECFDF5;
-            border: 1px solid #A7F3D0;
-            padding: 2px 7px;
-            border-radius: 4px;
-            line-height: 1.25;
-            display: inline-flex;
-            align-items: center;
+            display: none !important;
         }
 
         .form-input {
@@ -3522,8 +3592,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 #viewFormulir #page-1 .split-screen-grid>div:first-child{display:flex!important;flex-direction:column;height:100%;min-width:0}
 #viewFormulir #page-1 .form-primary-identity-docs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;align-items:stretch!important;flex:1;height:100%}
 #viewFormulir #page-1 .form-primary-identity-docs .scanner-card{margin-bottom:0!important;height:100%!important;min-height:368px;padding:12px 14px 14px!important;border:1.5px solid #E2E8F0!important;border-left:3px solid #005FAC!important;border-radius:10px!important;display:flex!important;flex-direction:column!important;box-sizing:border-box}
-#viewFormulir #page-1 .form-primary-identity-docs .preview-box{flex:1 1 auto;width:100%;height:100%;aspect-ratio:auto!important;min-height:240px;max-height:none!important;margin:0!important;border-radius:8px}
-#viewFormulir #page-1 .form-primary-identity-docs .preview-box:has(img[src]:not([src=""]):not([style*="display:none"]):not([style*="display: none"])){background:#FFFFFF!important;border:1.5px dashed #3B82F6!important;padding:6px}
+#viewFormulir #page-1 .form-primary-identity-docs .preview-box{flex:0 0 auto!important;width:100%;height:auto!important;aspect-ratio:1.585/1!important;min-height:0!important;max-height:none!important;margin:auto 0!important;border-radius:8px}
+#viewFormulir #page-1 .form-primary-identity-docs .preview-box:has(img[src]:not([src=""]):not([style*="display:none"]):not([style*="display: none"])){background:#FFFFFF!important;border:1.5px dashed #3B82F6!important;padding:2px}
 #viewFormulir #page-1 #snippetKtp,
 #viewFormulir #page-1 #snippetNpwp{display:none!important}
 #viewFormulir #page-1 #labelNpwpSubtitle{display:none!important}
@@ -3548,7 +3618,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
  #viewFormulir #page-1 .split-screen-grid>div:last-child{height:auto;min-height:0;padding:10px!important}
  #viewFormulir #page-1 .form-primary-identity-docs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;height:auto}
  #viewFormulir #page-1 .form-primary-identity-docs .scanner-card{min-height:0;height:auto!important;padding:8px!important}
- #viewFormulir #page-1 .form-primary-identity-docs .preview-box{aspect-ratio:1.58/1!important;min-height:110px;height:auto}
+ #viewFormulir #page-1 .form-primary-identity-docs .preview-box{aspect-ratio:1.585/1!important;min-height:0!important;height:auto!important;margin:0!important}
  #viewFormulir #page-1 #labelKtpSubtitle{display:none!important}
  #viewFormulir #page-1 .form-grid{grid-template-rows:auto auto auto;gap:8px!important}
  #viewFormulir #page-1 .form-grid .form-label{white-space:normal}
@@ -3558,6 +3628,26 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
  #viewFormulir #page-1 #groupAlamatNpwp textarea{min-height:68px!important;height:68px!important}
  #viewFormulir #page-1 .nav-actions{margin-top:8px!important}
  #viewFormulir #page-1 .form-panel-nav{margin-top:6px}
+}
+
+/* Ganti label teks .tag-auto dengan ikon flat autofill di ujung kanan dalam kolom (seluruh tahap). */
+.tag-auto{display:none!important}
+#viewFormulir input.form-input.filled:not([type="date"]),
+#viewFormulir textarea.form-input.filled{
+ background-color:#F0FDF4;
+ border-color:#86EFAC;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23059669'%3E%3Cpath d='M10 2L11.8 7.2L17 9L11.8 10.8L10 16L8.2 10.8L3 9L8.2 7.2L10 2Z'/%3E%3Cpath d='M18.5 13L19.4 15.6L22 16.5L19.4 17.4L18.5 20L17.6 17.4L15 16.5L17.6 15.6L18.5 13Z'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;
+ background-size:14px 14px;
+ padding-right:30px!important;
+}
+#viewFormulir input.form-input.filled:not([type="date"]){background-position:right 9px center}
+#viewFormulir textarea.form-input.filled{background-position:right 9px top 9px}
+@media(max-width:900px){
+ #viewFormulir input.form-input.filled:not([type="date"]),
+ #viewFormulir textarea.form-input.filled{background-size:12px 12px;padding-right:24px!important}
+ #viewFormulir input.form-input.filled:not([type="date"]){background-position:right 7px center}
+ #viewFormulir textarea.form-input.filled{background-position:right 7px top 7px}
 }
 </style></head>
 <body class="landing-page">
@@ -5954,13 +6044,27 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 <button type="button" onclick="lightboxZoom(1.25)" title="Perbesar">+</button>
                 <button type="button" onclick="lightboxZoomReset()" title="Ukuran Awal">⤢</button>
                 <button type="button" id="lightboxCropToggleBtn" onclick="toggleLightboxCropMode()" title="Potong Manual">✂</button>
+                <span id="lightboxRatioBadge" class="lightbox-ratio-badge">Rasio KTP/NPWP Terkunci</span>
                 <button type="button" class="image-lightbox-close" onclick="closeImageLightbox()" title="Tutup">&times;</button>
             </div>
-            <div id="lightboxCropHint" style="display:none; color:#fff; font-size:0.72rem; margin-bottom:8px; opacity:0.85;">Geser kotak/sudutnya untuk memilih area dokumen, lalu tekan "Terapkan Potongan".</div>
+            <div id="lightboxRotateBar" class="image-lightbox-rotate-bar" aria-label="Kontrol rotasi foto sudut bebas">
+                <button type="button" onclick="nudgeLightboxRotation(-90)" title="Putar 90° ke kiri">↺ -90°</button>
+                <button type="button" onclick="nudgeLightboxRotation(-1)" title="Putar 1° ke kiri">−1°</button>
+                <input type="range" id="lightboxRotateSlider" min="-180" max="180" step="0.5" value="0" oninput="setLightboxRotation(this.value)" aria-label="Putar sudut foto bebas">
+                <button type="button" onclick="nudgeLightboxRotation(1)" title="Putar 1° ke kanan">+1°</button>
+                <button type="button" onclick="nudgeLightboxRotation(90)" title="Putar 90° ke kanan">↻ +90°</button>
+                <span id="lightboxRotateVal" class="image-lightbox-rotate-val">0°</span>
+                <button type="button" id="lightboxRotateResetBtn" onclick="setLightboxRotation(0)" title="Reset Sudut ke 0°" style="display:none; background:rgba(245,158,11,0.85);">Reset</button>
+            </div>
+            <div id="lightboxCropHint" style="display:none; color:#fff; font-size:0.72rem; margin-bottom:6px; opacity:0.9; text-align:center;">Geser kotak/sudutnya untuk memilih area dokumen, lalu tekan "Terapkan Potongan".</div>
             <div class="image-lightbox-viewport" id="lightboxViewport" onwheel="lightboxWheelZoom(event)">
                 <div class="image-lightbox-imgwrap" id="lightboxImgWrap">
                     <img id="lightboxImg" src="" alt="Pratinjau Dokumen Diperbesar" draggable="false">
                     <div id="lightboxCropRect" class="lightbox-crop-rect" style="display:none;">
+                        <div class="lightbox-crop-grid-h1"></div>
+                        <div class="lightbox-crop-grid-h2"></div>
+                        <div class="lightbox-crop-grid-v1"></div>
+                        <div class="lightbox-crop-grid-v2"></div>
                         <div class="lightbox-crop-handle" data-dir="nw" style="top:-6px; left:-6px; cursor:nwse-resize;"></div>
                         <div class="lightbox-crop-handle" data-dir="ne" style="top:-6px; right:-6px; cursor:nesw-resize;"></div>
                         <div class="lightbox-crop-handle" data-dir="sw" style="bottom:-6px; left:-6px; cursor:nesw-resize;"></div>
@@ -8446,14 +8550,138 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (pendingMismatchDocTarget) pickFile(pendingMismatchDocTarget);
         }
 
-        // ================= LIGHTBOX POPUP PERBESAR & POTONG MANUAL GAMBAR PRATINJAU =================
+        // ================= LIGHTBOX POPUP PERBESAR, ROTASI SUDUT BEBAS & POTONG MANUAL =================
         let lightboxScale = 1;
         let lightboxBaseW = 0, lightboxBaseH = 0;
+        let lightboxImgFitScale = 1;
         let lightboxSourceImgId = '';
         let lightboxCropMode = false;
+        let lightboxRotation = 0;
+        let lightboxLockedRatio = null; // contoh: 1.585 untuk KTP/NPWP/KTP Wakil
         let lightboxCropDrag = null; // {mode:'move'|'nw'|'ne'|'sw'|'se', startX, startY, rect:{left,top,width,height}}
         const LIGHTBOX_MIN_SCALE = 0.4, LIGHTBOX_MAX_SCALE = 6;
         const LIGHTBOX_MIN_CROP_PX = 30;
+        const CARD_LOCKED_RATIO = 1.585;
+
+        function getLightboxLockedRatio(sourceImgId) {
+            if (!['imgKtpPreview', 'imgNpwpPreview', 'imgKtpWakilPreview'].includes(sourceImgId)) return null;
+            const srcEl = document.getElementById(sourceImgId);
+            const box = srcEl ? srcEl.closest('.preview-box') : null;
+            if (box && box.clientWidth > 40 && box.clientHeight > 30) {
+                const boxRatio = box.clientWidth / box.clientHeight;
+                if (boxRatio >= 1.45 && boxRatio <= 1.75) return Number(boxRatio.toFixed(4));
+            }
+            return CARD_LOCKED_RATIO;
+        }
+
+        function normalizeLightboxRotation(deg) {
+            let v = Number(deg);
+            if (!Number.isFinite(v)) return 0;
+            v = Math.round(v * 2) / 2;
+            while (v > 180) v -= 360;
+            while (v <= -180) v += 360;
+            if (Math.abs(v) < 0.25) v = 0;
+            return v;
+        }
+
+        function updateLightboxRotateControls() {
+            const slider = document.getElementById('lightboxRotateSlider');
+            const valEl = document.getElementById('lightboxRotateVal');
+            const resetBtn = document.getElementById('lightboxRotateResetBtn');
+            if (slider) slider.value = String(lightboxRotation);
+            if (valEl) {
+                const formatted = Number.isInteger(lightboxRotation) ? String(lightboxRotation) : lightboxRotation.toFixed(1);
+                valEl.textContent = (lightboxRotation > 0 ? '+' : '') + formatted + '°';
+            }
+            if (resetBtn) resetBtn.style.display = lightboxRotation !== 0 ? 'inline-flex' : 'none';
+        }
+
+        function updateLightboxActionUI() {
+            const applyBtn = document.getElementById('lightboxApplyCropBtn');
+            const hint = document.getElementById('lightboxCropHint');
+            const ratioBadge = document.getElementById('lightboxRatioBadge');
+            if (ratioBadge) {
+                if (lightboxCropMode && lightboxLockedRatio) {
+                    ratioBadge.style.display = 'inline-flex';
+                    ratioBadge.textContent = 'Rasio Terkunci (' + lightboxLockedRatio.toFixed(2) + ':1)';
+                } else {
+                    ratioBadge.style.display = 'none';
+                }
+            }
+            if (hint) {
+                if (lightboxCropMode) {
+                    hint.style.display = 'block';
+                    hint.textContent = lightboxLockedRatio
+                        ? 'Rasio potong terkunci sesuai ukuran kolom KTP/NPWP (' + lightboxLockedRatio.toFixed(2) + ':1). Putar sudut bebas agar lurus, geser kotak/sudut, lalu klik Terapkan.'
+                        : 'Putar sudut bebas bila perlu, geser kotak/sudutnya untuk memilih area dokumen, lalu klik Terapkan.';
+                } else if (lightboxRotation !== 0) {
+                    hint.style.display = 'block';
+                    hint.textContent = 'Sudut rotasi diubah ke ' + (lightboxRotation > 0 ? '+' : '') + lightboxRotation + '°. Klik "Terapkan Rotasi" untuk menyimpan atau klik ✂ untuk memotong.';
+                } else {
+                    hint.style.display = 'none';
+                }
+            }
+            if (applyBtn) {
+                const show = lightboxCropMode || lightboxRotation !== 0;
+                applyBtn.style.display = show ? 'inline-block' : 'none';
+                if (lightboxCropMode && lightboxRotation !== 0) applyBtn.textContent = '✓ Terapkan Rotasi & Potongan';
+                else if (lightboxCropMode) applyBtn.textContent = '✓ Terapkan Potongan';
+                else if (lightboxRotation !== 0) applyBtn.textContent = '✓ Terapkan Rotasi';
+            }
+        }
+
+        function clampCropRectToBounds(left, top, width, height, maxW, maxH, ratio) {
+            if (!maxW || !maxH) return { left: 0, top: 0, width: LIGHTBOX_MIN_CROP_PX, height: LIGHTBOX_MIN_CROP_PX };
+            if (ratio) {
+                const maxFitW = Math.min(maxW, maxH * ratio);
+                width = Math.max(LIGHTBOX_MIN_CROP_PX, Math.min(width, maxFitW));
+                height = width / ratio;
+                if (height < LIGHTBOX_MIN_CROP_PX) {
+                    height = Math.min(LIGHTBOX_MIN_CROP_PX, maxH);
+                    width = height * ratio;
+                    if (width > maxW) {
+                        width = maxW;
+                        height = width / ratio;
+                    }
+                }
+            } else {
+                width = Math.max(LIGHTBOX_MIN_CROP_PX, Math.min(width, maxW));
+                height = Math.max(LIGHTBOX_MIN_CROP_PX, Math.min(height, maxH));
+            }
+            left = Math.min(Math.max(0, left), Math.max(0, maxW - width));
+            top = Math.min(Math.max(0, top), Math.max(0, maxH - height));
+            return { left, top, width, height };
+        }
+
+        function setLightboxRotation(deg) {
+            lightboxRotation = normalizeLightboxRotation(deg);
+            lightboxScale = 1;
+            updateLightboxRotateControls();
+            fitLightboxImageToViewport();
+            if (lightboxCropMode) {
+                const rect = document.getElementById('lightboxCropRect');
+                if (rect && lightboxBaseW && lightboxBaseH) {
+                    const clamped = clampCropRectToBounds(
+                        parseFloat(rect.style.left) || 0,
+                        parseFloat(rect.style.top) || 0,
+                        parseFloat(rect.style.width) || (lightboxBaseW * 0.8),
+                        parseFloat(rect.style.height) || (lightboxBaseH * 0.8),
+                        lightboxBaseW,
+                        lightboxBaseH,
+                        lightboxLockedRatio
+                    );
+                    rect.style.left = Math.round(clamped.left) + 'px';
+                    rect.style.top = Math.round(clamped.top) + 'px';
+                    rect.style.width = Math.round(clamped.width) + 'px';
+                    rect.style.height = Math.round(clamped.height) + 'px';
+                }
+            }
+            updateLightboxActionUI();
+        }
+
+        function nudgeLightboxRotation(delta) {
+            setLightboxRotation(lightboxRotation + delta);
+        }
 
         function openImageLightbox(src, sourceImgId) {
             if (!src) return; // placeholder kosong, jangan buka popup
@@ -8461,12 +8689,16 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const img = document.getElementById('lightboxImg');
             if (!overlay || !img) return;
             lightboxSourceImgId = sourceImgId || '';
+            lightboxRotation = 0;
+            lightboxLockedRatio = getLightboxLockedRatio(lightboxSourceImgId);
+            updateLightboxRotateControls();
             exitLightboxCropMode();
             img.onload = function() {
                 fitLightboxImageToViewport();
             };
             img.src = src;
             overlay.classList.add('active');
+            updateLightboxActionUI();
             document.addEventListener('keydown', lightboxKeyHandler);
         }
 
@@ -8474,13 +8706,19 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const img = document.getElementById('lightboxImg');
             const vp = document.getElementById('lightboxViewport');
             if (!img || !vp) return;
-            const maxW = vp.clientWidth * 0.96;
-            const maxH = vp.clientHeight * 0.96;
+            const maxW = (vp.clientWidth || 800) * 0.94;
+            const maxH = (vp.clientHeight || 560) * 0.94;
             const natW = img.naturalWidth || maxW;
             const natH = img.naturalHeight || maxH;
-            const fitScale = Math.min(maxW / natW, maxH / natH, 1);
-            lightboxBaseW = natW * fitScale;
-            lightboxBaseH = natH * fitScale;
+            const rad = lightboxRotation * Math.PI / 180;
+            const cos = Math.abs(Math.cos(rad));
+            const sin = Math.abs(Math.sin(rad));
+            const rotNatW = natW * cos + natH * sin;
+            const rotNatH = natW * sin + natH * cos;
+            const fitScale = Math.min(maxW / rotNatW, maxH / rotNatH, 1);
+            lightboxImgFitScale = fitScale;
+            lightboxBaseW = rotNatW * fitScale;
+            lightboxBaseH = rotNatH * fitScale;
             lightboxScale = 1;
             applyLightboxZoom();
         }
@@ -8490,6 +8728,9 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (overlay) overlay.classList.remove('active');
             const img = document.getElementById('lightboxImg');
             if (img) img.src = '';
+            lightboxRotation = 0;
+            lightboxLockedRatio = null;
+            updateLightboxRotateControls();
             exitLightboxCropMode();
             lightboxSourceImgId = '';
             document.removeEventListener('keydown', lightboxKeyHandler);
@@ -8501,9 +8742,17 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
         function applyLightboxZoom() {
             const img = document.getElementById('lightboxImg');
+            const wrap = document.getElementById('lightboxImgWrap');
             if (!img || !lightboxBaseW) return;
-            img.style.width = Math.round(lightboxBaseW * lightboxScale) + 'px';
-            img.style.height = Math.round(lightboxBaseH * lightboxScale) + 'px';
+            const natW = img.naturalWidth || lightboxBaseW;
+            const natH = img.naturalHeight || lightboxBaseH;
+            if (wrap) {
+                wrap.style.width = Math.round(lightboxBaseW * lightboxScale) + 'px';
+                wrap.style.height = Math.round(lightboxBaseH * lightboxScale) + 'px';
+            }
+            img.style.width = Math.round(natW * lightboxImgFitScale * lightboxScale) + 'px';
+            img.style.height = Math.round(natH * lightboxImgFitScale * lightboxScale) + 'px';
+            img.style.transform = 'translate(-50%, -50%) rotate(' + lightboxRotation + 'deg)';
             const label = document.getElementById('lightboxZoomLabel');
             if (label) label.textContent = Math.round(lightboxScale * 100) + '%';
         }
@@ -8671,8 +8920,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             document.querySelectorAll('.preview-box').forEach(attachDeleteButtonTo);
         }
 
-        // ---- Mode potong manual (dipakai saat auto-crop tidak berhasil memotong rapi, mis. latar
-        // bercorak kontras tinggi yang tidak bisa dibedakan dari dokumen secara otomatis) ----
+        // ---- Mode potong manual (dengan ratio-lock untuk KTP/NPWP & dukungan rotasi sudut bebas) ----
         function toggleLightboxCropMode() {
             if (lightboxCropMode) { exitLightboxCropMode(); return; }
             if (!lightboxBaseW) return;
@@ -8680,43 +8928,75 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             lightboxScale = 1; // kunci 100% selama crop supaya pemetaan koordinat sederhana & akurat
             applyLightboxZoom();
             const rect = document.getElementById('lightboxCropRect');
-            const hint = document.getElementById('lightboxCropHint');
-            const applyBtn = document.getElementById('lightboxApplyCropBtn');
             const toggleBtn = document.getElementById('lightboxCropToggleBtn');
             if (!rect) return;
+            lightboxLockedRatio = getLightboxLockedRatio(lightboxSourceImgId);
             const w = lightboxBaseW, h = lightboxBaseH;
-            const insetX = w * 0.12, insetY = h * 0.12;
-            rect.style.left = Math.round(insetX) + 'px';
-            rect.style.top = Math.round(insetY) + 'px';
-            rect.style.width = Math.round(w - insetX * 2) + 'px';
-            rect.style.height = Math.round(h - insetY * 2) + 'px';
+            let cw, ch, cLeft, cTop;
+            if (lightboxLockedRatio) {
+                const maxInitW = w * 0.84;
+                const maxInitH = h * 0.84;
+                if (maxInitW / maxInitH > lightboxLockedRatio) {
+                    ch = maxInitH;
+                    cw = ch * lightboxLockedRatio;
+                } else {
+                    cw = maxInitW;
+                    ch = cw / lightboxLockedRatio;
+                }
+                cLeft = (w - cw) / 2;
+                cTop = (h - ch) / 2;
+            } else {
+                const insetX = w * 0.12, insetY = h * 0.12;
+                cLeft = insetX;
+                cTop = insetY;
+                cw = w - insetX * 2;
+                ch = h - insetY * 2;
+            }
+            rect.style.left = Math.round(cLeft) + 'px';
+            rect.style.top = Math.round(cTop) + 'px';
+            rect.style.width = Math.round(cw) + 'px';
+            rect.style.height = Math.round(ch) + 'px';
             rect.style.display = 'block';
-            if (hint) hint.style.display = 'block';
-            if (applyBtn) applyBtn.style.display = 'inline-block';
             if (toggleBtn) toggleBtn.style.background = 'rgba(250,204,21,0.85)';
             rect.onmousedown = lightboxCropRectMouseDown;
+            rect.ontouchstart = function(e) {
+                if (e.touches && e.touches[0] && !e.target.classList.contains('lightbox-crop-handle')) {
+                    lightboxCropRectMouseDown({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY, target: e.target, preventDefault: () => e.preventDefault() });
+                }
+            };
             rect.querySelectorAll('.lightbox-crop-handle').forEach(function(h2) {
                 h2.onmousedown = lightboxCropHandleMouseDown;
+                h2.ontouchstart = function(e) {
+                    if (e.touches && e.touches[0]) {
+                        lightboxCropHandleMouseDown({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY, target: h2, preventDefault: () => e.preventDefault(), stopPropagation: () => e.stopPropagation() });
+                    }
+                };
             });
+            updateLightboxActionUI();
         }
 
         function exitLightboxCropMode() {
             lightboxCropMode = false;
             lightboxCropDrag = null;
             const rect = document.getElementById('lightboxCropRect');
-            const hint = document.getElementById('lightboxCropHint');
-            const applyBtn = document.getElementById('lightboxApplyCropBtn');
             const toggleBtn = document.getElementById('lightboxCropToggleBtn');
             if (rect) rect.style.display = 'none';
-            if (hint) hint.style.display = 'none';
-            if (applyBtn) applyBtn.style.display = 'none';
             if (toggleBtn) toggleBtn.style.background = '';
             document.removeEventListener('mousemove', lightboxCropMouseMove);
             document.removeEventListener('mouseup', lightboxCropMouseUp);
+            document.removeEventListener('touchmove', lightboxCropTouchMove);
+            document.removeEventListener('touchend', lightboxCropMouseUp);
+            updateLightboxActionUI();
+        }
+
+        function lightboxCropTouchMove(e) {
+            if (!lightboxCropDrag || !e.touches || !e.touches[0]) return;
+            e.preventDefault();
+            lightboxCropMouseMove({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY });
         }
 
         function lightboxCropRectMouseDown(e) {
-            if (e.target.classList.contains('lightbox-crop-handle')) return;
+            if (e.target && e.target.classList && e.target.classList.contains('lightbox-crop-handle')) return;
             e.preventDefault();
             const rect = document.getElementById('lightboxCropRect');
             lightboxCropDrag = {
@@ -8725,6 +9005,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             };
             document.addEventListener('mousemove', lightboxCropMouseMove);
             document.addEventListener('mouseup', lightboxCropMouseUp);
+            document.addEventListener('touchmove', lightboxCropTouchMove, { passive: false });
+            document.addEventListener('touchend', lightboxCropMouseUp);
         }
 
         function lightboxCropHandleMouseDown(e) {
@@ -8737,6 +9019,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             };
             document.addEventListener('mousemove', lightboxCropMouseMove);
             document.addEventListener('mouseup', lightboxCropMouseUp);
+            document.addEventListener('touchmove', lightboxCropTouchMove, { passive: false });
+            document.addEventListener('touchend', lightboxCropMouseUp);
         }
 
         function lightboxCropMouseMove(e) {
@@ -8748,26 +9032,42 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const r0 = lightboxCropDrag.rect;
             const maxW = lightboxBaseW, maxH = lightboxBaseH;
             let { left, top, width, height } = r0;
+            const mode = lightboxCropDrag.mode;
 
-            if (lightboxCropDrag.mode === 'move') {
-                left = Math.min(Math.max(0, r0.left + dx), maxW - r0.width);
-                top = Math.min(Math.max(0, r0.top + dy), maxH - r0.height);
+            if (mode === 'move') {
+                left = Math.min(Math.max(0, r0.left + dx), Math.max(0, maxW - r0.width));
+                top = Math.min(Math.max(0, r0.top + dy), Math.max(0, maxH - r0.height));
+            } else if (lightboxLockedRatio) {
+                const ratio = lightboxLockedRatio;
+                const ax = mode.includes('w') ? (r0.left + r0.width) : r0.left;
+                const ay = mode.includes('n') ? (r0.top + r0.height) : r0.top;
+                const availW = mode.includes('w') ? ax : (maxW - ax);
+                const availH = mode.includes('n') ? ay : (maxH - ay);
+                const maxAllowedW = Math.min(availW, availH * ratio);
+                const candW = mode.includes('w') ? (r0.width - dx) : (r0.width + dx);
+                const candH = mode.includes('n') ? (r0.height - dy) : (r0.height + dy);
+                const rawW = (Math.abs(dx) >= Math.abs(dy) * ratio) ? candW : (candH * ratio);
+                const minW = Math.min(maxAllowedW, Math.max(LIGHTBOX_MIN_CROP_PX, LIGHTBOX_MIN_CROP_PX * ratio));
+                width = Math.min(Math.max(minW, rawW), maxAllowedW);
+                height = width / ratio;
+                left = mode.includes('w') ? (ax - width) : ax;
+                top = mode.includes('n') ? (ay - height) : ay;
             } else {
-                if (lightboxCropDrag.mode.includes('n')) {
+                if (mode.includes('n')) {
                     top = Math.min(r0.top + dy, r0.top + r0.height - LIGHTBOX_MIN_CROP_PX);
                     top = Math.max(0, top);
                     height = (r0.top + r0.height) - top;
                 }
-                if (lightboxCropDrag.mode.includes('s')) {
+                if (mode.includes('s')) {
                     height = Math.min(r0.height + dy, maxH - r0.top);
                     height = Math.max(LIGHTBOX_MIN_CROP_PX, height);
                 }
-                if (lightboxCropDrag.mode.includes('w')) {
+                if (mode.includes('w')) {
                     left = Math.min(r0.left + dx, r0.left + r0.width - LIGHTBOX_MIN_CROP_PX);
                     left = Math.max(0, left);
                     width = (r0.left + r0.width) - left;
                 }
-                if (lightboxCropDrag.mode.includes('e')) {
+                if (mode.includes('e')) {
                     width = Math.min(r0.width + dx, maxW - r0.left);
                     width = Math.max(LIGHTBOX_MIN_CROP_PX, width);
                 }
@@ -8782,37 +9082,85 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             lightboxCropDrag = null;
             document.removeEventListener('mousemove', lightboxCropMouseMove);
             document.removeEventListener('mouseup', lightboxCropMouseUp);
+            document.removeEventListener('touchmove', lightboxCropTouchMove);
+            document.removeEventListener('touchend', lightboxCropMouseUp);
         }
 
         async function applyLightboxCrop() {
             const img = document.getElementById('lightboxImg');
             const rectEl = document.getElementById('lightboxCropRect');
-            if (!img || !rectEl || !lightboxBaseW) return;
-            const scaleToNatural = img.naturalWidth / lightboxBaseW;
-            const sx = parseFloat(rectEl.style.left) * scaleToNatural;
-            const sy = parseFloat(rectEl.style.top) * scaleToNatural;
-            const sw = parseFloat(rectEl.style.width) * scaleToNatural;
-            const sh = parseFloat(rectEl.style.height) * scaleToNatural;
+            if (!img || !lightboxBaseW) return;
+            if (!lightboxCropMode && lightboxRotation === 0) return;
 
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(sw);
-            canvas.height = Math.round(sh);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-            const rawCroppedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
-            const croppedDataUrl = await compressImageUnder400KB(rawCroppedDataUrl);
+            const natW = img.naturalWidth || 1;
+            const natH = img.naturalHeight || 1;
+            const rad = lightboxRotation * Math.PI / 180;
+            const cos = Math.abs(Math.cos(rad));
+            const sin = Math.abs(Math.sin(rad));
+
+            // 1) Render gambar yang sudah diputar sudut bebas ke rotCanvas
+            const rotCanvas = document.createElement('canvas');
+            rotCanvas.width = Math.max(1, Math.round(natW * cos + natH * sin));
+            rotCanvas.height = Math.max(1, Math.round(natW * sin + natH * cos));
+            const rctx = rotCanvas.getContext('2d');
+            rctx.fillStyle = '#FFFFFF';
+            rctx.fillRect(0, 0, rotCanvas.width, rotCanvas.height);
+            rctx.translate(rotCanvas.width / 2, rotCanvas.height / 2);
+            rctx.rotate(rad);
+            rctx.drawImage(img, -natW / 2, -natH / 2, natW, natH);
+
+            // 2) Potong jika mode crop aktif (dan pertahankan rasio terkunci persis untuk KTP/NPWP)
+            let finalCanvas = rotCanvas;
+            if (lightboxCropMode && rectEl) {
+                const scaleToNatural = rotCanvas.width / lightboxBaseW;
+                const sx = Math.max(0, Math.round(parseFloat(rectEl.style.left) * scaleToNatural));
+                const sy = Math.max(0, Math.round(parseFloat(rectEl.style.top) * scaleToNatural));
+                let sw = Math.max(1, Math.round(parseFloat(rectEl.style.width) * scaleToNatural));
+                let sh = Math.max(1, Math.round(parseFloat(rectEl.style.height) * scaleToNatural));
+                sw = Math.min(sw, rotCanvas.width - sx);
+                sh = Math.min(sh, rotCanvas.height - sy);
+                if (lightboxLockedRatio) {
+                    sh = Math.max(1, Math.round(sw / lightboxLockedRatio));
+                    if (sy + sh > rotCanvas.height) {
+                        sh = Math.max(1, rotCanvas.height - sy);
+                        sw = Math.max(1, Math.round(sh * lightboxLockedRatio));
+                    }
+                }
+                const cropCanvas = document.createElement('canvas');
+                cropCanvas.width = Math.max(1, sw);
+                cropCanvas.height = Math.max(1, sh);
+                const cctx = cropCanvas.getContext('2d');
+                cctx.fillStyle = '#FFFFFF';
+                cctx.fillRect(0, 0, cropCanvas.width, cropCanvas.height);
+                cctx.drawImage(rotCanvas, sx, sy, sw, sh, 0, 0, cropCanvas.width, cropCanvas.height);
+                finalCanvas = cropCanvas;
+            }
+
+            const rawDataUrl = finalCanvas.toDataURL('image/jpeg', 0.88);
+            const finalDataUrl = await compressImageUnder400KB(rawDataUrl);
 
             if (lightboxSourceImgId) {
                 const sourceImg = document.getElementById(lightboxSourceImgId);
-                if (sourceImg) sourceImg.src = croppedDataUrl;
-                if (lightboxSourceImgId === 'imgKtpPreview') uploadedKtpDataUrl = croppedDataUrl;
-                if (lightboxSourceImgId === 'imgNpwpPreview') uploadedNpwpDataUrl = croppedDataUrl;
-                if (lightboxSourceImgId === 'imgOwnershipPreview') uploadedOwnershipDataUrl = croppedDataUrl;
+                if (sourceImg) sourceImg.src = finalDataUrl;
+                if (lightboxSourceImgId === 'imgKtpPreview') uploadedKtpDataUrl = finalDataUrl;
+                if (lightboxSourceImgId === 'imgNpwpPreview') uploadedNpwpDataUrl = finalDataUrl;
+                if (lightboxSourceImgId === 'imgOwnershipPreview') uploadedOwnershipDataUrl = finalDataUrl;
+                if (lightboxSourceImgId === 'imgOwnership2Preview' && typeof ownershipExtraPages !== 'undefined') ownershipExtraPages['ownership_2'] = finalDataUrl;
+                if (lightboxSourceImgId === 'imgOwnership3Preview' && typeof ownershipExtraPages !== 'undefined') ownershipExtraPages['ownership_3'] = finalDataUrl;
+                if (lightboxSourceImgId === 'imgStnkPreview') uploadedStnkDataUrl = finalDataUrl;
+                if (lightboxSourceImgId === 'imgKtpWakilPreview') uploadedKtpWakilDataUrl = finalDataUrl;
+                if (lightboxSourceImgId === 'imgSuratKuasaPreview') uploadedSuratKuasaDataUrl = finalDataUrl;
+                if (lightboxSourceImgId === 'imgBermeteraiPreview') uploadedBermeteraiDataUrl = finalDataUrl;
                 scheduleAutosave();
             }
+            lightboxRotation = 0;
+            updateLightboxRotateControls();
             exitLightboxCropMode();
-            img.onload = function() { fitLightboxImageToViewport(); };
-            img.src = croppedDataUrl;
+            img.onload = function() {
+                fitLightboxImageToViewport();
+                updateLightboxActionUI();
+            };
+            img.src = finalDataUrl;
         }
 
         function triggerMasterFullsetUpload() {
@@ -11024,7 +11372,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
         // Auto-crop presisi berbasis bounding box [ymin, xmin, ymax, xmax] (0..1000) dari Vision AI
         // Mengatasi kegagalan crop lokal pada latar bermotif/berkontras tinggi (mis. karpet belang)
-        function cropImageByNormalizedBbox(dataUrl, bbox) {
+        function cropImageByNormalizedBbox(dataUrl, bbox, target) {
             return new Promise((resolve) => {
                 if (!dataUrl || !Array.isArray(bbox) || bbox.length !== 4) return resolve(null);
                 const [ymin, xmin, ymax, xmax] = bbox.map(Number);
@@ -11037,13 +11385,29 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         if (nw < 80 || nh < 80) return resolve(null);
                         // Tambah margin tipis 1% agar sudut kartu tidak terpotong
                         const pad = 10;
-                        const x1 = Math.max(0, Math.floor(((xmin - pad) / 1000) * nw));
-                        const y1 = Math.max(0, Math.floor(((ymin - pad) / 1000) * nh));
-                        const x2 = Math.min(nw, Math.ceil(((xmax + pad) / 1000) * nw));
-                        const y2 = Math.min(nh, Math.ceil(((ymax + pad) / 1000) * nh));
-                        const cw = x2 - x1;
-                        const ch = y2 - y1;
+                        let x1 = Math.max(0, Math.floor(((xmin - pad) / 1000) * nw));
+                        let y1 = Math.max(0, Math.floor(((ymin - pad) / 1000) * nh));
+                        let x2 = Math.min(nw, Math.ceil(((xmax + pad) / 1000) * nw));
+                        let y2 = Math.min(nh, Math.ceil(((ymax + pad) / 1000) * nh));
+                        let cw = x2 - x1;
+                        let ch = y2 - y1;
                         if (cw < 40 || ch < 40) return resolve(null);
+                        if (target === 'ktp' || target === 'npwp' || target === 'ktpWakil') {
+                            const lockedRatio = 1.585;
+                            const cx = (x1 + x2) / 2;
+                            const cy = (y1 + y2) / 2;
+                            if (cw / ch < lockedRatio) {
+                                cw = Math.min(nw, Math.round(ch * lockedRatio));
+                            } else {
+                                ch = Math.min(nh, Math.round(cw / lockedRatio));
+                            }
+                            if (cw / ch > lockedRatio + 0.02) cw = Math.round(ch * lockedRatio);
+                            if (cw / ch < lockedRatio - 0.02) ch = Math.round(cw / lockedRatio);
+                            x1 = Math.max(0, Math.min(Math.round(cx - cw / 2), nw - cw));
+                            y1 = Math.max(0, Math.min(Math.round(cy - ch / 2), nh - ch));
+                            cw = Math.min(cw, nw - x1);
+                            ch = Math.min(ch, nh - y1);
+                        }
                         const c = document.createElement('canvas');
                         c.width = cw;
                         c.height = ch;
@@ -11073,7 +11437,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             let bestCrop = null;
             if (ocrRes && ocrRes.cropped_image) bestCrop = ocrRes.cropped_image;
             else if (ocrRes && ocrRes.doc_bbox) {
-                const aiCropped = await cropImageByNormalizedBbox(imgUrl, ocrRes.doc_bbox);
+                const aiCropped = await cropImageByNormalizedBbox(imgUrl, ocrRes.doc_bbox, target);
                 if (aiCropped) bestCrop = aiCropped;
             }
             if (!bestCrop) {
@@ -13314,6 +13678,17 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
             const elMNama = document.getElementById('mNama'); if (elMNama) elMNama.innerText = nama || '-';
             const elMNopol = document.getElementById('mNopol'); if (elMNopol) elMNopol.innerText = nopol || '-';
+
+            document.querySelectorAll('#viewFormulir input.form-input.filled, #viewFormulir textarea.form-input.filled').forEach(el => {
+                if (!String(el.value || '').trim()) {
+                    el.classList.remove('filled');
+                    if (el.getAttribute('title') === 'Terisi otomatis - ketik untuk memperbaiki') {
+                        el.removeAttribute('title');
+                    }
+                } else if (!el.getAttribute('title')) {
+                    el.setAttribute('title', 'Terisi otomatis - ketik untuk memperbaiki');
+                }
+            });
 
             if (typeof checkIdentitasMatch === 'function') checkIdentitasMatch();
             if (typeof scheduleAutosave === 'function') scheduleAutosave();
