@@ -3455,10 +3455,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 )
 
                 meta_res = send_whatsapp_otp_template(phone, otp_code, wa_message)
-                log_chat_message(phone, 'bot', wa_message, name=nama)
                 print(f"[+] OTP pendaftaran diproses untuk {phone} (Kode: {otp_code}) - Meta: {meta_res}")
 
                 is_meta_success = isinstance(meta_res, dict) and (meta_res.get('status') not in ('error', 'logged_offline')) and ('messages' in meta_res or meta_res.get('status') == 'success')
+                if is_meta_success:
+                    log_chat_message(phone, 'bot', wa_message, name=nama)
 
                 # Kirim hanya ke WhatsApp dulu saja sesuai arahan efisiensi (email menjadi on-demand via request-email-otp)
                 is_any_delivered = is_meta_success
@@ -3857,10 +3858,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 meta_res = None
                 if phone_to_use:
                     meta_res = send_whatsapp_otp_template(phone_to_use, otp_code, wa_msg)
-                    log_chat_message(phone_to_use, 'bot', wa_msg, name=nama_to_use)
                     print(f"[+] OTP Reset Password diproses untuk WhatsApp {phone_to_use} (Kode: {otp_code}) - Meta: {meta_res}")
 
                 is_meta_success = isinstance(meta_res, dict) and (meta_res.get('status') not in ('error', 'logged_offline', 'rate_limited')) and ('messages' in meta_res or meta_res.get('status') == 'success')
+                if is_meta_success:
+                    log_chat_message(phone_to_use, 'bot', wa_msg, name=nama_to_use)
 
                 # Kirim hanya ke WhatsApp dulu saja; kirim ke email otomatis HANYA jika akun tidak memiliki nomor telepon
                 email_res = None
@@ -4140,12 +4142,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             meta_res = None
             try:
                 meta_res = send_whatsapp_otp_template(phone, otp_code, wa_msg)
-                log_chat_message(phone, 'bot', wa_msg, name=nama)
                 print(f"[+] OTP hapus akun diproses untuk WhatsApp {phone} (Kode: {otp_code}) - Meta: {meta_res}")
             except Exception as e_wa:
                 print(f"[!] Gagal kirim OTP hapus akun ke WA {phone}: {e_wa}")
 
             is_sent = isinstance(meta_res, dict) and (meta_res.get('status') not in ('error', 'logged_offline', 'rate_limited')) and ('messages' in meta_res or meta_res.get('status') == 'success')
+            if is_sent:
+                log_chat_message(phone, 'bot', wa_msg, name=nama)
             masked = _mask_phone(phone)
 
             # Anti-halusinasi status: hanya klaim "terkirim" jika API benar-benar mengonfirmasi
