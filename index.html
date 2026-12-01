@@ -4956,7 +4956,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 <div>
                     <h2 style="font-size:0.98rem; font-weight:800; color:#0F172A; display:flex; align-items:center; gap:8px; margin:0 0 3px 0;">
                         <svg class="flat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                        Tahap 2: Dokumen Kepemilikan (BPKB 3 Halaman / Leasing) &amp; Komparasi Identitas
+                        Tahap 2: Dokumen Kepemilikan (BPKB / Leasing) &amp; Komparasi Identitas
                     </h2>
                     <p style="font-size:0.75rem; color:#64748B; margin:0; line-height:1.35;">
                         Klik langsung pada kotak halaman di sisi kiri untuk mengunggah foto. Hasil pembacaan dibandingkan terhadap data KTP yang sudah Anda simpan.
@@ -7402,7 +7402,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     sifat: 'Wajib Universal'
                 },
                 {
-                    nama: onboardingState.bpkbStatus === 'leasing' ? 'Surat Keterangan Terkait BPKB' : 'BPKB Asli (3 Halaman)',
+                    nama: onboardingState.bpkbStatus === 'leasing' ? 'Surat Keterangan Terkait BPKB' : 'BPKB Asli',
                     ket: onboardingState.bpkbStatus === 'leasing'
                         ? 'Foto / Hasil Pindai surat keterangan dari perusahaan pembiayaan (<em>leasing</em>)/bank dan perjanjian kredit.'
                         : 'Halaman identitas pemilik, halaman identitas kendaraan, dan halaman dokumen persyaratan registrasi pertama.',
@@ -7486,7 +7486,6 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 'Surat Kuasa': 'Bermeterai, mencantumkan kendaraan dan rute',
                 'Surat Perjanjian Sewa': 'Bermeterai',
                 'SIM Pengemudi': 'Masih berlaku',
-                'BPKB Asli (3 Halaman)': '3 halaman BPKB asli berwarna',
                 'Surat Keterangan Terkait BPKB': 'Surat keterangan + perjanjian kredit',
                 'Foto Fisik Kendaraan': '4 sisi + foto nomor rangka dan nomor mesin (terpisah)'
             };
