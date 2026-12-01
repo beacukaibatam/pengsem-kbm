@@ -2708,7 +2708,8 @@ def send_email_otp(to_email, otp_code, nama="Pemohon KBM Batam", purpose="Pendaf
         f"Halo Bapak/Ibu {nama},\n\n"
         f"Berikut Kode Verifikasi (OTP) untuk {purpose} akun portal Anda:\n\n"
         f"Kode OTP: {otp_code}\n\n"
-        f"Kode ini berlaku selama 5 menit. Jangan berikan kode ini kepada siapa pun demi keamanan data Anda.\n\n"
+        f"Kode ini berlaku selama 5 menit. Jangan berikan kode ini kepada siapa pun demi keamanan data Anda.\n"
+        f"Jika tidak ditemukan di kotak masuk, mohon periksa folder Spam/Promosi.\n\n"
         f"Jika Anda tidak merasa melakukan permintaan ini, abaikan email ini.\n\n"
         f"Informasi lebih lanjut: 0851-5814-8448 (Client Coordinator)\n"
         f"KPU Bea Cukai Batam"
@@ -3544,7 +3545,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
                 self._send_json_response({
                     "status": "ok",
-                    "message": f"Kode OTP telah dikirimkan ke email: {target_email}." if is_real_sent else "Pengiriman email belum aktif. Silakan hubungi Client Coordinator untuk verifikasi manual.",
+                    "message": (f"Kode OTP telah dikirimkan ke email: {target_email}. Jika tidak ditemukan di kotak masuk, mohon periksa folder Spam/Promosi." if is_real_sent else "Pengiriman email belum aktif. Silakan hubungi Client Coordinator untuk verifikasi manual."),
                     "email": target_email,
                     "phone": phone,
                     "ttl": 300,
@@ -3880,7 +3881,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 if is_wa_success:
                     resp_msg = f"Kode OTP verifikasi telah dikirimkan ke WhatsApp +{phone_to_use}. Silakan periksa pesan masuk Anda."
                 elif is_email_success:
-                    resp_msg = f"Kode OTP verifikasi telah dikirimkan ke email {email_to_use}."
+                    resp_msg = f"Kode OTP verifikasi telah dikirimkan ke email {email_to_use}. Jika tidak ditemukan di kotak masuk, mohon periksa folder Spam/Promosi."
                 elif phone_to_use:
                     resp_msg = f"Kode OTP untuk +{phone_to_use} belum berhasil terkirim dari WhatsApp Meta. Silakan klik 'Kirim Ulang WA' atau pilih opsi 'Kirim ke Email'."
                 else:
@@ -3945,7 +3946,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
                 self._send_json_response({
                     "status": "ok",
-                    "message": f"Kode OTP reset kata sandi telah dikirimkan ke email: {target_email}." if is_real_sent else "Pengiriman email belum aktif. Silakan hubungi Client Coordinator untuk bantuan reset kata sandi.",
+                    "message": (f"Kode OTP reset kata sandi telah dikirimkan ke email: {target_email}. Jika tidak ditemukan di kotak masuk, mohon periksa folder Spam/Promosi." if is_real_sent else "Pengiriman email belum aktif. Silakan hubungi Client Coordinator untuk bantuan reset kata sandi."),
                     "email": target_email,
                     "ttl": 300,
                     "email_sent": is_real_sent
@@ -4122,7 +4123,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     'channel': 'email',
                     'masked_contact': masked,
                     'delivered': is_sent,
-                    'message': f"OTP telah dikirim ke {masked}." if is_sent else 'Pengiriman email belum aktif. Mohon gunakan pengiriman ke WhatsApp.'
+                    'message': (f"OTP telah dikirim ke {masked}. Jika tidak ditemukan di kotak masuk, mohon periksa folder Spam/Promosi." if is_sent else 'Pengiriman email belum aktif. Mohon gunakan pengiriman ke WhatsApp.')
                 })
                 return
 
