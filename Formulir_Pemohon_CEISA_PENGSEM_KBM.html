@@ -3586,7 +3586,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 #viewFormulir #onboardingStep2>div:last-child{justify-content:space-between!important}
 #viewFormulir .main-container.onboarding-combined #onboardingStep2>div:last-child{justify-content:space-between!important}
 /* Keep the Stage 1 “Simpan & Lanjut ke BPKB” action flush to the right without extra divider clutter. */
-#viewFormulir #page-1 .nav-actions{justify-content:flex-end!important;margin-top:14px!important;padding-top:0!important;border-top:0!important}
+#viewFormulir #page-1 .nav-actions{justify-content:space-between!important;margin-top:14px!important;padding-top:0!important;border-top:0!important}
+#viewFormulir #page-1 .form-panel-nav{display:none!important}
 
 /* Stage 1 identity layout: 3 equal-height panels (KTP | NPWP | Form Identitas) on desktop. */
 #viewFormulir #page-1 .split-screen-grid{gap:12px;align-items:stretch!important}
@@ -3608,7 +3609,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
  height:42px!important;
  max-height:42px!important;
  font-size:0.67rem!important;
- font-weight:600;
+ font-weight:400!important;
  line-height:1.3!important;
  color:#14532D;
  background:#F0FDF4;
@@ -3643,7 +3644,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
  #viewFormulir #page-1 .form-primary-identity-docs .preview-box{aspect-ratio:1.585/1!important;min-height:0!important;height:auto!important;margin:0!important}
  #viewFormulir #page-1 .form-primary-identity-docs .click-upload-hint{font-size:0.55rem!important;padding:2px 5px!important;left:4px;bottom:4px;max-width:calc(100% - 34px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #viewFormulir #page-1 #snippetKtp,
- #viewFormulir #page-1 #snippetNpwp{margin-top:6px!important;min-height:0!important;height:auto!important;max-height:54px!important;font-size:0.56rem!important;line-height:1.25!important;padding:4px 5px!important;display:flex!important;align-items:center;justify-content:center;overflow:hidden}
+ #viewFormulir #page-1 #snippetNpwp{margin-top:6px!important;min-height:0!important;height:auto!important;max-height:54px!important;font-size:0.56rem!important;line-height:1.25!important;padding:4px 5px!important;display:flex!important;align-items:center;justify-content:center;overflow:hidden;font-weight:400!important}
  #viewFormulir #page-1 #labelKtpSubtitle{display:none!important}
  #viewFormulir #page-1 .form-grid{grid-template-rows:auto auto auto;gap:8px!important}
  #viewFormulir #page-1 .form-grid .form-label{white-space:normal}
@@ -4804,12 +4805,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     </h2>
                     <p style="display:none;">Unggah foto asli KTP &amp; NPWP. Data identitas diekstrak otomatis dan dikunci sebagai referensi resmi.</p>
                 </div>
-                <div style="display:flex; align-items:center; gap:6px;">
-                    <button type="button" class="btn btn-primary btn-save-draft" onclick="manualSaveDraft()" style="padding:7px 12px; font-size:0.72rem;">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline></svg>
-                        Simpan Draf
-                    </button>
-                </div>
+                <div style="display:flex; align-items:center; gap:6px;"></div>
             </div>
 
             <!-- Banner Ringkasan Status Onboarding & Tombol Ubah Jawaban -->
@@ -5111,12 +5107,17 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
                     </div>
 
-                    <!-- Navigasi Bawah Tahap 1 -->
-                    <div class="nav-actions" style="margin-top:16px; padding-top:12px; border-top:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center;">
-                        <button type="button" class="btn btn-primary" onclick="saveStep1AndContinue()">
-                            Simpan &amp; Lanjut ke BPKB ➔
-                        </button>
-                    </div>
+                </div>
+            </div>
+            <!-- Navigasi Bawah Tahap 1 -->
+            <div class="nav-actions" style="margin-top:16px; padding-top:12px; border-top:1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center;">
+                <button type="button" class="btn btn-secondary" onclick="moveApplicantFormPanel(-1)">
+                    ◂ Kembali
+                </button>
+                <div class="stage1-bottom-actions" style="display:flex; justify-content:flex-end; align-items:center; gap:8px;">
+                    <button type="button" class="btn btn-primary" onclick="saveStep1AndContinue()">
+                        Lanjut ➔
+                    </button>
                 </div>
             </div>
         </section>
@@ -7861,7 +7862,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 const panels = [];
                 if (onboardingState.pengurusan === 'kuasa') panels.push([byId('accItemWakil'), byId('suratKuasaCrossCheckBanner')]);
                 const fields = byId('groupPemohonNik').closest('.form-grid');
-                const actions = split.querySelector('.nav-actions');
+                const actions = stage.querySelector('.nav-actions');
                 if (compact && innerWidth <= 370) panels.push([byId('accWrapKtp')], [byId('accWrapNpwp')], [fields, actions]);
                 else if (compact) panels.push([docs], [fields, actions]);
                 else panels.push([docs, fields, actions]);
@@ -7969,6 +7970,13 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
         function positionGlobalDraftButton(pageNum = currentPage) {
             const btn = document.getElementById('btnGlobalSaveDraft');
+            if (pageNum === 1) {
+                const stage1Actions = document.querySelector('#page-1 .stage1-bottom-actions');
+                if (btn && stage1Actions) {
+                    stage1Actions.prepend(btn);
+                    return;
+                }
+            }
             const header = document.querySelector('#page-' + pageNum + ' .page-header');
             if (!btn || !header) return;
             let actions = header.querySelector('.draft-header-actions');
@@ -8885,8 +8893,9 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'preview-zoom-btn';
-            btn.title = 'Perbesar Gambar';
-            btn.innerHTML = '&#128269;';
+            btn.title = 'Potong / Perbesar Gambar';
+            btn.setAttribute('aria-label', 'Potong / Perbesar Gambar');
+            btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v4a2 2 0 0 0 2 2h4"></path><path d="M18 22v-4a2 2 0 0 0-2-2h-4"></path><path d="M2 6h4a2 2 0 0 1 2 2v4"></path><path d="M22 18h-4a2 2 0 0 1-2-2v-4"></path></svg>';
             const updateVis = () => {
                 const hasImg = img.src && !img.src.endsWith('/') && img.src !== window.location.href && img.style.display !== 'none';
                 btn.style.display = hasImg ? 'flex' : 'none';
