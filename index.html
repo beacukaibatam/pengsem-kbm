@@ -7243,15 +7243,21 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 selectBpkbStatusMode('sewa');
             } else {
                 selectKepemilikanMode('milik_sendiri');
-                selectBalikNamaOption(status === 'milik_sendiri_belum_balik_nama' ? 'ya' : 'tidak');
-                selectBpkbStatusMode(onboardingState.bpkbStatus === 'leasing' ? 'leasing' : 'bpkb');
+                const belumBalikNama = status === 'milik_sendiri_belum_balik_nama';
+                selectBalikNamaOption(belumBalikNama ? 'ya' : 'tidak');
+                // Kendaraan yang masih atas nama pemilik sebelumnya wajib memakai
+                // dokumen BPKB dari pemohon; opsi leasing/bank tidak relevan.
+                selectBpkbStatusMode(belumBalikNama ? 'bpkb' : (onboardingState.bpkbStatus === 'leasing' ? 'leasing' : 'bpkb'));
             }
             updateVehicleStatusCards();
         }
 
         function selectBpkbStatusMode(type, restoring = false) {
+            const isBelumBalikNama = onboardingState.kepemilikan === 'milik_sendiri' && onboardingState.balikNama === 'ya';
             if (onboardingState.kepemilikan === 'sewa' && type !== 'sewa') {
                 type = 'sewa';
+            } else if (isBelumBalikNama && type !== 'bpkb') {
+                type = 'bpkb';
             }
             const isRental = type === 'sewa';
             const mode = type === 'leasing' ? 'leasing' : 'bpkb';
@@ -7266,12 +7272,13 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             // Kendaraan sewaan tidak boleh memilih status BPKB pemohon atau pembiayaan.
             // Sembunyikan kedua kartu tersebut, bukan sekadar menonaktifkan kliknya.
             [cardBpkb, cardLeasing].forEach(card => {
-                if (card) card.style.display = isRental ? 'none' : 'block';
+                if (card) card.style.display = isRental || (isBelumBalikNama && card === cardLeasing) ? 'none' : 'block';
             });
             [cardBpkb, cardLeasing].forEach(card => {
                 if (card) {
-                    card.style.pointerEvents = isRental ? 'none' : 'auto';
-                    card.style.opacity = isRental ? '0.58' : '1';
+                    const hiddenByOwnership = isBelumBalikNama && card === cardLeasing;
+                    card.style.pointerEvents = isRental || hiddenByOwnership ? 'none' : 'auto';
+                    card.style.opacity = isRental || hiddenByOwnership ? '0.58' : '1';
                 }
             });
             if (isRental) {
