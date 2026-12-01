@@ -10400,27 +10400,33 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         // Server tetap menjadi sumber utama; cache ini hanya dipakai jika respons
         // server kosong/tidak lengkap agar gambar dan hasil OCR tidak hilang saat
         // backend sedang tidur, gagal jaringan, atau belum selesai direplikasi.
-        function _draftLocalStorageKey() {
+        function _draftLocalStorageKeys() {
             const user = (currentAuthSession && currentAuthSession.user) || {};
             const raw = user.id || user.phone || user.nik || user.username || '';
-            return raw ? `kbm_form_draft_${String(raw).replace(/[^a-zA-Z0-9_-]/g, '_')}` : '';
+            const keys = [];
+            if (raw) keys.push(`kbm_form_draft_${String(raw).replace(/[^a-zA-Z0-9_-]/g, '_')}`);
+            try {
+                const token = localStorage.getItem('kbm_session_token') || '';
+                if (token) keys.push(`kbm_form_draft_token_${token.slice(-32).replace(/[^a-zA-Z0-9_-]/g, '_')}`);
+            } catch (e) {}
+            return [...new Set(keys)];
         }
 
         function _readLocalDraft() {
-            const key = _draftLocalStorageKey();
-            if (!key) return {};
-            try {
-                const raw = localStorage.getItem(key);
-                const parsed = raw ? JSON.parse(raw) : {};
-                return parsed && typeof parsed === 'object' ? parsed : {};
-            } catch (e) {
-                return {};
+            const merged = {};
+            for (const key of _draftLocalStorageKeys()) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    const parsed = raw ? JSON.parse(raw) : {};
+                    if (parsed && typeof parsed === 'object') Object.assign(merged, parsed);
+                } catch (e) {}
             }
+            return merged;
         }
 
         function _writeLocalDraft(patch) {
-            const key = _draftLocalStorageKey();
-            if (!key || !patch || typeof patch !== 'object') return;
+            const keys = _draftLocalStorageKeys();
+            if (!keys.length || !patch || typeof patch !== 'object') return;
             try {
                 const existing = _readLocalDraft();
                 const merged = Object.assign({}, existing, patch);
@@ -10429,7 +10435,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         merged[section] = Object.assign({}, existing[section] || {}, patch[section]);
                     }
                 });
-                localStorage.setItem(key, JSON.stringify(merged));
+                const serialized = JSON.stringify(merged);
+                keys.forEach(key => localStorage.setItem(key, serialized));
             } catch (e) {
                 // Quota penuh/penyimpanan privat tidak boleh menggagalkan autosave server.
                 console.warn('[Draf] Cache lokal tidak dapat disimpan:', e);
@@ -10437,9 +10444,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         }
 
         function _clearLocalDraft() {
-            const key = _draftLocalStorageKey();
-            if (!key) return;
-            try { localStorage.removeItem(key); } catch (e) {}
+            try { _draftLocalStorageKeys().forEach(key => localStorage.removeItem(key)); } catch (e) {}
         }
         function _mergeDraftFallback(serverDraft, localDraft) {
             const server = (serverDraft && typeof serverDraft === 'object') ? serverDraft : {};
