@@ -3350,6 +3350,18 @@
             .app-footer-bar .footer-contact svg { width: 11px; height: 11px; }
             .app-footer-bar .footer-help-label { display: none; }
         }
+
+        /* Semua tombol memakai tampilan datar; shadow pada kartu/modal tetap dipertahankan. */
+        button,
+        .btn,
+        [class*="-btn"],
+        [class*="btn-"],
+        button:hover, button:active, button:focus,
+        .btn:hover, .btn:active, .btn:focus,
+        [class*="-btn"]:hover, [class*="-btn"]:active, [class*="-btn"]:focus,
+        [class*="btn-"]:hover, [class*="btn-"]:active, [class*="btn-"]:focus {
+            box-shadow: none !important;
+        }
 </style>
 <style>
 #docGuideCompact{display:none}
@@ -8883,7 +8895,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             btn.className = 'preview-zoom-btn';
             btn.title = 'Potong / Perbesar Gambar';
             btn.setAttribute('aria-label', 'Potong / Perbesar Gambar');
-            btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v4a2 2 0 0 0 2 2h4"></path><path d="M18 22v-4a2 2 0 0 0-2-2h-4"></path><path d="M2 6h4a2 2 0 0 1 2 2v4"></path><path d="M22 18h-4a2 2 0 0 1-2-2v-4"></path></svg>';
+            btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"></path><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"></path><line x1="2" y1="22" x2="22" y2="2" stroke-dasharray="2.5 2.5"></line></svg>';
             const updateVis = () => {
                 const hasImg = img.src && !img.src.endsWith('/') && img.src !== window.location.href && img.style.display !== 'none';
                 btn.style.display = hasImg ? 'flex' : 'none';
