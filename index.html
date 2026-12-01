@@ -13848,22 +13848,28 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (!file) return;
             const reader = new FileReader();
             reader.onload = async function(e) {
-                const compressed = await compressImageUnder400KB(e.target.result);
-                const img = document.getElementById('imgSimPreview');
-                const ph = document.getElementById('phSim');
-                const badge = document.getElementById('badgeSimStatus');
-                if (img) {
-                    img.src = compressed;
-                    img.style.display = 'block';
-                }
-                if (ph) ph.style.display = 'none';
-                if (badge) {
-                    badge.innerText = '✓ Lengkap';
-                    badge.style.background = '#DCFCE7';
-                    badge.style.color = '#15803D';
-                }
-                updateKelengkapanProgress();
-                scheduleAutosave();
+                const rawImage = e.target.result;
+                // SIM adalah kartu pendukung: potong otomatis latar foto terlebih dahulu,
+                // lalu kompres hasil akhirnya agar pratinjau dan draf menyimpan kartu saja.
+                autoCropDocument(rawImage, 'sim', async function(croppedImage) {
+                    const compressed = await compressImageUnder400KB(croppedImage || rawImage);
+                    const img = document.getElementById('imgSimPreview');
+                    const ph = document.getElementById('phSim');
+                    const badge = document.getElementById('badgeSimStatus');
+                    if (img) {
+                        img.src = compressed;
+                        img.style.display = 'block';
+                    }
+                    if (ph) ph.style.display = 'none';
+                    if (badge) {
+                        badge.innerText = '✓ Lengkap';
+                        badge.style.background = '#DCFCE7';
+                        badge.style.color = '#15803D';
+                    }
+                    updateKelengkapanProgress();
+                    renderProgressiveAccordion();
+                    scheduleAutosave();
+                });
             };
             reader.readAsDataURL(file);
         }
