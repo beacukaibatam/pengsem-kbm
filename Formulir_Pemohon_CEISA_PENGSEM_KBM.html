@@ -13846,10 +13846,22 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const reader = new FileReader();
             reader.onload = async function(e) {
                 const rawImage = e.target.result;
-                // SIM adalah kartu pendukung: potong otomatis latar foto terlebih dahulu,
-                // lalu kompres hasil akhirnya agar pratinjau dan draf menyimpan kartu saja.
-                autoCropDocument(rawImage, 'sim', async function(croppedImage) {
-                    const compressed = await compressImageUnder400KB(croppedImage || rawImage);
+                // Coba crop presisi server (OpenCV/Vision bbox) terlebih dahulu karena
+                // foto SIM sering berlatar meja dengan warna/tekstur yang mirip kartu.
+                // Jika server tidak tersedia, gunakan heuristik crop lokal sebagai cadangan.
+                let croppedImage = null;
+                if (typeof fetchOCR === 'function' && typeof resolveBestCrop === 'function' && String(rawImage).startsWith('data:image/')) {
+                    try {
+                        const ocrRes = await fetchOCR('sim', rawImage, null);
+                        croppedImage = await resolveBestCrop(ocrRes, rawImage, null, 'sim');
+                    } catch (cropErr) {
+                        console.warn('[SIM] Crop server gagal, memakai crop lokal:', cropErr);
+                    }
+                }
+                if (!croppedImage && String(rawImage).startsWith('data:image/')) {
+                    croppedImage = await new Promise(resolve => autoCropDocument(rawImage, 'sim', resolve));
+                }
+                const compressed = await compressImageUnder400KB(croppedImage || rawImage);
                     const img = document.getElementById('imgSimPreview');
                     const ph = document.getElementById('phSim');
                     const badge = document.getElementById('badgeSimStatus');
@@ -13866,7 +13878,6 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     updateKelengkapanProgress();
                     renderProgressiveAccordion();
                     scheduleAutosave();
-                });
             };
             reader.readAsDataURL(file);
         }
