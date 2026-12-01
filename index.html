@@ -10396,6 +10396,66 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         let _draftAutosaveTimer = null;
         let _draftRestoring = false;
 
+        // Cache draf per akun di browser sebagai lapisan pemulihan terakhir.
+        // Server tetap menjadi sumber utama; cache ini hanya dipakai jika respons
+        // server kosong/tidak lengkap agar gambar dan hasil OCR tidak hilang saat
+        // backend sedang tidur, gagal jaringan, atau belum selesai direplikasi.
+        function _draftLocalStorageKey() {
+            const user = (currentAuthSession && currentAuthSession.user) || {};
+            const raw = user.id || user.phone || user.nik || user.username || '';
+            return raw ? `kbm_form_draft_${String(raw).replace(/[^a-zA-Z0-9_-]/g, '_')}` : '';
+        }
+
+        function _readLocalDraft() {
+            const key = _draftLocalStorageKey();
+            if (!key) return {};
+            try {
+                const raw = localStorage.getItem(key);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return parsed && typeof parsed === 'object' ? parsed : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function _writeLocalDraft(patch) {
+            const key = _draftLocalStorageKey();
+            if (!key || !patch || typeof patch !== 'object') return;
+            try {
+                const existing = _readLocalDraft();
+                const merged = Object.assign({}, existing, patch);
+                ['fields', 'ocr', 'images', 'onboarding_state'].forEach(section => {
+                    if (patch[section] && typeof patch[section] === 'object') {
+                        merged[section] = Object.assign({}, existing[section] || {}, patch[section]);
+                    }
+                });
+                localStorage.setItem(key, JSON.stringify(merged));
+            } catch (e) {
+                // Quota penuh/penyimpanan privat tidak boleh menggagalkan autosave server.
+                console.warn('[Draf] Cache lokal tidak dapat disimpan:', e);
+            }
+        }
+
+        function _mergeDraftFallback(serverDraft, localDraft) {
+            const server = (serverDraft && typeof serverDraft === 'object') ? serverDraft : {};
+            const local = (localDraft && typeof localDraft === 'object') ? localDraft : {};
+            const merged = Object.assign({}, local, server);
+            ['fields', 'ocr', 'images'].forEach(section => {
+                const localSection = local[section] && typeof local[section] === 'object' ? local[section] : {};
+                const serverSection = server[section] && typeof server[section] === 'object' ? server[section] : {};
+                merged[section] = Object.assign({}, localSection, serverSection);
+                if (section === 'ocr') {
+                    merged[section] = Object.assign({}, localSection);
+                    Object.keys(localSection).forEach(doc => {
+                        const l = localSection[doc] && typeof localSection[doc] === 'object' ? localSection[doc] : {};
+                        const s = serverSection[doc] && typeof serverSection[doc] === 'object' ? serverSection[doc] : {};
+                        merged[section][doc] = Object.assign({}, l, s);
+                    });
+                }
+            });
+            return merged;
+        }
+
         function _collectDraftFieldsSnapshot() {
             const ids = ['pemohon_nik', 'pemohon_nama', 'pemohon_npwp', 'pemohon_alamat', 'pemohon_telp',
                 'wakil_nama', 'wakil_nik',
@@ -10452,6 +10512,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         phone: (currentAuthSession.user || {}).phone || ''
                     }
                 };
+                _writeLocalDraft(patch);
                 const resp = await fetch(`${API_BASE_URL}/api/permohonan/draft-save`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
@@ -10493,12 +10554,19 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 let token = '';
                 try { token = localStorage.getItem('kbm_session_token') || ''; } catch (e) {}
                 if (!token) return;
-                const resp = await fetch(`${API_BASE_URL}/api/permohonan/draft-load`, {
-                    headers: { 'Authorization': 'Bearer ' + token }
-                });
-                if (!resp.ok) return;
-                const data = await resp.json();
-                const draft = data.draft || {};
+                let draft = {};
+                try {
+                    const resp = await fetch(`${API_BASE_URL}/api/permohonan/draft-load`, {
+                        headers: { 'Authorization': 'Bearer ' + token }
+                    });
+                    if (resp.ok) {
+                        const data = await resp.json();
+                        draft = data.draft || {};
+                    }
+                } catch (e) {
+                    console.warn('[Draf] Gagal memuat draf dari server, memakai cache lokal:', e);
+                }
+                draft = _mergeDraftFallback(draft, _readLocalDraft());
                 if (!draft || (!draft.fields && !draft.ocr && !draft.images)) return;
 
                 // Pulihkan State Onboarding Pengurusan & Kepemilikan jika tersimpan di draf
