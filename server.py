@@ -2164,6 +2164,7 @@ def get_session_from_request(handler):
             return token, sess
         else:
             del AUTH_SESSIONS[token]
+            _persist_auth_sessions()
     return None, None
 
 
@@ -2771,6 +2772,53 @@ def send_email_registration_success(to_email, nama="Pemohon KBM Batam", phone=""
 
 GLOBAL_SESSION_EPOCH = 1795622471.301933
 
+# Token sesi sebelumnya hanya disimpan di RAM. Saat service Render restart/
+# sleep, browser masih memegang token tetapi AUTH_SESSIONS kosong sehingga
+# refresh terlihat seperti logout dan draf tidak sempat dipulihkan. Simpan
+# sesi aktif berumur pendek di Persistent Disk yang sama dengan data aplikasi.
+AUTH_SESSIONS_PATH = os.path.join(DATA_DIR, 'auth_sessions.json')
+_AUTH_SESSIONS_LOCK = threading.RLock()
+
+def _persist_auth_sessions():
+    now = time.time()
+    with _AUTH_SESSIONS_LOCK:
+        active = {
+            token: sess for token, sess in AUTH_SESSIONS.items()
+            if isinstance(sess, dict)
+            and sess.get('created_at', 0) >= GLOBAL_SESSION_EPOCH
+            and now < sess.get('expires_at', 0)
+        }
+        try:
+            tmp_path = AUTH_SESSIONS_PATH + '.tmp'
+            with open(tmp_path, 'w', encoding='utf-8') as fh:
+                json.dump(active, fh, ensure_ascii=False)
+            os.replace(tmp_path, AUTH_SESSIONS_PATH)
+        except Exception as exc:
+            print(f'[!] Gagal menyimpan sesi autentikasi: {exc}')
+
+def _store_auth_session(token, session):
+    AUTH_SESSIONS[token] = session
+    _persist_auth_sessions()
+
+def _load_persisted_auth_sessions():
+    try:
+        with open(AUTH_SESSIONS_PATH, 'r', encoding='utf-8') as fh:
+            raw = json.load(fh)
+        now = time.time()
+        for token, sess in (raw.items() if isinstance(raw, dict) else []):
+            if (isinstance(token, str) and isinstance(sess, dict)
+                    and sess.get('created_at', 0) >= GLOBAL_SESSION_EPOCH
+                    and now < sess.get('expires_at', 0)):
+                AUTH_SESSIONS[token] = sess
+        _persist_auth_sessions()
+        print(f'[+] Memulihkan {len(AUTH_SESSIONS)} sesi autentikasi aktif dari disk.')
+    except FileNotFoundError:
+        pass
+    except Exception as exc:
+        print(f'[!] Gagal memulihkan sesi autentikasi: {exc}')
+
+_load_persisted_auth_sessions()
+
 ALLOWED_CORS_ORIGINS = {
     'https://beacukaibatam.github.io',
     'http://localhost:8080',
@@ -3222,12 +3270,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
                 # Buat Token Sesi
                 token = str(uuid.uuid4()).replace('-', '')
-                AUTH_SESSIONS[token] = {
+                _store_auth_session(token, {
                     "user": matched_user,
                     "role": matched_role,
                     "created_at": time.time(),
                     "expires_at": time.time() + 86400
-                }
+                })
                 database.log_activity(matched_user.get('username') or matched_user.get('nip') or user_input, matched_role, 'LOGIN_SUCCESS')
 
                 self._send_json_response({
@@ -3552,12 +3600,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 # Buat Sesi Aktif (tanpa menyimpan/field password ke sesi atau response client)
                 public_user = _strip_password(found_user)
                 token = str(uuid.uuid4()).replace('-', '')
-                AUTH_SESSIONS[token] = {
+                _store_auth_session(token, {
                     "user": public_user,
                     "role": "pemohon",
                     "created_at": time.time(),
                     "expires_at": time.time() + 86400
-                }
+                })
                 database.log_activity(public_user.get('username') or public_user.get('phone') or '-', 'pemohon', 'REGISTRASI_PEMOHON', detail=f"Nama: {public_user.get('nama','-')}")
 
                 self._send_json_response({
@@ -3617,12 +3665,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     "jabatan": found_pegawai.get('jabatan', 'Pelaksana Pemeriksa'),
                     "role": specific_role
                 }
-                AUTH_SESSIONS[token] = {
+                _store_auth_session(token, {
                     "user": user_info,
                     "role": specific_role,
                     "created_at": time.time(),
                     "expires_at": time.time() + 86400
-                }
+                })
 
                 self._send_json_response({
                     "status": "ok",
@@ -3917,6 +3965,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             token, sess = get_session_from_request(self)
             if token and token in AUTH_SESSIONS:
                 del AUTH_SESSIONS[token]
+                _persist_auth_sessions()
 
             self._send_json_response({
                 "status": "ok",
@@ -4178,6 +4227,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             # Hapus sesi aktif & setel cookie logout
             if token and token in AUTH_SESSIONS:
                 del AUTH_SESSIONS[token]
+                _persist_auth_sessions()
 
             self._send_json_response({
                 'status': 'ok',

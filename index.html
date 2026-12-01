@@ -10520,6 +10520,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (!currentAuthSession || currentAuthSession.role !== 'pemohon') return false;
                 const patch = {
                     onboarding_state: onboardingState,
+                    current_page: Number(currentPage) || 1,
                     fields: _collectDraftFieldsSnapshot(),
                     ownership_doc_type: currentOwnershipDocType,
                     ocr: docOcrStore,
@@ -10824,7 +10825,15 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (typeof initPreviewDeleteButtons === 'function') initPreviewDeleteButtons();
                 if (typeof updateKelengkapanProgress === 'function') updateKelengkapanProgress();
                 if (typeof renderProgressiveAccordion === 'function') renderProgressiveAccordion();
-                if (typeof openFirstIncompleteAccordion === 'function') openFirstIncompleteAccordion();
+                const restoredPage = Number(draft.current_page || draft.page || 0);
+                if (restoredPage >= 1 && restoredPage <= 4) {
+                    // Pertahankan halaman terakhir yang sedang dibuka. Jangan
+                    // memindahkan pemohon ke halaman pertama yang belum lengkap
+                    // hanya karena browser baru saja di-refresh.
+                    try { setStepActive(restoredPage); } catch (e) {}
+                } else if (typeof openFirstIncompleteAccordion === 'function') {
+                    openFirstIncompleteAccordion();
+                }
             } catch (e) {
                 console.warn('[Draf] Gagal memulihkan draf:', e);
             } finally {
@@ -16223,24 +16232,36 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         }
 
         async function checkAuthSession() {
-            try {
-                let token = '';
-                try { token = localStorage.getItem('kbm_session_token') || ''; } catch(e){}
-                const headers = {};
-                if (token) headers['Authorization'] = 'Bearer ' + token;
-                const res = await fetch(`${API_BASE_URL}/api/auth/session`, { headers });
-                const data = await res.json();
-                if (data.authenticated && data.user) {
-                    currentAuthSession = data;
-                    applyUserRoleUI(data.role, data.user);
-                } else {
-                    currentAuthSession = null;
-                    applyUnauthenticatedUI();
-                    showLandingAuth();
+            let token = '';
+            try { token = localStorage.getItem('kbm_session_token') || ''; } catch(e){}
+            const headers = {};
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+            // Render dapat membutuhkan beberapa detik untuk bangun setelah
+            // hard refresh. Jangan menganggap kegagalan jaringan sementara
+            // sebagai logout dan jangan menghapus state formulir.
+            for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                    const res = await fetch(`${API_BASE_URL}/api/auth/session`, { headers });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    if (data.authenticated && data.user) {
+                        currentAuthSession = data;
+                        await applyUserRoleUI(data.role, data.user);
+                    } else {
+                        currentAuthSession = null;
+                        applyUnauthenticatedUI();
+                        showLandingAuth();
+                    }
+                    return;
+                } catch (e) {
+                    if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 1200 * (attempt + 1)));
+                    else {
+                        console.warn('Gagal memuat sesi autentikasi setelah 3 percobaan:', e);
+                        // Token tetap dipertahankan; pengguna dapat mencoba
+                        // refresh kembali tanpa kehilangan draf lokal.
+                        if (!token) showLandingAuth();
+                    }
                 }
-            } catch (e) {
-                console.warn('Gagal memuat sesi autentikasi:', e);
-                showLandingAuth();
             }
         }
 
