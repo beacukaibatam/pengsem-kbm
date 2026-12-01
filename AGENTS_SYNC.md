@@ -537,3 +537,4 @@
 | 2026-12-01 14:00 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Ringkas judul halaman Tahap 3 menjadi “STNK” dan hapus subteks instruksi unggah serta komparasi. | Uji sintaks, zero-diff, siap rilis |
 | 2026-12-01 14:05 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Hapus awalan “TAHAP 1:” dari judul “IDENTITAS PEMOHON (KTP &amp; NPWP)”. | Uji sintaks, zero-diff, siap rilis |
 | 2026-12-01 14:10 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Ubah judul kartu STNK menjadi “LEMBAR STNK &amp; LEMBAR STNK-TANDA BUKTI PELUNASAN KEWAJIBAN PEMBAYARAN”. | Uji sintaks, zero-diff, siap rilis |
+| 2026-12-01 14:15 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Ubah bagian kedua judul kartu menjadi “LEMBAR TANDA BUKTI PELUNASAN KEWAJIBAN PEMBAYARAN”. | Uji sintaks, zero-diff, siap rilis |
