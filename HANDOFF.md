@@ -77,6 +77,11 @@ Dokumen estafet bersama untuk **Antigravity** dan **Claude** (di Mac Mini maupun
 
 ## 5. Log Estafet Terbaru
 
+- **Penghilangan Bilah Stepper 3 Tahap (`.stepper-flat-bar`) & Perapatan Ruang Atas Formulir** (Antigravity — 1 Des 2026 ~22:07 WIB, atas instruksi langsung Bapak: *"hilangkan ini"* terhadap bilah `.stepper-flat-bar`):
+  - `.stepper-flat-bar` disembunyikan bersih via `display: none !important` (node DOM `#stepBarBox1..3` tetap dipertahankan agar `renderStepBarStatus()` tidak error).
+  - `--stepper-height` diset `0px` di `:root`, fallback CSS `#viewFormulir .main-container` / `.onboarding-combined`, dan pada kedua fungsi JS `updateHeaderHeight()` serta `syncHeaderHeight()`.
+  - Diverifikasi Playwright pada `#page-1` dan onboarding (Desktop `1440x860` & Mobile `390x844`, 0 pageerror, gap bersih 26–30px di bawah `.app-header`), `node --check` OK, `py_compile` OK, `diff -u` = 0.
+
 - **Kirim OTP Hanya ke WhatsApp Terlebih Dahulu (On-Demand Email OTP)** (Antigravity — 29 Nov 2026 ~09:00 WIB, atas instruksi langsung Bapak: *"untuk registrasi dan proses lainnya... otp dikirim hanya di wa dulu saja, jika user merasa di wa tidak masuk2 maka user bisa request untuk otp dikirim ke email"*)
   - Di `server.py`: Endpoint `/api/auth/request-otp` (Registrasi) dan `/api/auth/reset-password-request-otp` (Reset Sandi) **tidak lagi mengirim email secara otomatis bersamaan dengan WhatsApp**. OTP dikirim **HANYA ke nomor WhatsApp pemohon**.
   - Pengiriman OTP ke email menjadi murni *on-demand*: hanya dieksekusi jika pemohon secara sadar mengklik tombol **"✉️ Kirim ke Email"** (`/api/auth/request-email-otp` & `/api/auth/reset-password-request-email-otp`).
