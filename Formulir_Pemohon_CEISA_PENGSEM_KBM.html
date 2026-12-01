@@ -3591,15 +3591,36 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 #viewFormulir #page-1 .split-screen-grid{gap:12px;align-items:stretch!important}
 #viewFormulir #page-1 .split-screen-grid>div:first-child{display:flex!important;flex-direction:column;height:100%;min-width:0}
 #viewFormulir #page-1 .form-primary-identity-docs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;align-items:stretch!important;flex:1;height:100%}
-#viewFormulir #page-1 .form-primary-identity-docs .scanner-card{margin-bottom:0!important;height:100%!important;min-height:368px;padding:12px 14px 14px!important;border:1.5px solid #E2E8F0!important;border-left:3px solid #005FAC!important;border-radius:10px!important;display:flex!important;flex-direction:column!important;box-sizing:border-box}
-#viewFormulir #page-1 .form-primary-identity-docs .preview-box{flex:0 0 auto!important;width:100%;height:auto!important;aspect-ratio:1.585/1!important;min-height:0!important;max-height:none!important;margin:auto 0!important;border-radius:8px}
+#viewFormulir #page-1 .form-primary-identity-docs .scanner-card{margin-bottom:0!important;height:100%!important;min-height:352px;padding:12px 14px 12px!important;border:1.5px solid #E2E8F0!important;border-left:3px solid #005FAC!important;border-radius:10px!important;display:flex!important;flex-direction:column!important;box-sizing:border-box}
+#viewFormulir #page-1 .form-primary-identity-docs .preview-box{flex:0 0 auto!important;width:100%;height:auto!important;aspect-ratio:1.585/1!important;min-height:0!important;max-height:none!important;margin:0!important;border-radius:8px}
 #viewFormulir #page-1 .form-primary-identity-docs .preview-box:has(img[src]:not([src=""]):not([style*="display:none"]):not([style*="display: none"])){background:#FFFFFF!important;border:1.5px dashed #3B82F6!important;padding:2px}
 #viewFormulir #page-1 #snippetKtp,
-#viewFormulir #page-1 #snippetNpwp{display:none!important}
+#viewFormulir #page-1 #snippetNpwp{
+ display:flex!important;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ margin:10px 0 0 0!important;
+ margin-top:auto!important;
+ padding:5px 8px!important;
+ min-height:42px!important;
+ height:42px!important;
+ max-height:42px!important;
+ font-size:0.67rem!important;
+ font-weight:600;
+ line-height:1.3!important;
+ color:#14532D;
+ background:#F0FDF4;
+ border:1px solid #86EFAC;
+ border-radius:6px;
+ overflow:hidden;
+ box-sizing:border-box;
+}
+#viewFormulir #page-1 #identitasMatchBox{display:none!important}
 #viewFormulir #page-1 #labelNpwpSubtitle{display:none!important}
 
 /* Stage 1 right form panel: match left panels height exactly & align all 3 field rows cleanly. */
-#viewFormulir #page-1 .split-screen-grid>div:last-child{height:100%;min-height:368px;padding:14px 16px!important;border:1.5px solid #E2E8F0!important;border-radius:10px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;box-sizing:border-box;min-width:0}
+#viewFormulir #page-1 .split-screen-grid>div:last-child{height:100%;min-height:352px;padding:14px 16px!important;border:1.5px solid #E2E8F0!important;border-radius:10px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;box-sizing:border-box;min-width:0}
 #viewFormulir #page-1 .split-screen-grid>div:last-child>div:first-child{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
 #viewFormulir #page-1 .form-grid{flex:1 1 auto;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto auto 1fr;gap:12px 12px!important;margin-bottom:0!important;align-items:stretch}
 #viewFormulir #page-1 .form-grid .form-group{margin-bottom:0!important;min-width:0;display:flex;flex-direction:column}
@@ -3607,9 +3628,9 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 #viewFormulir #page-1 .form-grid .tag-auto{display:none!important}
 #viewFormulir #page-1 .form-grid .form-input{width:100%;box-sizing:border-box}
 #viewFormulir #page-1 #groupPemohonAlamat,
-#viewFormulir #page-1 #groupAlamatNpwp{display:flex!important;flex-direction:column!important;height:100%;min-height:122px}
+#viewFormulir #page-1 #groupAlamatNpwp{display:flex!important;flex-direction:column!important;height:100%;min-height:112px}
 #viewFormulir #page-1 #groupPemohonAlamat textarea,
-#viewFormulir #page-1 #groupAlamatNpwp textarea{flex:1 1 auto;width:100%;height:100%!important;min-height:100px!important;resize:vertical;line-height:1.4!important;box-sizing:border-box}
+#viewFormulir #page-1 #groupAlamatNpwp textarea{flex:1 1 auto;width:100%;height:100%!important;min-height:92px!important;resize:vertical;line-height:1.4!important;box-sizing:border-box}
 #viewFormulir #page-1 .form-panel-nav{margin-top:12px}
 
 /* Mobile / Tablet responsive preservation */
@@ -3619,6 +3640,9 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
  #viewFormulir #page-1 .form-primary-identity-docs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;height:auto}
  #viewFormulir #page-1 .form-primary-identity-docs .scanner-card{min-height:0;height:auto!important;padding:8px!important}
  #viewFormulir #page-1 .form-primary-identity-docs .preview-box{aspect-ratio:1.585/1!important;min-height:0!important;height:auto!important;margin:0!important}
+ #viewFormulir #page-1 .form-primary-identity-docs .click-upload-hint{font-size:0.55rem!important;padding:2px 5px!important;left:4px;bottom:4px;max-width:calc(100% - 34px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #viewFormulir #page-1 #snippetKtp,
+ #viewFormulir #page-1 #snippetNpwp{margin-top:6px!important;min-height:0!important;height:auto!important;max-height:54px!important;font-size:0.56rem!important;line-height:1.25!important;padding:4px 5px!important;display:flex!important;align-items:center;justify-content:center;overflow:hidden}
  #viewFormulir #page-1 #labelKtpSubtitle{display:none!important}
  #viewFormulir #page-1 .form-grid{grid-template-rows:auto auto auto;gap:8px!important}
  #viewFormulir #page-1 .form-grid .form-label{white-space:normal}
@@ -6050,7 +6074,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             <div id="lightboxRotateBar" class="image-lightbox-rotate-bar" aria-label="Kontrol rotasi foto sudut bebas">
                 <button type="button" onclick="nudgeLightboxRotation(-90)" title="Putar 90° ke kiri">↺ -90°</button>
                 <button type="button" onclick="nudgeLightboxRotation(-1)" title="Putar 1° ke kiri">−1°</button>
-                <input type="range" id="lightboxRotateSlider" min="-180" max="180" step="0.5" value="0" oninput="setLightboxRotation(this.value)" aria-label="Putar sudut foto bebas">
+                <input type="range" id="lightboxRotateSlider" min="-180" max="180" step="0.5" value="0" onpointerdown="ensureLightboxCropGuideOnRotate()" oninput="setLightboxRotation(this.value)" aria-label="Putar sudut foto bebas">
                 <button type="button" onclick="nudgeLightboxRotation(1)" title="Putar 1° ke kanan">+1°</button>
                 <button type="button" onclick="nudgeLightboxRotation(90)" title="Putar 90° ke kanan">↻ +90°</button>
                 <span id="lightboxRotateVal" class="image-lightbox-rotate-val">0°</span>
@@ -8653,28 +8677,58 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             return { left, top, width, height };
         }
 
+        function ensureLightboxCropGuideOnRotate() {
+            if (!lightboxCropMode && lightboxBaseW) {
+                toggleLightboxCropMode();
+            }
+        }
+
         function setLightboxRotation(deg) {
-            lightboxRotation = normalizeLightboxRotation(deg);
+            const nextRot = normalizeLightboxRotation(deg);
+            if (!lightboxCropMode && nextRot !== 0 && lightboxBaseW) {
+                toggleLightboxCropMode();
+            }
+            const rect = document.getElementById('lightboxCropRect');
+            const oldW = lightboxBaseW;
+            const oldH = lightboxBaseH;
+            let relBox = null;
+            if (lightboxCropMode && rect && oldW > 0 && oldH > 0) {
+                const curL = parseFloat(rect.style.left);
+                const curT = parseFloat(rect.style.top);
+                const curW = parseFloat(rect.style.width);
+                const curH = parseFloat(rect.style.height);
+                if (Number.isFinite(curW) && Number.isFinite(curH) && curW > 0 && curH > 0) {
+                    relBox = {
+                        cxFrac: (curL + curW / 2) / oldW,
+                        cyFrac: (curT + curH / 2) / oldH,
+                        wFrac: curW / oldW,
+                        hFrac: curH / oldH
+                    };
+                }
+            }
+            lightboxRotation = nextRot;
             lightboxScale = 1;
             updateLightboxRotateControls();
             fitLightboxImageToViewport();
-            if (lightboxCropMode) {
-                const rect = document.getElementById('lightboxCropRect');
-                if (rect && lightboxBaseW && lightboxBaseH) {
-                    const clamped = clampCropRectToBounds(
-                        parseFloat(rect.style.left) || 0,
-                        parseFloat(rect.style.top) || 0,
-                        parseFloat(rect.style.width) || (lightboxBaseW * 0.8),
-                        parseFloat(rect.style.height) || (lightboxBaseH * 0.8),
-                        lightboxBaseW,
-                        lightboxBaseH,
-                        lightboxLockedRatio
-                    );
-                    rect.style.left = Math.round(clamped.left) + 'px';
-                    rect.style.top = Math.round(clamped.top) + 'px';
-                    rect.style.width = Math.round(clamped.width) + 'px';
-                    rect.style.height = Math.round(clamped.height) + 'px';
-                }
+            if (lightboxCropMode && rect && lightboxBaseW && lightboxBaseH) {
+                const targetW = relBox ? (relBox.wFrac * lightboxBaseW) : (lightboxBaseW * 0.8);
+                const targetH = relBox ? (relBox.hFrac * lightboxBaseH) : (lightboxBaseH * 0.8);
+                const targetCx = relBox ? (relBox.cxFrac * lightboxBaseW) : (lightboxBaseW / 2);
+                const targetCy = relBox ? (relBox.cyFrac * lightboxBaseH) : (lightboxBaseH / 2);
+                const fixedH = lightboxLockedRatio ? (targetW / lightboxLockedRatio) : targetH;
+                const clamped = clampCropRectToBounds(
+                    targetCx - targetW / 2,
+                    targetCy - fixedH / 2,
+                    targetW,
+                    fixedH,
+                    lightboxBaseW,
+                    lightboxBaseH,
+                    lightboxLockedRatio
+                );
+                rect.style.left = Math.round(clamped.left) + 'px';
+                rect.style.top = Math.round(clamped.top) + 'px';
+                rect.style.width = Math.round(clamped.width) + 'px';
+                rect.style.height = Math.round(clamped.height) + 'px';
             }
             updateLightboxActionUI();
         }
@@ -11159,10 +11213,30 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         if (id === 'imgKtpPreview') {
                             uploadedKtpDataUrl = src;
                             isKtpUploadedAndScanned = true;
+                            const hintEl = document.getElementById('hintKtpBox');
+                            if (hintEl) hintEl.style.display = 'inline-flex';
+                            const ktpD = docOcrStore.ktp || {};
+                            const kNik = ktpD.nik || (document.getElementById('pemohon_nik')?.value || '').trim();
+                            const kNama = ktpD.nama || (document.getElementById('pemohon_nama')?.value || '').trim();
+                            const kAlamat = ktpD.alamat || (document.getElementById('pemohon_alamat')?.value || '').trim();
+                            if (kNik || kNama || kAlamat) {
+                                const ktpSnip = [`NIK: ${kNik || '-'}`, `Nama: ${kNama || '-'}`, kAlamat || ''].filter(Boolean).join(' | ');
+                                setDocCardState('ktp', 'ok', ktpSnip);
+                            }
                         }
                         if (id === 'imgNpwpPreview') {
                             uploadedNpwpDataUrl = src;
                             isNpwpUploadedAndScanned = true;
+                            const hintEl = document.getElementById('hintNpwpBox');
+                            if (hintEl) hintEl.style.display = 'inline-flex';
+                            const npD = docOcrStore.npwp || {};
+                            const nVal = npD.npwp || (document.getElementById('pemohon_npwp')?.value || '').trim();
+                            const nNama = npD.nama || (document.getElementById('pemohon_nama')?.value || '').trim();
+                            const nAlamat = npD.alamat || (document.getElementById('pemohon_alamat_npwp')?.value || '').trim();
+                            if (nVal || nNama || nAlamat) {
+                                const npwpSnip = [`NPWP: ${nVal || '-'}`, nNama || '', nAlamat || ''].filter(Boolean).join(' | ');
+                                setDocCardState('npwp', 'ok', npwpSnip);
+                            }
                         }
                         if (id === 'imgOwnershipPreview') {
                             uploadedOwnershipDataUrl = src;
@@ -11677,7 +11751,12 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     const hasData = !!(finalData.nik || finalData.nama || finalData.alamat);
                     if (hasData) {
                         applyKtpData(finalData);
-                        setDocCardState('ktp', 'ok', `NIK: ${finalData.nik || '-'} • Nama: ${finalData.nama || '-'}`);
+                        const ktpSnip = [
+                            `NIK: ${finalData.nik || '-'}`,
+                            `Nama: ${finalData.nama || '-'}`,
+                            finalData.alamat ? finalData.alamat : ''
+                        ].filter(Boolean).join(' | ');
+                        setDocCardState('ktp', 'ok', ktpSnip);
                     } else {
                         setDocCardState('ktp', 'manual', 'KTP terunggah. Teks belum terbaca otomatis — silakan ketik NIK, Nama & Alamat secara manual di bawah.');
                     }
@@ -11743,7 +11822,12 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         if (finalData.npwp && document.getElementById('pemohon_npwp')) {
                             document.getElementById('pemohon_npwp').value = finalData.npwp;
                         }
-                        setDocCardState('npwp', 'ok', `NPWP: ${finalData.npwp || '-'}${finalData.nama ? ' • ' + finalData.nama : ''}`);
+                        const npwpSnip = [
+                            `NPWP: ${finalData.npwp || '-'}`,
+                            finalData.nama ? finalData.nama : '',
+                            finalData.alamat ? finalData.alamat : ''
+                        ].filter(Boolean).join(' | ');
+                        setDocCardState('npwp', 'ok', npwpSnip);
                     } else {
                         setDocCardState('npwp', 'manual', 'NPWP terunggah. Nomor belum terbaca otomatis — silakan ketik Nomor NPWP manual di bawah.');
                     }
@@ -13689,6 +13773,25 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     el.setAttribute('title', 'Terisi otomatis - ketik untuk memperbaiki');
                 }
             });
+
+            const snipKtpEl = document.getElementById('snippetKtp');
+            if (snipKtpEl && isKtpUploadedAndScanned && !/Memindai|TIDAK SESUAI|belum terbaca|OCR gagal/i.test(snipKtpEl.innerText || '')) {
+                const sNik = nik || (docOcrStore.ktp && docOcrStore.ktp.nik) || '';
+                const sNama = nama || (docOcrStore.ktp && docOcrStore.ktp.nama) || '';
+                const sAlamat = (document.getElementById('pemohon_alamat')?.value || (docOcrStore.ktp && docOcrStore.ktp.alamat) || '').trim();
+                if (sNik || sNama || sAlamat) {
+                    snipKtpEl.innerText = [`NIK: ${sNik || '-'}`, `Nama: ${sNama || '-'}`, sAlamat || ''].filter(Boolean).join(' | ');
+                }
+            }
+            const snipNpwpEl = document.getElementById('snippetNpwp');
+            if (snipNpwpEl && isNpwpUploadedAndScanned && !/Memindai|TIDAK SESUAI|belum terbaca|OCR gagal/i.test(snipNpwpEl.innerText || '')) {
+                const sNpwp = (document.getElementById('pemohon_npwp')?.value || (docOcrStore.npwp && docOcrStore.npwp.npwp) || '').trim();
+                const sNpNama = (docOcrStore.npwp && docOcrStore.npwp.nama) || nama || '';
+                const sNpAlamat = (document.getElementById('pemohon_alamat_npwp')?.value || (docOcrStore.npwp && docOcrStore.npwp.alamat) || '').trim();
+                if (sNpwp || sNpNama || sNpAlamat) {
+                    snipNpwpEl.innerText = [`NPWP: ${sNpwp || '-'}`, sNpNama || '', sNpAlamat || ''].filter(Boolean).join(' | ');
+                }
+            }
 
             if (typeof checkIdentitasMatch === 'function') checkIdentitasMatch();
             if (typeof scheduleAutosave === 'function') scheduleAutosave();
