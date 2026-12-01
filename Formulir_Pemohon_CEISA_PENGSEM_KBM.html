@@ -4625,7 +4625,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 <div>
                     <h2 style="font-size:0.98rem; font-weight:800; color:#0F172A; display:flex; align-items:center; gap:8px; margin:0 0 2px 0;">
                         <svg class="flat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><line x1="15" y1="8" x2="17" y2="8"></line><line x1="15" y1="12" x2="17" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
-                        Tahap 1: Identitas Pemohon (KTP &amp; NPWP)
+                        TAHAP 1: IDENTITAS PEMOHON (KTP &amp; NPWP)
                     </h2>
                     <p style="font-size:0.75rem; color:#64748B; margin:0; line-height:1.35;">
                         Unggah foto asli KTP &amp; NPWP. Data identitas diekstrak otomatis dan dikunci sebagai referensi resmi.
@@ -4776,7 +4776,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                         <line x1="15" y1="12" x2="17" y2="12"></line>
                                         <line x1="7" y1="16" x2="17" y2="16"></line>
                                     </svg>
-                                    <span id="labelKtpTitle">Foto / Hasil Pindai KTP Pemohon</span>
+                                    <span id="labelKtpTitle">KTP</span>
                                 </div>
                                 <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
                                     <span id="badgeKtpAi" style="display:none; background:#DCFCE7; color:#15803D; border:1px solid #86EFAC; font-size:0.64rem; font-weight:800; padding:1px 6px; border-radius:4px;">✓ Terbaca Vision AI</span>
@@ -4823,7 +4823,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                         <rect x="2" y="5" width="20" height="14" rx="2"></rect>
                                         <line x1="2" y1="10" x2="22" y2="10"></line>
                                     </svg>
-                                    <span id="labelNpwpTitle">Foto / Hasil Pindai NPWP Pemohon</span>
+                                    <span id="labelNpwpTitle">NPWP</span>
                                 </div>
                                 <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
                                     <span id="badgeNpwpAi" style="display:none; background:#DCFCE7; color:#15803D; border:1px solid #86EFAC; font-size:0.64rem; font-weight:800; padding:1px 6px; border-radius:4px;">✓ Terbaca Vision AI</span>
@@ -7550,7 +7550,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (accWakil) accWakil.style.display = 'block';
                 if (boxSk) boxSk.style.display = 'flex';
 
-                if (lblNpwpTitle) lblNpwpTitle.innerText = 'Foto / Hasil Pindai NPWP Pemohon (Pemilik Kendaraan / Pemberi Kuasa)';
+                if (lblNpwpTitle) lblNpwpTitle.innerText = 'NPWP';
                 if (lblNama) lblNama.innerText = 'Nama Pemohon (Pemilik Kendaraan / Pemberi Kuasa) Sesuai KTP';
 
                 // Pada kasus Dikuasakan, jangan isi otomatis data pihak yang diwakilkan dengan akun Wakil
@@ -7593,7 +7593,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             } else {
                 if (accWakil) accWakil.style.display = 'none';
 
-                if (lblNpwpTitle) lblNpwpTitle.innerText = 'Foto / Hasil Pindai NPWP Pemohon';
+                if (lblNpwpTitle) lblNpwpTitle.innerText = 'NPWP';
                 if (lblNama) lblNama.innerText = 'Nama Lengkap Sesuai KTP';
 
                 // Pada kasus Diurus Sendiri, pulihkan kembali dari akun jika field masih kosong
