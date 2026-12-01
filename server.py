@@ -685,14 +685,18 @@ def parse_stnk_image(img_cv, target='stnk_1'):
     # Nomor STNK hanya berasal dari STNK lembar 1. Jangan mengambil nomor
     # registrasi/pajak dari TBPKP (lembar 2), karena formatnya mirip angka
     # nomor STNK dan dapat mengisi kolom yang salah.
+    # OCR sering memisahkan nomor menjadi "13598450 . E"; rapikan spasi
+    # di sekitar tanda baca agar nomor lengkap tetap terbaca.
+    stnk_text = re.sub(r"\s*([.\:\-])\s*", r"\1", upper)
+    stnk_text = re.sub(r"\b(\d{7,8})\s+([A-Z])\b", r"\1.\2", stnk_text)
     m_stnk = None if target == 'stnk_2' else re.search(
         r"(?:NO[\.\s]*STNK|NOMOR[\.\s]*STNK|STNK\s*NO)[\s\:\.\-]*([0-9A-Z\.\-]{6,16})",
-        upper
+        stnk_text
     )
     if not m_stnk and target != 'stnk_2':
         # Fallback hanya angka 7–8 digit yang memiliki akhiran kode (mis. .E),
         # bukan nomor pajak/ketetapan pada TBPKP.
-        m_stnk = re.search(r"\b([0-9]{7,8}\.[A-Z0-9])\b", upper)
+        m_stnk = re.search(r"\b([0-9]{7,8}\.[A-Z0-9])\b", stnk_text)
     if m_stnk:
         res["no_stnk"] = m_stnk.group(1).strip()
     else:

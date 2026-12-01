@@ -12518,8 +12518,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (m2nr) res.nomesin = m2nr[1];
             }
 
-            const stnkMatch = target === 'stnk_2' ? null : (upper.match(/(?:NO[\.\s]*STNK|NOMOR[\.\s]*STNK|STNK\s*NO)[\s:\.-]*([0-9A-Z\.-]{6,16})/) ||
-                              upper.match(/\b([0-9]{7,8}\.[A-Z0-9])\b/));
+            // OCR sering memisahkan nomor menjadi "13598450 . E". Rapikan
+            // spasi di sekitar tanda baca sebelum mengambil nomor STNK.
+            const stnkText = upper.replace(/\s*([.:\-])\s*/g, '$1').replace(/\b(\d{7,8})\s+([A-Z])\b/g, '$1.$2');
+            const stnkMatch = target === 'stnk_2' ? null : (stnkText.match(/(?:NO[\.\s]*STNK|NOMOR[\.\s]*STNK|STNK\s*NO)[\s:\.-]*([0-9A-Z\.-]{6,16})/) ||
+                              stnkText.match(/\b([0-9]{7,8}\.[A-Z0-9])\b/));
             if (stnkMatch && target !== 'stnk_2') res.nostnk = stnkMatch[1];
             else res.nostnk = '';
 
