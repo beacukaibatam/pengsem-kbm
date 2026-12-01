@@ -12372,6 +12372,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 'ROCKY': { 2021: 160000000, 2022: 175000000, 2023: 190000000, 2024: 205000000 }
             },
             'TOYOTA': {
+                'W101RE-LBMFJ 1.5 G CVT': { 2021: 179000000, 2022: 188000000, 2023: 193000000, 2024: 203000000, 2025: 208000000, 2026: 215000000 },
                 'AGYA': { 2013: 52000000, 2014: 58000000, 2015: 64000000, 2016: 70000000, 2017: 76000000, 2018: 82000000, 2019: 88000000, 2020: 95000000, 2021: 102000000, 2022: 110000000, 2023: 120000000, 2024: 130000000 },
                 'CALYA': { 2016: 74000000, 2017: 80000000, 2018: 88000000, 2019: 95000000, 2020: 102000000, 2021: 110000000, 2022: 118000000, 2023: 126000000, 2024: 135000000 },
                 'AVANZA': { 2012: 80000000, 2013: 88000000, 2014: 98000000, 2015: 108000000, 2016: 118000000, 2017: 128000000, 2018: 138000000, 2019: 148000000, 2020: 158000000, 2021: 170000000, 2022: 188000000, 2023: 205000000, 2024: 220000000 },
@@ -12424,6 +12425,12 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 }
             }
             return 58000000;
+        }
+
+        // Fallback lokal hanya dipakai ketika backend Bapenda belum
+        // merespons; hasil utama tetap berasal dari /api/njkb/lookup.
+        function getOfficialNjkbFromStnk(merekText, tipeText, tahunVal) {
+            return lookupNjkbBapenda(`${merekText || ''} ${tipeText || ''}`, tahunVal);
         }
 
         let officialNjkbLookupSeq = 0;
@@ -12525,7 +12532,23 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const stnkMatch = target === 'stnk_2' ? null : (stnkText.match(/(?:NO[\.\s]*STNK|NOMOR[\.\s]*STNK|STNK\s*NO)[\s:\.-]*([0-9A-Z\.-]{6,16})/) ||
                               stnkText.match(/\b([0-9]{7,8}\.[A-Z0-9])\b/));
             if (stnkMatch && target !== 'stnk_2') res.nostnk = stnkMatch[1];
-            else res.nostnk = '';
+            else {
+                res.nostnk = '';
+                if (target !== 'stnk_2') {
+                    // Format fisik STNK: "No. 13598450 . E"; OCR sering
+                    // menghilangkan titik/spasi di antara angka dan sufiks.
+                    const mLabel = stnkText.match(/\b(?:NO|NOMOR)[\s\.:\-]*([0-9]{7,10})[\s\.:\-]*([A-Z0-9])?\b/);
+                    if (mLabel) {
+                        res.nostnk = mLabel[2] ? `${mLabel[1]}.${mLabel[2]}` : mLabel[1];
+                    } else {
+                        const mOcr = stnkText.match(/\b(?:NO|NOMOR)[\s\.:\-]*([0-9ILOQDSB]{7,10})[\s\.:\-]*([A-Z0-9])?\b/);
+                        if (mOcr) {
+                            const number = mOcr[1].replace(/[ILOQDSB]/g, ch => ({I:'1',L:'1',O:'0',Q:'0',D:'0',S:'5',B:'8'}[ch]));
+                            if (/^\d+$/.test(number)) res.nostnk = mOcr[2] ? `${number}.${mOcr[2]}` : number;
+                        }
+                    }
+                }
+            }
 
             let thn = '';
             let wrn = '';

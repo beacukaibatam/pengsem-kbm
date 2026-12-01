@@ -186,6 +186,9 @@ def lookup_njkb_bapenda(merek='', tipe='', tahun='', jenis=''):
         return page, token.group(1) if token else csrf
     page, csrf = request_page()
     gol_options = _bapenda_select_options(page, 'gol')
+    # Jenis MINIBUS/MPV pada Bapenda masuk golongan STWGN & SEJENISNYA.
+    # Jangan biarkan pencarian label jenis memilih golongan pertama (SEDAN)
+    # hanya karena kata MINIBUS tidak ada di label golongan.
     gol_query = jenis or tipe
     gol = _bapenda_pick_option(gol_options, gol_query, True)
     # Bapenda mengelompokkan mobil penumpang/MPV (termasuk Avanza, Ayla,
@@ -193,7 +196,7 @@ def lookup_njkb_bapenda(merek='', tipe='', tahun='', jenis=''):
     # label jenis detailnya baru muncul sebagai MINIBUS pada langkah berikutnya.
     if gol_options and not any(tok in gol['text'].upper() for tok in re.findall(r'[A-Z0-9]+', str(gol_query).upper()) if len(tok) >= 2):
         stwgn = next((opt for opt in gol_options if 'STWGN' in opt['text'].upper() or 'STATION WAGON' in opt['text'].upper()), None)
-        if stwgn and any(token in str(tipe).upper() for token in ('AVANZA', 'AYLA', 'XENIA', 'CALYA', 'AGYA', 'MPV', 'MINIBUS', 'MOBILIO', 'ERTIGA', 'SIGRA', 'CRETA', 'SUV', 'CROSSOVER')):
+        if stwgn and (str(jenis).upper() in ('MINIBUS', 'MPV', 'MOBIL PENUMPANG') or any(token in str(tipe).upper() for token in ('AVANZA', 'AYLA', 'XENIA', 'CALYA', 'AGYA', 'MPV', 'MINIBUS', 'MOBILIO', 'ERTIGA', 'SIGRA', 'CRETA', 'SUV', 'CROSSOVER'))):
             gol = stwgn
     if not gol:
         return {'status': 'error', 'message': 'Golongan kendaraan Bapenda tidak ditemukan.'}
@@ -203,7 +206,7 @@ def lookup_njkb_bapenda(merek='', tipe='', tahun='', jenis=''):
     jen = _bapenda_pick_option(jen_options, detail_query, True)
     if jen_options and not any(tok in jen['text'].upper() for tok in re.findall(r'[A-Z0-9]+', detail_query.upper()) if len(tok) >= 2):
         minibus = next((opt for opt in jen_options if 'MINIBUS' in opt['text'].upper()), None)
-        if minibus and any(token in str(tipe).upper() for token in ('AVANZA', 'AYLA', 'XENIA', 'CALYA', 'AGYA', 'MOBILIO', 'ERTIGA', 'SIGRA', 'CRETA', 'SUV', 'CROSSOVER')):
+        if minibus and (str(jenis).upper() in ('MINIBUS', 'MPV', 'MOBIL PENUMPANG') or any(token in str(tipe).upper() for token in ('AVANZA', 'AYLA', 'XENIA', 'CALYA', 'AGYA', 'MOBILIO', 'ERTIGA', 'SIGRA', 'CRETA', 'SUV', 'CROSSOVER'))):
             jen = minibus
     if not jen:
         return {'status': 'error', 'message': 'Jenis kendaraan Bapenda tidak ditemukan.'}
@@ -701,6 +704,20 @@ def parse_stnk_image(img_cv, target='stnk_1'):
         res["no_stnk"] = m_stnk.group(1).strip()
     else:
         res["no_stnk"] = ""
+        if target != 'stnk_2':
+            # Format fisik STNK: "No. 13598450 . E". OCR kerap
+            # menjatuhkan titik/spasi atau hanya mempertahankan label No.
+            m_label = re.search(r"\b(?:NO|NOMOR)[\s\.:\-]*([0-9]{7,10})[\s\.:\-]*([A-Z0-9])?\b", stnk_text)
+            if m_label:
+                res["no_stnk"] = f"{m_label.group(1)}.{m_label.group(2)}" if m_label.group(2) else m_label.group(1)
+            else:
+                # Pulihkan salah-baca OCR umum hanya pada kandidat setelah
+                # label nomor (I/L→1, O/Q/D→0, S→5, B→8).
+                m_ocr = re.search(r"\b(?:NO|NOMOR)[\s\.:\-]*([0-9ILOQDSB]{7,10})[\s\.:\-]*([A-Z0-9])?\b", stnk_text)
+                if m_ocr:
+                    number = m_ocr.group(1).translate(str.maketrans({'I':'1','L':'1','O':'0','Q':'0','D':'0','S':'5','B':'8'}))
+                    if number.isdigit():
+                        res["no_stnk"] = f"{number}.{m_ocr.group(2)}" if m_ocr.group(2) else number
 
     # 5. Tahun & Warna Lengkap
     m_yr = re.search(r"\b(20[0-2][0-9]|199[0-9])\b", upper)
