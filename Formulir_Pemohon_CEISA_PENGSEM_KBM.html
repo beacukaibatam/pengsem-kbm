@@ -10352,7 +10352,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     // Semua kartu dengan lebih dari satu berkas wajib tetap terbuka
                     // setelah unggahan pertama: BPKB (3 halaman), berkas kuasa
                     // (KTP + Surat Kuasa/KK), serta KTP/NPWP untuk konsistensi UI.
-                    const keepPreview = k === 'ktp' || k === 'npwp' || k === 'bpkb' || k === 'wakil';
+                    const keepPreview = k === 'ktp' || k === 'npwp' || k === 'bpkb' || k === 'wakil' || k === 'sim';
                     const openState = !done || keepPreview;
                     const collapsedState = done && !keepPreview;
                     el.classList.toggle('done', done);
@@ -10493,6 +10493,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const imgIds = ['imgKtpPreview', 'imgNpwpPreview', 'imgKtpWakilPreview', 'imgSuratKuasaPreview',
                 'imgStnkPreview', 'imgStnk2Preview',
                 'imgOwnershipPreview', 'imgOwnership2Preview', 'imgOwnership3Preview', 'imgPerjanjianKreditPreview',
+                'imgSimPreview', 'imgBermeteraiTahap4Preview',
                 'imgPhDepan', 'imgPhBelakang', 'imgPhKanan', 'imgPhKiri', 'imgPhRangka', 'imgPhMesin'];
             for (let i = 1; i <= 10; i++) {
                 imgIds.push('imgLeasing' + i + 'Preview');
