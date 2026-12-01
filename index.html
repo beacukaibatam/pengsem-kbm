@@ -450,6 +450,15 @@
             color: #059669;
             white-space: nowrap;
         }
+        /* Status dokumen dibuat ringkas sebagai ikon; keterangan tetap tersedia via tooltip. */
+        .upload-status-icon { width:24px; height:24px; min-width:24px; padding:0!important; border-radius:50%!important; justify-content:center; font-size:0!important; line-height:1; }
+        .upload-status-icon::after { content:'✓'; font-size:14px; font-weight:900; }
+        .upload-status-icon:has(svg)::after { content:none; }
+        .acc-save-status.upload-status-icon { display:inline-flex; width:18px; height:18px; min-width:18px; background:#DCFCE7; border:1px solid #86EFAC; }
+        .acc-save-status.upload-status-icon:empty { display:none; }
+        .acc-save-status.upload-status-icon::after { font-size:12px; color:#15803D; }
+        .acc-badge-lengkap { font-size:0!important; width:24px; height:24px; min-width:24px; padding:0!important; justify-content:center; }
+        .acc-badge-lengkap::before { content:'✓'; font-size:14px; }
         .acc-lock-hint {
             display: block;
             background: #FFFBEB;
@@ -4628,12 +4637,10 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <svg class="flat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><line x1="15" y1="8" x2="17" y2="8"></line><line x1="15" y1="12" x2="17" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
                         TAHAP 1: IDENTITAS PEMOHON (KTP &amp; NPWP)
                     </h2>
-                    <p style="font-size:0.75rem; color:#64748B; margin:0; line-height:1.35;">
-                        Unggah foto asli KTP &amp; NPWP. Data identitas diekstrak otomatis dan dikunci sebagai referensi resmi.
-                    </p>
+                    <p style="display:none;">Unggah foto asli KTP &amp; NPWP. Data identitas diekstrak otomatis dan dikunci sebagai referensi resmi.</p>
                 </div>
                 <div style="display:flex; align-items:center; gap:6px;">
-                    <span class="pabean-badge-waiting" style="font-size:0.68rem; padding:2px 8px; font-weight:800;">Langkah 1 dari 4</span>
+                    <span aria-hidden="true"></span>
                 </div>
             </div>
 
@@ -4782,8 +4789,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                 <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
                                     <span id="badgeKtpAi" style="display:none; background:#DCFCE7; color:#15803D; border:1px solid #86EFAC; font-size:0.64rem; font-weight:800; padding:1px 6px; border-radius:4px;">✓ Terbaca Vision AI</span>
                                     <span id="badgeKtpCrop" style="display:none; background:#E0F2FE; color:#0369A1; border:1px solid #BAE6FD; font-size:0.64rem; font-weight:800; padding:1px 6px; border-radius:4px;">✂ Auto-Cropped Vision AI</span>
-                                    <span id="accSaveStatusKtp" class="acc-save-status"></span>
-                                    <span id="badgeKtpStatus" class="pabean-badge-waiting">
+                                    <span id="accSaveStatusKtp" class="acc-save-status upload-status-icon" title="Tersimpan" aria-label="Tersimpan"></span>
+                                    <span id="badgeKtpStatus" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan KTP" aria-label="Status pembacaan KTP">
                                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                                         Menunggu Unggah
                                     </span>
@@ -4829,8 +4836,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                 <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
                                     <span id="badgeNpwpAi" style="display:none; background:#DCFCE7; color:#15803D; border:1px solid #86EFAC; font-size:0.64rem; font-weight:800; padding:1px 6px; border-radius:4px;">✓ Terbaca Vision AI</span>
                                     <span id="badgeNpwpCrop" style="display:none; background:#E0F2FE; color:#0369A1; border:1px solid #BAE6FD; font-size:0.64rem; font-weight:800; padding:1px 6px; border-radius:4px;">✂ Auto-Cropped Vision AI</span>
-                                    <span id="accSaveStatusNpwp" class="acc-save-status"></span>
-                                    <span id="badgeNpwpStatus" class="pabean-badge-waiting">
+                                    <span id="accSaveStatusNpwp" class="acc-save-status upload-status-icon" title="Tersimpan" aria-label="Tersimpan"></span>
+                                    <span id="badgeNpwpStatus" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan NPWP" aria-label="Status pembacaan NPWP">
                                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                                         Menunggu Unggah
                                     </span>
@@ -4963,9 +4970,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <svg class="flat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
                         <span id="stage2Title">BPKB</span>
                     </h2>
-                    <p style="font-size:0.75rem; color:#64748B; margin:0; line-height:1.35;">
-                        Klik langsung pada kotak halaman di sisi kiri untuk mengunggah foto. Hasil pembacaan dibandingkan terhadap data KTP yang sudah Anda simpan.
-                    </p>
+                    <p style="display:none;">Klik langsung pada kotak halaman di sisi kiri untuk mengunggah foto. Hasil pembacaan dibandingkan terhadap data KTP yang sudah Anda simpan.</p>
                 </div>
                 <span class="pabean-badge-waiting" style="font-size:0.72rem;">Tahap 2 dari 4</span>
             </div>
@@ -5003,11 +5008,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; min-height:24px;">
                             <div style="font-weight:800; font-size:0.86rem; color:#0F172A; display:flex; align-items:center; gap:6px;">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><line x1="15" y1="8" x2="17" y2="8"></line><line x1="15" y1="12" x2="17" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
-                                <span id="labelOwnershipCardTitle">BPKB (HALAMAN IDENTITAS PEMILIK, HALAMAN IDENTITAS KENDARAAN, &amp; FOTO DOKUMEN PERSYARATAN REGISTRASI PERTAMA)</span>
+                                <span id="labelOwnershipCardTitle">HALAMAN IDENTITAS PEMILIK, HALAMAN IDENTITAS KENDARAAN, &amp; FOTO DOKUMEN PERSYARATAN REGISTRASI PERTAMA</span>
                             </div>
                             <div style="display:flex; align-items:center; gap:6px;">
-                                <span id="accSaveStatusBpkb" class="acc-save-status"></span>
-                                <span id="badgeOwnershipStatus" class="pabean-badge-waiting">
+                                <span id="accSaveStatusBpkb" class="acc-save-status upload-status-icon" title="Tersimpan" aria-label="Tersimpan"></span>
+                                <span id="badgeOwnershipStatus" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan BPKB" aria-label="Status pembacaan BPKB">
                                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                                     Menunggu Unggah
                                 </span>
@@ -5332,8 +5337,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                 Foto / Hasil Pindai STNK (2 lembar: STNK dan TBPKP)
                             </div>
                             <div style="display:flex; align-items:center; gap:6px;">
-                                <span id="accSaveStatusStnk" class="acc-save-status"></span>
-                                <span id="badgeStnkStatus" class="pabean-badge-waiting">
+                                <span id="accSaveStatusStnk" class="acc-save-status upload-status-icon" title="Tersimpan" aria-label="Tersimpan"></span>
+                                <span id="badgeStnkStatus" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan STNK" aria-label="Status pembacaan STNK">
                                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                                     Menunggu Unggah
                                 </span>
@@ -7264,7 +7269,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (title) title.textContent = leasing ? 'SURAT KETERANGAN DARI LEASING/BANK (DATA BPKB)' : 'BPKB';
             if (cardTitle) cardTitle.textContent = leasing
                 ? 'SURAT KETERANGAN DARI LEASING/BANK (DATA BPKB)'
-                : 'BPKB (HALAMAN IDENTITAS PEMILIK, HALAMAN IDENTITAS KENDARAAN, & FOTO DOKUMEN PERSYARATAN REGISTRASI PERTAMA)';
+                : 'HALAMAN IDENTITAS PEMILIK, HALAMAN IDENTITAS KENDARAAN, & FOTO DOKUMEN PERSYARATAN REGISTRASI PERTAMA';
         }
 
         function selectBpkbStatusMode(type, restoring = false) {
