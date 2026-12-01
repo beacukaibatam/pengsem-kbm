@@ -3454,15 +3454,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     f"Informasi Lebih Lanjut Hub: 0851-5814-8448 (Client Coordinator)"
                 )
 
-                meta_res = send_whatsapp_otp_template(phone, otp_code, wa_message)
-                print(f"[+] OTP pendaftaran diproses untuk {phone} (Kode: {otp_code}) - Meta: {meta_res}")
+                wa_send_result = send_whatsapp_otp_template(phone, otp_code, wa_message)
+                print(f"[+] OTP pendaftaran diproses untuk {phone} (Kode: {otp_code}) - Meta: {wa_send_result}")
 
-                is_meta_success = isinstance(meta_res, dict) and (meta_res.get('status') not in ('error', 'logged_offline')) and ('messages' in meta_res or meta_res.get('status') == 'success')
-                if is_meta_success:
+                is_wa_success = isinstance(wa_send_result, dict) and (wa_send_result.get('status') not in ('error', 'logged_offline')) and ('messages' in wa_send_result or wa_send_result.get('status') == 'success')
+                if is_wa_success:
                     log_chat_message(phone, 'bot', wa_message, name=nama)
 
                 # Kirim hanya ke WhatsApp dulu saja sesuai arahan efisiensi (email menjadi on-demand via request-email-otp)
-                is_any_delivered = is_meta_success
+                is_any_delivered = is_wa_success
                 msg_detail = f"Kode OTP 6-digit berhasil dikirimkan ke nomor WhatsApp +{phone}. Silakan periksa pesan masuk Anda."
 
                 self._send_json_response({
@@ -3472,7 +3472,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     "email": email,
                     "ttl": 300,
                     "otp_delivered": is_any_delivered,
-                    "wa_delivered": is_meta_success,
+                    "wa_delivered": is_wa_success,
                     "email_delivered": False
                 })
                 return
@@ -3855,13 +3855,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     f"Informasi Lebih Lanjut Hub: 0851-5814-8448 (Client Coordinator)"
                 )
 
-                meta_res = None
+                wa_send_result = None
                 if phone_to_use:
-                    meta_res = send_whatsapp_otp_template(phone_to_use, otp_code, wa_msg)
-                    print(f"[+] OTP Reset Password diproses untuk WhatsApp {phone_to_use} (Kode: {otp_code}) - Meta: {meta_res}")
+                    wa_send_result = send_whatsapp_otp_template(phone_to_use, otp_code, wa_msg)
+                    print(f"[+] OTP Reset Password diproses untuk WhatsApp {phone_to_use} (Kode: {otp_code}) - Meta: {wa_send_result}")
 
-                is_meta_success = isinstance(meta_res, dict) and (meta_res.get('status') not in ('error', 'logged_offline', 'rate_limited')) and ('messages' in meta_res or meta_res.get('status') == 'success')
-                if is_meta_success:
+                is_wa_success = isinstance(wa_send_result, dict) and (wa_send_result.get('status') not in ('error', 'logged_offline', 'rate_limited')) and ('messages' in wa_send_result or wa_send_result.get('status') == 'success')
+                if is_wa_success:
                     log_chat_message(phone_to_use, 'bot', wa_msg, name=nama_to_use)
 
                 # Kirim hanya ke WhatsApp dulu saja; kirim ke email otomatis HANYA jika akun tidak memiliki nomor telepon
@@ -3875,9 +3875,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                         print(f"[!] Gagal auto-send OTP Reset ke email {email_to_use}: {e_em}")
                     is_email_success = isinstance(email_res, dict) and email_res.get('status') == 'ok' and email_res.get('method') in ('smtp_tls', 'gmail_cli')
 
-                is_any_delivered = is_meta_success if phone_to_use else is_email_success
+                is_any_delivered = is_wa_success if phone_to_use else is_email_success
 
-                if is_meta_success:
+                if is_wa_success:
                     resp_msg = f"Kode OTP verifikasi telah dikirimkan ke WhatsApp +{phone_to_use}. Silakan periksa pesan masuk Anda."
                 elif is_email_success:
                     resp_msg = f"Kode OTP verifikasi telah dikirimkan ke email {email_to_use}."
@@ -3895,7 +3895,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     "nama": nama_to_use,
                     "ttl": 300,
                     "otp_delivered": is_any_delivered,
-                    "wa_delivered": is_meta_success,
+                    "wa_delivered": is_wa_success,
                     "email_delivered": is_email_success
                 })
                 return
@@ -4139,14 +4139,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 f"Kode ini berlaku 5 menit. Jika Anda tidak merasa meminta penghapusan akun, abaikan pesan ini.\n\n"
                 f"Informasi Lebih Lanjut Hub: 0851-5814-8448 (Client Coordinator)"
             )
-            meta_res = None
+            wa_send_result = None
             try:
-                meta_res = send_whatsapp_otp_template(phone, otp_code, wa_msg)
-                print(f"[+] OTP hapus akun diproses untuk WhatsApp {phone} (Kode: {otp_code}) - Meta: {meta_res}")
+                wa_send_result = send_whatsapp_otp_template(phone, otp_code, wa_msg)
+                print(f"[+] OTP hapus akun diproses untuk WhatsApp {phone} (Kode: {otp_code}) - Meta: {wa_send_result}")
             except Exception as e_wa:
                 print(f"[!] Gagal kirim OTP hapus akun ke WA {phone}: {e_wa}")
 
-            is_sent = isinstance(meta_res, dict) and (meta_res.get('status') not in ('error', 'logged_offline', 'rate_limited')) and ('messages' in meta_res or meta_res.get('status') == 'success')
+            is_sent = isinstance(wa_send_result, dict) and (wa_send_result.get('status') not in ('error', 'logged_offline', 'rate_limited')) and ('messages' in wa_send_result or wa_send_result.get('status') == 'success')
             if is_sent:
                 log_chat_message(phone, 'bot', wa_msg, name=nama)
             masked = _mask_phone(phone)
@@ -4157,11 +4157,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             # (tak bisa dipastikan) diberi pesan lunak agar tidak menakuti user.
             if is_sent:
                 msg = f"OTP telah dikirim ke {masked}."
-            elif meta_res is None:
+            elif wa_send_result is None:
                 msg = 'Gagal mengirim kode OTP ke WhatsApp. Coba lagi atau gunakan opsi "Kirim ke Email".'
-            elif isinstance(meta_res, dict) and meta_res.get('status') in ('error', 'logged_offline', 'rate_limited'):
-                if meta_res.get('message'):
-                    msg = 'Gagal mengirim kode OTP ke WhatsApp: ' + str(meta_res.get('message')) + ' Coba lagi atau gunakan opsi "Kirim ke Email".'
+            elif isinstance(wa_send_result, dict) and wa_send_result.get('status') in ('error', 'logged_offline', 'rate_limited'):
+                if wa_send_result.get('message'):
+                    msg = 'Gagal mengirim kode OTP ke WhatsApp: ' + str(wa_send_result.get('message')) + ' Coba lagi atau gunakan opsi "Kirim ke Email".'
                 else:
                     msg = 'Gagal mengirim kode OTP ke WhatsApp. Coba lagi atau gunakan opsi "Kirim ke Email".'
             else:
