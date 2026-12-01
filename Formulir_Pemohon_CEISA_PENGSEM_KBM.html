@@ -3593,9 +3593,9 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 #viewFormulir #page-1 .split-screen-grid{gap:12px;align-items:stretch!important}
 #viewFormulir #page-1 .split-screen-grid>div:first-child{display:flex!important;flex-direction:column;height:100%;min-width:0}
 #viewFormulir #page-1 .form-primary-identity-docs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;align-items:stretch!important;flex:1;height:100%}
-#viewFormulir #page-1 .form-primary-identity-docs .scanner-card{margin-bottom:0!important;height:100%!important;min-height:352px;padding:12px 14px 12px!important;border:1.5px solid #E2E8F0!important;border-left:3px solid #005FAC!important;border-radius:10px!important;display:flex!important;flex-direction:column!important;box-sizing:border-box}
+#viewFormulir #page-1 .form-primary-identity-docs .scanner-card{margin-bottom:0!important;height:100%!important;min-height:352px;padding:12px 14px 12px!important;border:1.5px solid #E2E8F0!important;border-radius:10px!important;display:flex!important;flex-direction:column!important;box-sizing:border-box}
 #viewFormulir #page-1 .form-primary-identity-docs .preview-box{flex:0 0 auto!important;width:100%;height:auto!important;aspect-ratio:1.585/1!important;min-height:0!important;max-height:none!important;margin:0!important;border-radius:8px}
-#viewFormulir #page-1 .form-primary-identity-docs .preview-box:has(img[src]:not([src=""]):not([style*="display:none"]):not([style*="display: none"])){background:#FFFFFF!important;border:1.5px dashed #3B82F6!important;padding:2px}
+#viewFormulir #page-1 .form-primary-identity-docs .preview-box:has(img[src]:not([src=""]):not([style*="display:none"]):not([style*="display: none"])){background:#FFFFFF!important;border:1.5px dashed #CBD5E1!important;padding:2px}
 #viewFormulir #page-1 #snippetKtp,
 #viewFormulir #page-1 #snippetNpwp{
  display:flex!important;
@@ -13784,6 +13784,33 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 const sNpAlamat = (document.getElementById('pemohon_alamat_npwp')?.value || (docOcrStore.npwp && docOcrStore.npwp.alamat) || '').trim();
                 if (sNpwp || sNpNama || sNpAlamat) {
                     snipNpwpEl.innerText = [`NPWP: ${sNpwp || '-'}`, sNpNama || '', sNpAlamat || ''].filter(Boolean).join(' | ');
+                }
+            }
+
+            // Ringkasan BPKB/STNK harus tetap berasal dari hasil OCR saat draft
+            // dipulihkan, bukan pesan generik dari setDocCardState().
+            const summaryBlocked = text => /Memindai|TIDAK SESUAI|belum terbaca|OCR gagal/i.test(text || '');
+            const bpkbSummaryEl = document.getElementById('snippetOwnership');
+            const bpkbSummary = docOcrStore.bpkb || {};
+            if (bpkbSummaryEl && Object.keys(bpkbSummary).length && !summaryBlocked(bpkbSummaryEl.innerText)) {
+                const bpkbNo = bpkbSummary.no_bpkb || bpkbSummary.nobpkb || '';
+                const bpkbOwner = bpkbSummary.nama_pemilik || bpkbSummary.nama || '';
+                const bpkbPlate = bpkbSummary.no_polisi || bpkbSummary.nopol || '';
+                if (bpkbNo || bpkbOwner || bpkbPlate) {
+                    bpkbSummaryEl.innerText = [`No. BPKB: ${bpkbNo || '-'}`, `Pemilik: ${bpkbOwner || '-'}`, `Nopol: ${bpkbPlate || '-'}`].join(' | ');
+                }
+            }
+            const stnkSummaryEl = document.getElementById('snippetStnk');
+            const stnk1Summary = docOcrStore.stnk1 || {};
+            const stnk2Summary = docOcrStore.stnk2 || {};
+            const firstValue = (key, ...sources) => sources.map(source => source && source[key]).find(value => String(value || '').trim()) || '';
+            if (stnkSummaryEl && (Object.keys(stnk1Summary).length || Object.keys(stnk2Summary).length) && !summaryBlocked(stnkSummaryEl.innerText)) {
+                const stnkPlate = firstValue('no_polisi', stnk1Summary, stnk2Summary);
+                const stnkOwner = firstValue('nama_pemilik', stnk1Summary, stnk2Summary);
+                const stnkBrand = firstValue('merk', stnk1Summary, stnk2Summary) || firstValue('merek', stnk1Summary, stnk2Summary);
+                const stnkType = firstValue('type', stnk1Summary, stnk2Summary) || firstValue('tipe', stnk1Summary, stnk2Summary);
+                if (stnkPlate || stnkOwner || stnkBrand || stnkType) {
+                    stnkSummaryEl.innerText = [`Nopol: ${stnkPlate || '-'}`, `Pemilik: ${stnkOwner || '-'}`, [stnkBrand, stnkType].filter(Boolean).join(' ') || '-'].join(' | ');
                 }
             }
 
