@@ -1252,6 +1252,58 @@ def auto_warp_document_opencv(image_bytes, target=''):
         img_area = float(sw * sh)
         card_contour_pts = None
 
+        # SIM Indonesia umumnya memiliki strip merah yang jauh lebih tegas daripada
+        # tepi plastik pelindungnya. Gunakan strip ini sebagai jangkar empat sudut,
+        # lalu proyeksikan tinggi kartu standar 1.585:1 agar latar meja/plastik ikut
+        # terbuang dan kartu yang miring menjadi lurus.
+        if target == 'sim':
+            hsv = cv2.cvtColor(resized, cv2.COLOR_BGR2HSV)
+            red_mask = cv2.inRange(hsv, np.array([0, 80, 60], dtype=np.uint8), np.array([18, 255, 255], dtype=np.uint8))
+            red_mask |= cv2.inRange(hsv, np.array([165, 80, 60], dtype=np.uint8), np.array([180, 255, 255], dtype=np.uint8))
+            red_mask = cv2.morphologyEx(red_mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (9, 9)))
+            red_contours, _ = cv2.findContours(red_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            red_candidates = []
+            for rc in red_contours or []:
+                area = cv2.contourArea(rc)
+                if area < img_area * 0.008:
+                    continue
+                rw, rh = cv2.minAreaRect(rc)[1]
+                if min(rw, rh) <= 0:
+                    continue
+                ratio = max(rw, rh) / min(rw, rh)
+                if ratio >= 3.0:
+                    red_candidates.append((area, rc))
+            if red_candidates:
+                _, red_contour = max(red_candidates, key=lambda item: item[0])
+                rr = cv2.boxPoints(cv2.minAreaRect(red_contour)).astype('float32')
+                rr = _order_points_4(rr)
+                r_tl, r_tr, r_br, r_bl = rr
+                band_h = (np.linalg.norm(r_bl - r_tl) + np.linalg.norm(r_br - r_tr)) / 2.0
+                card_w = (np.linalg.norm(r_tr - r_tl) + np.linalg.norm(r_br - r_bl)) / 2.0
+                if band_h >= 8 and card_w >= 120:
+                    card_h = card_w / 1.585
+                    extend = card_h / band_h
+                    q = np.array([
+                        r_tl,
+                        r_tr,
+                        r_tr + (r_br - r_tr) * extend,
+                        r_tl + (r_bl - r_tl) * extend
+                    ], dtype='float32')
+                    q[:, 0] = np.clip(q[:, 0], 0, sw - 1)
+                    q[:, 1] = np.clip(q[:, 1], 0, sh - 1)
+                    q_orig = q / scale
+                    (tl, tr, br, bl) = _order_points_4(q_orig)
+                    max_width = max(int(np.linalg.norm(br - bl)), int(np.linalg.norm(tr - tl)))
+                    max_height = max(80, int(round(max_width / 1.585)))
+                    dst = np.array([[0, 0], [max_width - 1, 0], [max_width - 1, max_height - 1], [0, max_height - 1]], dtype='float32')
+                    M = cv2.getPerspectiveTransform(np.array([tl, tr, br, bl], dtype='float32'), dst)
+                    warped = cv2.warpPerspective(img, M, (max_width, max_height), flags=cv2.INTER_LANCZOS4)
+                    ok, enc = cv2.imencode('.jpg', warped, [int(cv2.IMWRITE_JPEG_QUALITY), 92])
+                    if ok:
+                        result = enc.tobytes()
+                        print(f"[+] Auto-Warp SIM strip merah: {orig_w}x{orig_h} -> {max_width}x{max_height}")
+                        return result, 'data:image/jpeg;base64,' + base64.b64encode(result).decode('ascii')
+
         # Kartu asli yang difoto normal SELALU punya margin latar di sekelilingnya — kalau
         # bounding box kontur menyentuh/nyaris menyentuh 2 atau lebih tepi frame, itu HAMPIR
         # PASTI bukan kartu, melainkan latar bercak terang (karpet/meja) yang ikut ter-threshold
