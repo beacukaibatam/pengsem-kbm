@@ -3528,6 +3528,21 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
  #viewFormulir #page-1 .form-primary-identity-docs .scanner-card{min-height:0}
  #viewFormulir #page-1 .form-primary-identity-docs .preview-box{min-height:110px}
 }
+/* Keep document subtitles on the same header row as KTP/NPWP. */
+#viewFormulir #page-1 .form-primary-identity-docs .scanner-card{position:relative}
+#viewFormulir #page-1 #accWrapKtp>div:nth-child(2),
+#viewFormulir #page-1 #accWrapNpwp>div:nth-child(2){position:absolute;top:14px;right:48px;margin:0!important;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+/* Use the available vertical space for the two address fields. */
+#viewFormulir #page-1 #groupPemohonAlamat,
+#viewFormulir #page-1 #groupAlamatNpwp{display:flex;flex-direction:column;min-height:120px}
+#viewFormulir #page-1 #groupPemohonAlamat textarea,
+#viewFormulir #page-1 #groupAlamatNpwp textarea{flex:1;min-height:104px;height:100%;box-sizing:border-box}
+@media(max-width:900px){
+ #viewFormulir #page-1 #groupPemohonAlamat,
+ #viewFormulir #page-1 #groupAlamatNpwp{min-height:78px}
+ #viewFormulir #page-1 #groupPemohonAlamat textarea,
+ #viewFormulir #page-1 #groupAlamatNpwp textarea{min-height:64px}
+}
 </style></head>
 <body class="landing-page">
 
