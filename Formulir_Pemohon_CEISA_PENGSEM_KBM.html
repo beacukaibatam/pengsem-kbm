@@ -12219,10 +12219,25 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             thn = yrMatch ? yrMatch[1] : '';
             res.tahun = thn;
 
-            for (let color of ['HITAM METALIK', 'PUTIH MUTIARA', 'SILVER METALIK', 'ABU-ABU METALIK', 'MERAH METALIK', 'HITAM', 'PUTIH', 'SILVER', 'ABU-ABU', 'MERAH', 'BIRU']) {
-                if (upper.includes(color)) {
-                    wrn = color;
-                    break;
+            const colors = ['HITAM METALIK', 'PUTIH MUTIARA', 'SILVER METALIK', 'ABU-ABU METALIK', 'MERAH METALIK', 'HITAM', 'PUTIH', 'SILVER', 'ABU-ABU', 'MERAH', 'BIRU'];
+            // Abaikan warna TNKB (plat); ambil warna badan kendaraan dari
+            // baris WARNA/WARNA KENDARAAN.
+            const vehicleColorLines = upper.split(/\n+/).filter(line => /\bWARNA\b/.test(line) && !/TNKB/.test(line));
+            for (const line of vehicleColorLines) {
+                for (const color of colors) {
+                    if (new RegExp(`\\b${color.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}\\b`).test(line)) {
+                        wrn = color;
+                        break;
+                    }
+                }
+                if (wrn) break;
+            }
+            if (!wrn) {
+                for (const color of colors) {
+                    if (upper.includes(color) && !new RegExp(`WARNA\\s+TNKB[^\\n]*\\b${color}\\b`).test(upper)) {
+                        wrn = color;
+                        break;
+                    }
                 }
             }
             res.warna = wrn;
@@ -12556,10 +12571,20 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             thn = yrMatch ? yrMatch[1] : '';
             res.tahun = thn;
 
-            for (let color of ['HITAM METALIK', 'PUTIH MUTIARA', 'SILVER METALIK', 'ABU-ABU METALIK', 'MERAH METALIK', 'HITAM', 'PUTIH', 'SILVER', 'ABU-ABU', 'MERAH', 'BIRU']) {
-                if (upper.includes(color)) {
-                    wrn = color;
-                    break;
+            const colorsStnk = ['HITAM METALIK', 'PUTIH MUTIARA', 'SILVER METALIK', 'ABU-ABU METALIK', 'MERAH METALIK', 'HITAM', 'PUTIH', 'SILVER', 'ABU-ABU', 'MERAH', 'BIRU'];
+            const vehicleColorLinesStnk = upper.split(/\n+/).filter(line => /\bWARNA\b/.test(line) && !/TNKB/.test(line));
+            for (const line of vehicleColorLinesStnk) {
+                for (const color of colorsStnk) {
+                    if (line.includes(color)) { wrn = color; break; }
+                }
+                if (wrn) break;
+            }
+            if (!wrn) {
+                for (const color of colorsStnk) {
+                    if (upper.includes(color) && !new RegExp(`WARNA\\s+TNKB[^\\n]*\\b${color}\\b`).test(upper)) {
+                        wrn = color;
+                        break;
+                    }
                 }
             }
             res.warna = wrn;

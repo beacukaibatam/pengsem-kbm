@@ -726,10 +726,21 @@ def parse_stnk_image(img_cv, target='stnk_1'):
 
     wrn = ""
     colors = ["HITAM METALIK", "PUTIH MUTIARA", "SILVER METALIK", "ABU-ABU METALIK", "MERAH METALIK", "HITAM", "PUTIH", "SILVER", "ABU-ABU", "MERAH", "BIRU", "HIJAU", "COKLAT"]
-    for c in colors:
-        if c in upper:
-            wrn = c
+    # Jangan mengambil HITAM dari kolom WARNA TNKB. Prioritaskan nilai pada
+    # baris WARNA kendaraan/warna badan (mis. WARNA: PUTIH).
+    vehicle_color_lines = [line for line in upper.splitlines() if re.search(r'\bWARNA\b', line) and 'TNKB' not in line]
+    for line in vehicle_color_lines:
+        for c in colors:
+            if re.search(rf'\b{re.escape(c)}\b', line):
+                wrn = c
+                break
+        if wrn:
             break
+    if not wrn:
+        for c in colors:
+            if c in upper and not re.search(rf'WARNA\s+TNKB[^\n]*\b{re.escape(c)}\b', upper):
+                wrn = c
+                break
     res["warna"] = wrn
     res["tahun_warna"] = f"{thn} / {wrn}" if (thn and wrn) else (thn or wrn)
 
