@@ -515,3 +515,4 @@
 | 2026-12-01 00:30 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Ringkas keterangan BPKB pemohon menjadi “Siapkan foto/hasil pindai BPKB asli.” | Menunggu uji sintaks, zero-diff, dan rilis |
 | 2026-12-01 09:20 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Ringkas label tombol panduan dokumen dari “Saya Sudah Siapkan Berkas, Lanjut ke Tahap 1” menjadi “Lanjut”. | Menunggu uji sintaks, zero-diff, dan rilis |
 | 2026-12-01 09:30 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Hapus keterangan “(3 Halaman)” dan “3 halaman BPKB asli berwarna” dari panduan dokumen serta ringkas judul Tahap 2. | Menunggu uji sintaks, zero-diff, dan rilis |
+| 2026-12-01 09:40 | Codex | index.html, Formulir_Pemohon_CEISA_PENGSEM_KBM.html, AGENTS_SYNC.md | Ubah judul “Panduan Dokumen yang Harus Disiapkan” menjadi “DOKUMEN PERSYARATAN”. | Menunggu uji sintaks, zero-diff, dan rilis |
