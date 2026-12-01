@@ -17171,10 +17171,12 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             // Reset classes
             titleEl.className = 'notif-popup-title';
             okBtn.className = 'btn-notif-primary';
+            iconEl.style.display = 'flex';
+            iconEl.innerHTML = '';
 
             if (type === 'success' || (typeof message === 'string' && message.startsWith('✓'))) {
                 titleEl.textContent = 'Berhasil';
-                iconEl.innerHTML = '<div style="width:36px; height:36px; border-radius:50%; background:#ECFDF5; border:1.5px solid #10B981; display:flex; align-items:center; justify-content:center; color:#059669;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>';
+                iconEl.style.display = 'none';
             } else if (type === 'error' || (typeof message === 'string' && (message.startsWith('⛔') || message.toLowerCase().includes('gagal') || message.toLowerCase().includes('ditolak')))) {
                 titleEl.textContent = 'Perhatian / Ditolak';
                 titleEl.classList.add('is-danger');
