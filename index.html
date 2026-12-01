@@ -452,13 +452,20 @@
         }
         /* Status dokumen dibuat ringkas sebagai ikon; keterangan tetap tersedia via tooltip. */
         .upload-status-icon { width:24px; height:24px; min-width:24px; padding:0!important; border-radius:50%!important; justify-content:center; font-size:0!important; line-height:1; }
+        .upload-status-icon > svg { width:15px; height:15px; }
         .upload-status-icon::after { content:'✓'; font-size:14px; font-weight:900; }
         .upload-status-icon:has(svg)::after { content:none; }
-        .acc-save-status.upload-status-icon { display:inline-flex; width:18px; height:18px; min-width:18px; background:#DCFCE7; border:1px solid #86EFAC; }
+        .upload-status-icon.status-icon-saved::after,
+        .upload-status-icon.status-icon-read::after,
+        .upload-status-icon.status-icon-complete::after { content:''; width:15px; height:15px; background-position:center; background-repeat:no-repeat; background-size:contain; }
+        .upload-status-icon.status-icon-saved::after { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315803D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3h11l3 3v15H5z'/%3E%3Cpath d='M8 3v6h8V3M8 21v-7h8v7'/%3E%3C/svg%3E"); }
+        .upload-status-icon.status-icon-read::after { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23166534' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3Cpath d='m16 4 2 2 4-4'/%3E%3C/svg%3E"); }
+        .upload-status-icon.status-icon-complete::after { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315803D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 2.5 2.5L16 9'/%3E%3C/svg%3E"); }
+        .acc-save-status.upload-status-icon { display:inline-flex; width:24px; height:24px; min-width:24px; background:#DCFCE7; border:1px solid #86EFAC; }
         .acc-save-status.upload-status-icon:empty { display:none; }
         .acc-save-status.upload-status-icon::after { font-size:12px; color:#15803D; }
         .acc-badge-lengkap { font-size:0!important; width:24px; height:24px; min-width:24px; padding:0!important; justify-content:center; }
-        .acc-badge-lengkap::before { content:'✓'; font-size:14px; }
+        .acc-badge-lengkap.upload-status-icon::before { content:none; }
         .acc-lock-hint {
             display: block;
             background: #FFFBEB;
@@ -4789,14 +4796,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                 <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
                                     <span id="badgeKtpAi" style="display:none; background:#DCFCE7; color:#15803D; border:1px solid #86EFAC; font-size:0.64rem; font-weight:800; padding:1px 6px; border-radius:4px;">✓ Terbaca Vision AI</span>
                                     <span id="badgeKtpCrop" style="display:none; background:#E0F2FE; color:#0369A1; border:1px solid #BAE6FD; font-size:0.64rem; font-weight:800; padding:1px 6px; border-radius:4px;">✂ Auto-Cropped Vision AI</span>
-                                    <span id="accSaveStatusKtp" class="acc-save-status upload-status-icon" title="Tersimpan" aria-label="Tersimpan"></span>
+                                    <span id="accSaveStatusKtp" class="acc-save-status upload-status-icon status-icon-saved" title="Tersimpan" aria-label="Tersimpan"></span>
                                     <span id="badgeKtpStatus" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan KTP" aria-label="Status pembacaan KTP">
                                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                                         Menunggu Unggah
                                     </span>
-                                    <button type="button" class="btn-doc-guide" onclick="openDocGuideModal('ktp')" title="Panduan Unggah KTP" style="background:none; border:none; cursor:pointer; color:#64748B; padding:2px;">
-                                        <svg class="flat-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                                    </button>
                                 </div>
                             </div>
                             <div style="font-size:0.70rem; color:#64748B; margin-bottom:6px;" id="labelKtpSubtitle">
@@ -4836,14 +4840,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                 <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
                                     <span id="badgeNpwpAi" style="display:none; background:#DCFCE7; color:#15803D; border:1px solid #86EFAC; font-size:0.64rem; font-weight:800; padding:1px 6px; border-radius:4px;">✓ Terbaca Vision AI</span>
                                     <span id="badgeNpwpCrop" style="display:none; background:#E0F2FE; color:#0369A1; border:1px solid #BAE6FD; font-size:0.64rem; font-weight:800; padding:1px 6px; border-radius:4px;">✂ Auto-Cropped Vision AI</span>
-                                    <span id="accSaveStatusNpwp" class="acc-save-status upload-status-icon" title="Tersimpan" aria-label="Tersimpan"></span>
+                                    <span id="accSaveStatusNpwp" class="acc-save-status upload-status-icon status-icon-saved" title="Tersimpan" aria-label="Tersimpan"></span>
                                     <span id="badgeNpwpStatus" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan NPWP" aria-label="Status pembacaan NPWP">
                                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                                         Menunggu Unggah
                                     </span>
-                                    <button type="button" class="btn-doc-guide" onclick="openDocGuideModal('npwp')" title="Panduan Unggah NPWP" style="background:none; border:none; cursor:pointer; color:#64748B; padding:2px;">
-                                        <svg class="flat-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                                    </button>
                                 </div>
                             </div>
                             <div style="font-size:0.70rem; color:#64748B; margin-bottom:6px;" id="labelNpwpSubtitle">
@@ -5011,14 +5012,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                 <span id="labelOwnershipCardTitle">HALAMAN IDENTITAS PEMILIK, HALAMAN IDENTITAS KENDARAAN, &amp; FOTO DOKUMEN PERSYARATAN REGISTRASI PERTAMA</span>
                             </div>
                             <div style="display:flex; align-items:center; gap:6px;">
-                                <span id="accSaveStatusBpkb" class="acc-save-status upload-status-icon" title="Tersimpan" aria-label="Tersimpan"></span>
+                                <span id="accSaveStatusBpkb" class="acc-save-status upload-status-icon status-icon-saved" title="Tersimpan" aria-label="Tersimpan"></span>
                                 <span id="badgeOwnershipStatus" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan BPKB" aria-label="Status pembacaan BPKB">
                                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                                     Menunggu Unggah
                                 </span>
-                                <button type="button" class="btn-doc-guide" onclick="openDocGuideModal('bpkb')" title="Panduan Unggah BPKB" style="background:none; border:none; cursor:pointer; color:#64748B; padding:2px;">
-                                    <svg class="flat-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                                </button>
                             </div>
                         </div>
 
@@ -5337,14 +5335,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                 Foto / Hasil Pindai STNK (2 lembar: STNK dan TBPKP)
                             </div>
                             <div style="display:flex; align-items:center; gap:6px;">
-                                <span id="accSaveStatusStnk" class="acc-save-status upload-status-icon" title="Tersimpan" aria-label="Tersimpan"></span>
+                                <span id="accSaveStatusStnk" class="acc-save-status upload-status-icon status-icon-saved" title="Tersimpan" aria-label="Tersimpan"></span>
                                 <span id="badgeStnkStatus" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan STNK" aria-label="Status pembacaan STNK">
                                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                                     Menunggu Unggah
                                 </span>
-                                <button type="button" class="btn-doc-guide" onclick="openDocGuideModal('stnk')" title="Panduan Unggah STNK" style="background:none; border:none; cursor:pointer; color:#64748B; padding:2px;">
-                                    <svg class="flat-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                                </button>
                             </div>
                         </div>
 
@@ -8863,7 +8858,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                             // Update semua badge status
                             const setBadge = (id, txt) => {
                                 const b = document.getElementById(id);
-                                if (b) { b.innerText = txt; b.style.background = '#DCFCE7'; b.style.color = '#166534'; }
+                                if (b) { setUploadStatusIcon(b, 'read', txt); b.style.background = '#DCFCE7'; b.style.color = '#166534'; }
                             };
                             setBadge('badgeKtpStatus', 'Terbaca (Hal. 1)');
                             setBadge('badgeNpwpStatus', numPages >= 2 ? 'Terbaca (Hal. 2)' : 'Terbaca Otomatis');
@@ -8917,11 +8912,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     const dataUrl = e.target.result;
                     runRealOCR(t, dataUrl);
                     const badge = document.getElementById('badge' + t.charAt(0).toUpperCase() + t.slice(1) + 'Status');
-                    if (badge) {
-                        badge.innerText = 'Terbaca Otomatis';
-                        badge.style.background = '#DCFCE7';
-                        badge.style.color = '#166534';
-                    }
+                    if (badge) { setUploadStatusIcon(badge, 'read', 'Terbaca Otomatis'); badge.style.background = '#DCFCE7'; badge.style.color = '#166534'; }
                 };
                 reader.readAsDataURL(docFile);
             }
@@ -10322,8 +10313,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     controls.className = 'acc-item-controls';
                     controls.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-left:6px;flex-shrink:0;';
                     controls.innerHTML = key === 'bpkb'
-                        ? '<span class="acc-badge-lengkap">✓ Lengkap</span>'
-                        : '<span class="acc-badge-lengkap">✓ Lengkap</span>' +
+                        ? '<span class="acc-badge-lengkap upload-status-icon status-icon-complete" title="Lengkap" aria-label="Lengkap"></span>'
+                        : '<span class="acc-badge-lengkap upload-status-icon status-icon-complete" title="Lengkap" aria-label="Lengkap"></span>' +
                           '<button type="button" class="acc-btn-ubah">Ubah</button>' +
                           '<span class="acc-item-chevron"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="9 18 15 12 9 6"></polyline></svg></span>';
                     header.appendChild(controls);
@@ -10561,6 +10552,17 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             }
         }
 
+        function setUploadStatusIcon(el, kind, label) {
+            if (!el) return;
+            el.classList.remove('status-icon-saved', 'status-icon-read', 'status-icon-complete');
+            el.classList.add('upload-status-icon', 'status-icon-' + kind);
+            el.innerHTML = '';
+            if (label) {
+                el.title = label;
+                el.setAttribute('aria-label', label);
+            }
+        }
+
         function _markAutosaved() {
             const hasData = {
                 Ktp: !!((docOcrStore.ktp && Object.keys(docOcrStore.ktp).length) || uploadedKtpDataUrl),
@@ -10570,7 +10572,10 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             };
             Object.keys(hasData).forEach(name => {
                 const el = document.getElementById('accSaveStatus' + name);
-                if (el) el.innerText = hasData[name] ? '✓ Tersimpan' : '';
+                if (el) {
+                    if (hasData[name]) setUploadStatusIcon(el, 'saved', 'Tersimpan');
+                    else { el.innerHTML = ''; el.classList.remove('status-icon-saved'); }
+                }
             });
         }
 
