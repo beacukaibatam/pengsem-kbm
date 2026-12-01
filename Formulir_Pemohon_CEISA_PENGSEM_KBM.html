@@ -10436,6 +10436,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             }
         }
 
+        function _clearLocalDraft() {
+            const key = _draftLocalStorageKey();
+            if (!key) return;
+            try { localStorage.removeItem(key); } catch (e) {}
+        }
         function _mergeDraftFallback(serverDraft, localDraft) {
             const server = (serverDraft && typeof serverDraft === 'object') ? serverDraft : {};
             const local = (localDraft && typeof localDraft === 'object') ? localDraft : {};
@@ -13500,6 +13505,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 body: JSON.stringify(payload)
             }).then(res => res.json()).then(async data => {
                 showAppAlert('✓ BERKAS PERMOHONAN BERHASIL DIKIRIM!\n\nDokumen formulir kepabeanan Anda (bermeterai asli) telah dikunci untuk verifikasi petugas Bea Cukai Batam. Halaman dialihkan ke pelacakan status permohonan.', 'success', async () => {
+                    _clearLocalDraft();
                     closePdfModal();
                     await checkPemohonSubmissionState(user);
                 });
