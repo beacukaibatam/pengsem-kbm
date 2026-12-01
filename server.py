@@ -1007,6 +1007,7 @@ _VALID_DOC_TYPES_BY_TARGET = {
     'stnk_2': {'STNK'},
     'ownership': {'BPKB', 'SURAT_LEASING'},
     'bpkb': {'BPKB', 'SURAT_LEASING'},
+    'sim': {'SIM'},
 }
 
 def detect_document_pattern(raw_text):
@@ -1111,11 +1112,25 @@ def detect_document_pattern(raw_text):
     if re.search(r'\b[1-9][0-9]{15}\b', text_upper) and any(w in text_upper for w in ['PROVINSI', 'KOTA', 'KABUPATEN', 'AGAMA', 'DARAH', 'PERKAWINAN']):
         ktp_score += 60
 
+    # 5. Skor SIM (Surat Izin Mengemudi)
+    sim_score = 0
+    sim_keywords = [
+        ('SURAT IZIN MENGEMUDI', 140),
+        ('DRIVING LICENSE', 120),
+        ('SIM', 70),
+        ('KEPOLISIAN NEGARA REPUBLIK INDONESIA', 35),
+        ('GOLONGAN', 30),
+    ]
+    for kw, pts in sim_keywords:
+        if kw in text_upper:
+            sim_score += pts
+
     scores = {
         'STNK': stnk_score,
         'BPKB': bpkb_score,
         'NPWP': npwp_score,
-        'KTP': ktp_score
+        'KTP': ktp_score,
+        'SIM': sim_score
     }
     best_doc, best_score = max(scores.items(), key=lambda x: x[1])
     if best_score >= 45:
@@ -1382,6 +1397,9 @@ def extract_with_vision_ai(image_bytes, target=''):
                 "nama (NAMA LENGKAP wajib pajak), alamat (alamat lengkap yang benar-benar terlihat pada kartu NPWP). "
                 "Jangan menebak atau mengoreksi digit/huruf/alamat yang tidak terbaca. Hanya JSON murni."
             ),
+            'sim': (
+                "Ini adalah kartu Surat Izin Mengemudi (SIM) Indonesia. Jangan menebak data dan tidak perlu mengekstrak field tertentu; cukup kembalikan JSON murni dengan kunci jenis_dokumen_terdeteksi bernilai SIM serta rotation_degrees bila perlu."
+            ),
             'kkkeluarga': (
                 "Baca Kartu Keluarga Indonesia ini. Ekstrak daftar anggota keluarga yang benar-benar terlihat "
                 "ke JSON murni dengan kunci anggota, berupa array objek {nama, nik}. Jangan menebak atau "
@@ -1462,7 +1480,7 @@ def extract_with_vision_ai(image_bytes, target=''):
                 "TUGAS 1A (WAJIB dijawab lebih dulu, JANGAN dilewati): amati gambar ini dan tentukan jenis "
                 "dokumen yang BENAR-BENAR terlihat — independen dari jenis dokumen yang diminta untuk "
                 "diekstrak di TUGAS 2 di bawah. Isi kunci JSON jenis_dokumen_terdeteksi dengan SATU nilai "
-                "ini yang paling sesuai: \"KTP\", \"NPWP\", \"STNK\", \"BPKB\", \"SURAT_LEASING\", \"LAINNYA\". "
+                "ini yang paling sesuai: \"KTP\", \"NPWP\", \"STNK\", \"BPKB\", \"SURAT_LEASING\", \"SIM\", \"LAINNYA\". "
                 "Contoh: kalau gambar yang diberikan ternyata adalah STNK padahal TUGAS 2 memintamu "
                 "mengekstrak data KTP, tetap isi jenis_dokumen_terdeteksi dengan \"STNK\" (jujur sesuai "
                 "gambar), JANGAN dipaksakan menjadi \"KTP\".\n\n"
