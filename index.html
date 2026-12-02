@@ -5176,14 +5176,10 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; min-height:24px;">
                             <div style="font-weight:800; font-size:0.86rem; color:#0F172A; display:flex; align-items:center; gap:6px;">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><line x1="15" y1="8" x2="17" y2="8"></line><line x1="15" y1="12" x2="17" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
-                                <span id="labelOwnershipCardTitle">HALAMAN IDENTITAS PEMILIK, IDENTITAS KENDARAAN, &amp; DOKUMEN PERSYARATAN REGISTRASI PERTAMA</span>
+                                <span id="labelOwnershipCardTitle">BPKB</span>
                             </div>
                             <div style="display:flex; align-items:center; gap:6px;">
                                 <span id="accSaveStatusBpkb" class="acc-save-status upload-status-icon status-icon-saved" title="Tersimpan" aria-label="Tersimpan"></span>
-                                <span id="badgeOwnershipStatus" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan BPKB" aria-label="Status pembacaan BPKB">
-                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                                    Menunggu Unggah
-                                </span>
                             </div>
                         </div>
 
@@ -5195,8 +5191,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         <!-- 3 Slot BPKB Klik Langsung -->
                         <div id="bpkbThreeSlotsWrap" style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-bottom:6px;">
                             <!-- Hal 1 -->
-                            <div style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:10px; box-sizing:border-box;">
-                                <div style="font-weight:800; font-size:0.74rem; color:#0F172A;">Halaman Identitas Pemilik</div>
+                            <div class="scanner-card bpkb-page-card" style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:10px; box-sizing:border-box; margin-bottom:0; text-align:left;">
+                                <div style="font-weight:800; font-size:0.70rem; color:#0F172A; min-height:34px; display:flex; align-items:flex-start;">Halaman Identitas Pemilik <span id="badgeOwnershipStatus" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan halaman identitas pemilik" aria-label="Status pembacaan halaman identitas pemilik" style="margin-left:auto;">Menunggu Unggah</span></div>
                                 <div class="preview-box" id="previewOwnershipBox" onclick="pickFile('ownership')" title="Klik kotak ini untuk unggah BPKB: Halaman Identitas Pemilik" style="aspect-ratio:1.58/1; border-radius:7px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
                                     <div class="laser-line" id="laserOwnership" style="display:none;">
                                         <div class="reticle-bracket rb-tl"></div><div class="reticle-bracket rb-tr"></div>
@@ -5210,10 +5206,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                     <img decoding="async" id="imgOwnershipPreview" src="" alt="BPKB Halaman Identitas Pemilik" style="display:none; border-radius:5px;">
                                     <span class="click-upload-hint" id="hintOwnershipBox" style="display:none; font-size:0.58rem; padding:1px 5px;">Ganti</span>
                                 </div>
+                                <div id="snippetBpkbPemilik" class="ocr-snippet-box">Menunggu halaman identitas pemilik...</div>
                             </div>
                             <!-- Hal 2 -->
-                            <div style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:10px; box-sizing:border-box;">
-                                <div style="font-weight:800; font-size:0.74rem; color:#0F172A;">Halaman Identitas Kendaraan</div>
+                            <div class="scanner-card bpkb-page-card" style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:10px; box-sizing:border-box; margin-bottom:0; text-align:left;">
+                                <div style="font-weight:800; font-size:0.70rem; color:#0F172A; min-height:34px; display:flex; align-items:flex-start;">Halaman Identitas Kendaraan <span id="badgeOwnership2Status" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan halaman identitas kendaraan" aria-label="Status pembacaan halaman identitas kendaraan" style="margin-left:auto;">Menunggu Unggah</span></div>
                                 <div class="preview-box" id="previewOwnership2Box" onclick="document.getElementById('fileOwnership2Input').click()" title="Klik kotak ini untuk unggah BPKB: Halaman Identitas Kendaraan" style="aspect-ratio:1.58/1; border-radius:7px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
                                     <div id="phOwnership2" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#94A3B8; text-align:center; padding:4px;">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
@@ -5222,10 +5219,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                     <img decoding="async" id="imgOwnership2Preview" src="" alt="BPKB Halaman Identitas Kendaraan" style="display:none; border-radius:5px;">
                                     <span class="click-upload-hint" id="hintOwnership2Box" style="display:none; font-size:0.58rem; padding:1px 5px;">Ganti</span>
                                 </div>
+                                <div id="snippetBpkbKendaraan" class="ocr-snippet-box">Menunggu halaman identitas kendaraan...</div>
                             </div>
                             <!-- Hal 3 -->
-                            <div style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:10px; box-sizing:border-box;">
-                                <div style="font-weight:800; font-size:0.74rem; color:#0F172A;">Dokumen Persyaratan Registrasi Pertama</div>
+                            <div class="scanner-card bpkb-page-card" style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:10px; box-sizing:border-box; margin-bottom:0; text-align:left;">
+                                <div style="font-weight:800; font-size:0.70rem; color:#0F172A; min-height:34px; display:flex; align-items:flex-start;">Halaman Dokumen Persyaratan Registrasi Pertama <span id="badgeOwnership3Status" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan dokumen registrasi pertama" aria-label="Status pembacaan dokumen registrasi pertama" style="margin-left:auto;">Menunggu Unggah</span></div>
                                 <div class="preview-box" id="previewOwnership3Box" onclick="document.getElementById('fileOwnership3Input').click()" title="Klik kotak ini untuk unggah BPKB: Halaman Dokumen Persyaratan Registrasi Pertama" style="aspect-ratio:1.58/1; border-radius:7px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
                                     <div id="phOwnership3" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#94A3B8; text-align:center; padding:4px;">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
@@ -5234,6 +5232,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                     <img decoding="async" id="imgOwnership3Preview" src="" alt="BPKB Halaman Dokumen Persyaratan Registrasi Pertama" style="display:none; border-radius:5px;">
                                     <span class="click-upload-hint" id="hintOwnership3Box" style="display:none; font-size:0.58rem; padding:1px 5px;">Ganti</span>
                                 </div>
+                                <div id="snippetBpkbDokumen" class="ocr-snippet-box">Menunggu dokumen registrasi pertama...</div>
                             </div>
                         </div>
 
@@ -5248,8 +5247,6 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                             <button type="button" id="btnAddLeasingPage" class="btn btn-secondary" style="width:100%; justify-content:center; border-radius:6px; padding:6px 8px; font-weight:700; font-size:0.70rem;" onclick="addLeasingExtraPage()">+ Tambah Foto Lembar Lain</button>
                         </div>
 
-                        <!-- Cuplikan Data Hasil OCR BPKB -->
-                        <div id="snippetOwnership" class="ocr-snippet-box">Menunggu berkas BPKB diunggah...</div>
                     </div>
 
                     <!-- Dokumen Tambahan - BPKB di Leasing/Bank (Khusus Opsi Leasing) -->
@@ -5412,8 +5409,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                             </div>
                         </div>
 
-                        <div class="form-grid" style="margin-bottom:10px;">
-                            <div class="form-group full">
+                        <div class="form-grid" id="bpkbFieldsGrid" style="margin-bottom:10px; grid-template-columns:repeat(2,minmax(0,1fr));">
+                            <div class="form-group">
                                 <label class="form-label" for="kbm_nobpkb">
                                     Nomor BPKB
                                     <span class="tag-auto" id="tagBpkbAuto" style="display:none;">Terisi Otomatis - Ketik Untuk Perbaiki</span>
@@ -5431,21 +5428,21 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                 </label>
                                 <input type="text" id="kbm_nopol" class="form-input mono" placeholder="Contoh: BP 1517 HH" oninput="syncValues()">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group full">
                                 <label class="form-label" for="kbm_merek">
                                     Merek &amp; Model
                                     <span class="tag-auto" id="tagMerekAuto" style="display:none;">Terisi Otomatis - Ketik Untuk Perbaiki</span>
                                 </label>
                                 <input type="text" id="kbm_merek" class="form-input" placeholder="Contoh: DAIHATSU AYLA 1.0 M MT" oninput="syncValues()">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group full">
                                 <label class="form-label" for="kbm_norangka">
                                     Nomor Rangka (VIN)
                                     <span class="tag-auto" id="tagRangkaAuto" style="display:none;">Terisi Otomatis - Ketik Untuk Perbaiki</span>
                                 </label>
                                 <input type="text" id="kbm_norangka" class="form-input mono" placeholder="17 digit nomor rangka" oninput="syncValues()">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group full">
                                 <label class="form-label" for="kbm_nomesin">
                                     Nomor Mesin
                                     <span class="tag-auto" id="tagMesinAuto" style="display:none;">Terisi Otomatis - Ketik Untuk Perbaiki</span>
@@ -9313,6 +9310,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                             setBadge('badgeKtpStatus', 'Terbaca (Hal. 1)');
                             setBadge('badgeNpwpStatus', numPages >= 2 ? 'Terbaca (Hal. 2)' : 'Terbaca Otomatis');
                             setBadge('badgeOwnershipStatus', numPages >= 3 ? 'Terbaca (Hal. 3)' : 'Terbaca Otomatis');
+                            setBadge('badgeOwnership2Status', numPages >= 4 ? 'Terbaca (Hal. 4)' : 'Terbaca Otomatis');
+                            setBadge('badgeOwnership3Status', numPages >= 5 ? 'Terbaca (Hal. 5)' : 'Terbaca Otomatis');
                             setBadge('badgeStnkStatus', numPages >= 4 ? 'Terbaca (Hal. 4)' : 'Terbaca Otomatis');
                         } catch (err) {
                             console.warn("Fullset OCR error:", err);
@@ -9950,13 +9949,17 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 ktp: 'badgeKtpStatus',
                 npwp: 'badgeNpwpStatus',
                 ownership: 'badgeOwnershipStatus',
+                ownership_2: 'badgeOwnership2Status',
+                ownership_3: 'badgeOwnership3Status',
                 stnk: 'badgeStnkStatus',
                 stnk_2: 'badgeStnk2Status'
             };
             const snippetMap = {
                 ktp: 'snippetKtp',
                 npwp: 'snippetNpwp',
-                ownership: 'snippetOwnership',
+                ownership: 'snippetBpkbPemilik',
+                ownership_2: 'snippetBpkbKendaraan',
+                ownership_3: 'snippetBpkbDokumen',
                 stnk: 'snippetStnk',
                 stnk_2: 'snippetStnk'
             };
@@ -10243,12 +10246,14 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             });
 
             // 4. Reset badge status dokumen & cuplikan snippet
-            ['ktp', 'npwp', 'ownership', 'stnk', 'stnk_2'].forEach(t => {
+            ['ktp', 'npwp', 'ownership', 'ownership_2', 'ownership_3', 'stnk', 'stnk_2'].forEach(t => {
                 setDocCardState(t, 'initial');
             });
             const snipKtp = document.getElementById('snippetKtp'); if (snipKtp) snipKtp.innerText = 'Menunggu berkas KTP diunggah...';
             const snipNpwp = document.getElementById('snippetNpwp'); if (snipNpwp) snipNpwp.innerText = 'Menunggu berkas NPWP diunggah...';
-            const snipOwn = document.getElementById('snippetOwnership'); if (snipOwn) snipOwn.innerText = 'Menunggu berkas BPKB diunggah...';
+            const snipOwn1 = document.getElementById('snippetBpkbPemilik'); if (snipOwn1) snipOwn1.innerText = 'Menunggu halaman identitas pemilik...';
+            const snipOwn2 = document.getElementById('snippetBpkbKendaraan'); if (snipOwn2) snipOwn2.innerText = 'Menunggu halaman identitas kendaraan...';
+            const snipOwn3 = document.getElementById('snippetBpkbDokumen'); if (snipOwn3) snipOwn3.innerText = 'Menunggu dokumen registrasi pertama...';
             const snipStnk = document.getElementById('snippetStnk'); if (snipStnk) snipStnk.innerText = 'Menunggu berkas STNK Lembar 1 & 2 diunggah...';
 
             document.querySelectorAll('.acc-save-status').forEach(s => { s.innerText = ''; });
@@ -10399,7 +10404,9 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (hint) hint.style.display = 'none';
                 uploadedOwnershipDataUrl = null;
                 docOcrStore.bpkb = {};
-                setDocCardState('ownership', 'initial', 'Menunggu berkas BPKB diunggah...');
+                setDocCardState('ownership', 'initial', 'Menunggu halaman identitas pemilik...');
+                setDocCardState('ownership_2', 'initial', 'Menunggu halaman identitas kendaraan...');
+                setDocCardState('ownership_3', 'initial', 'Menunggu dokumen registrasi pertama...');
                 renderCrossValidationPanel();
             } else if (target === 'ownership_2') {
                 const img = document.getElementById('imgOwnership2Preview');
@@ -10407,12 +10414,14 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 const ph = document.getElementById('phOwnership2');
                 if (ph) ph.style.display = 'flex';
                 if (typeof ownershipExtraPages !== 'undefined') delete ownershipExtraPages['ownership_2'];
+                setDocCardState('ownership_2', 'initial', 'Menunggu halaman identitas kendaraan...');
             } else if (target === 'ownership_3') {
                 const img = document.getElementById('imgOwnership3Preview');
                 if (img) { img.src = ''; img.removeAttribute('src'); img.style.display = 'none'; }
                 const ph = document.getElementById('phOwnership3');
                 if (ph) ph.style.display = 'flex';
                 if (typeof ownershipExtraPages !== 'undefined') delete ownershipExtraPages['ownership_3'];
+                setDocCardState('ownership_3', 'initial', 'Menunggu dokumen registrasi pertama...');
             } else if (target.startsWith('ownership_leasing_') || target.startsWith('leasing_')) {
                 const idx = target.replace('ownership_leasing_', '').replace('leasing_', '');
                 const img = document.getElementById('imgLeasing' + idx + 'Preview');
@@ -11287,6 +11296,12 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if ((draft.ocr && draft.ocr.bpkb && Object.keys(draft.ocr.bpkb).length) || (draft.images && draft.images.imgOwnershipPreview)) {
                     targetsRestored.push('ownership');
                 }
+                if (draft.images && draft.images.imgOwnership2Preview) {
+                    targetsRestored.push('ownership_2');
+                }
+                if (draft.images && draft.images.imgOwnership3Preview) {
+                    targetsRestored.push('ownership_3');
+                }
                 if ((draft.ocr && draft.ocr.stnk1 && Object.keys(draft.ocr.stnk1).length) || (draft.images && draft.images.imgStnkPreview)) {
                     targetsRestored.push('stnk');
                 }
@@ -11296,7 +11311,9 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 const restoredMessages = {
                     ktp: 'Data KTP dipulihkan.',
                     npwp: 'Data NPWP dipulihkan.',
-                    ownership: 'Data BPKB dipulihkan.',
+                    ownership: 'Data halaman identitas pemilik dipulihkan.',
+                    ownership_2: 'Data halaman identitas kendaraan dipulihkan.',
+                    ownership_3: 'Data dokumen registrasi pertama dipulihkan.',
                     stnk: 'Data STNK Lembar 1 dipulihkan.',
                     stnk_2: 'Data STNK Lembar 2 (TBPKP) dipulihkan.'
                 };
@@ -11845,6 +11862,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
             } else if (target === 'ownership' || target === 'ownership_2' || target === 'ownership_3' || /^ownership_leasing_\d+$/.test(target)) {
                 const isOwnershipPrimary = (target === 'ownership');
+                const ownershipStateTarget = target === 'ownership_2' ? 'ownership_2' : (target === 'ownership_3' ? 'ownership_3' : 'ownership');
                 let box, img, ph, laser;
                 if (isOwnershipPrimary) {
                     uploadedOwnershipDataUrl = imgUrl;
@@ -11868,13 +11886,13 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (img) { img.style.display = 'block'; img.src = imgUrl; }
                 if (box) box.style.display = 'flex';
                 if (laser) laser.style.display = 'block';
-                setDocCardState('ownership', 'loading', isOwnershipPrimary ? 'Memindai halaman BPKB (No. BPKB, Pemilik, Kendaraan & Registrasi Pertama)...' : 'Memindai halaman tambahan BPKB/Leasing...');
+                setDocCardState(ownershipStateTarget, 'loading', isOwnershipPrimary ? 'Memindai halaman BPKB (No. BPKB, Pemilik, Kendaraan & Registrasi Pertama)...' : 'Memindai halaman tambahan BPKB/Leasing...');
 
                 try {
                     const ocrRes = await fetchOCR('ownership', ocrPayloadUrl);
                     if (ocrRes && ocrRes.document_mismatch) {
                         showDocumentMismatchAlert('ownership', ocrRes.detected_document_type);
-                        setDocCardState('ownership', 'manual', `⚠️ Dokumen TIDAK SESUAI — seharusnya BPKB atau Surat Leasing, terdeteksi sebagai ${ocrRes.detected_document_type || 'dokumen lain'}. Mohon unggah ulang.`);
+                        setDocCardState(ownershipStateTarget, 'manual', `⚠️ Dokumen TIDAK SESUAI — seharusnya BPKB atau Surat Leasing, terdeteksi sebagai ${ocrRes.detected_document_type || 'dokumen lain'}. Mohon unggah ulang.`);
                         if (img) { img.style.display = 'none'; img.src = ''; }
                         if (ph) ph.style.display = 'flex';
                         if (isOwnershipPrimary) { uploadedOwnershipDataUrl = null; } else { delete ownershipExtraPages[target]; }
@@ -11898,7 +11916,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     }
                     if (clientDetectedOwnership !== 'UNKNOWN' && clientDetectedOwnership !== 'BPKB' && clientDetectedOwnership !== 'SURAT_LEASING') {
                         showDocumentMismatchAlert('ownership', clientDetectedOwnership);
-                        setDocCardState('ownership', 'manual', `⚠️ Dokumen TIDAK SESUAI — seharusnya BPKB atau Surat Leasing, terdeteksi sebagai ${clientDetectedOwnership}. Mohon unggah ulang.`);
+                        setDocCardState(ownershipStateTarget, 'manual', `⚠️ Dokumen TIDAK SESUAI — seharusnya BPKB atau Surat Leasing, terdeteksi sebagai ${clientDetectedOwnership}. Mohon unggah ulang.`);
                         if (img) { img.style.display = 'none'; img.src = ''; }
                         if (ph) ph.style.display = 'flex';
                         if (isOwnershipPrimary) { uploadedOwnershipDataUrl = null; } else { delete ownershipExtraPages[target]; }
@@ -11937,7 +11955,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
                         checkBpkbCbuIndication(merged);
                         const cbuTag = window._kbmCbuIndicated ? ' • ⚠️ Indikasi CBU' : '';
-                        setDocCardState('ownership', 'ok', `BPKB: ${merged.no_bpkb || merged.nobpkb || '-'} • Plat: ${merged.no_polisi || '-'}${cbuTag}`);
+                        setDocCardState(ownershipStateTarget, 'ok', `BPKB: ${merged.no_bpkb || merged.nobpkb || '-'} • Plat: ${merged.no_polisi || '-'}${cbuTag}`);
                         if (target === 'ownership_2') {
                             const b2 = document.getElementById('btnUploadOwnership2');
                             if (b2) b2.innerText = '↻ Ganti Hal. 2';
@@ -11946,13 +11964,13 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                             if (b3) b3.innerText = '↻ Ganti Hal. 3';
                         }
                     } else {
-                        setDocCardState('ownership', 'manual', 'BPKB terunggah. Teks belum terbaca otomatis — silakan lengkapi data BPKB manual di Langkah 2.');
+                        setDocCardState(ownershipStateTarget, 'manual', 'BPKB terunggah. Teks belum terbaca otomatis — silakan lengkapi data BPKB manual di Langkah 2.');
                     }
                     renderCrossValidationPanel();
                     if (typeof checkSuratKuasaCrossValidation === 'function') checkSuratKuasaCrossValidation();
                 } catch (err) {
                     console.warn('OCR error Ownership:', err);
-                    setDocCardState('ownership', 'manual', 'BPKB terunggah. OCR gagal memproses — silakan lengkapi data BPKB manual di Langkah 2.');
+                    setDocCardState(ownershipStateTarget, 'manual', 'BPKB terunggah. OCR gagal memproses — silakan lengkapi data BPKB manual di Langkah 2.');
                 } finally {
                     if (laser) laser.style.display = 'none';
                 }
@@ -13727,6 +13745,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const nopol = document.getElementById('kbm_nopol').value.trim();
             const rangka = document.getElementById('kbm_norangka').value.trim();
             const merek = document.getElementById('kbm_merek').value.trim();
+            const nobpkb = (document.getElementById('kbm_nobpkb')?.value || '').trim();
+            const nomesin = (document.getElementById('kbm_nomesin')?.value || '').trim();
             const rute = document.getElementById('rute_tujuan').value.trim();
             const tglKeluar = document.getElementById('tgl_keluar').value;
             const hari = Number(document.getElementById('jumlah_hari').value);
@@ -13799,16 +13819,24 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             // Ringkasan BPKB/STNK harus tetap berasal dari hasil OCR saat draft
             // dipulihkan, bukan pesan generik dari setDocCardState().
             const summaryBlocked = text => /Memindai|TIDAK SESUAI|belum terbaca|OCR gagal/i.test(text || '');
-            const bpkbSummaryEl = document.getElementById('snippetOwnership');
             const bpkbSummary = docOcrStore.bpkb || {};
-            if (bpkbSummaryEl && Object.keys(bpkbSummary).length && !summaryBlocked(bpkbSummaryEl.innerText)) {
-                const bpkbNo = bpkbSummary.no_bpkb || bpkbSummary.nobpkb || '';
-                const bpkbOwner = bpkbSummary.nama_pemilik || bpkbSummary.nama || '';
-                const bpkbPlate = bpkbSummary.no_polisi || bpkbSummary.nopol || '';
-                if (bpkbNo || bpkbOwner || bpkbPlate) {
-                    bpkbSummaryEl.innerText = [`No. BPKB: ${bpkbNo || '-'}`, `Pemilik: ${bpkbOwner || '-'}`, `Nopol: ${bpkbPlate || '-'}`].join(' | ');
+            const bpkbNo = bpkbSummary.no_bpkb || bpkbSummary.nobpkb || nobpkb || '';
+            const bpkbOwner = bpkbSummary.nama_pemilik || bpkbSummary.nama || nama || '';
+            const bpkbPlate = bpkbSummary.no_polisi || bpkbSummary.nopol || nopol || '';
+            const bpkbBrand = bpkbSummary.merk || bpkbSummary.merek || bpkbSummary.type || bpkbSummary.tipe || merek || '';
+            const bpkbRangka = bpkbSummary.no_rangka || bpkbSummary.norangka || rangka || '';
+            const bpkbMesin = bpkbSummary.no_mesin || bpkbSummary.nomesin || nomesin || '';
+            const bpkbSummaryParts = [
+                { id: 'snippetBpkbPemilik', values: [`Pemilik: ${bpkbOwner || '-'}`, `No. BPKB: ${bpkbNo || '-'}`] },
+                { id: 'snippetBpkbKendaraan', values: [`Nopol: ${bpkbPlate || '-'}`, `Merek: ${bpkbBrand || '-'}`] },
+                { id: 'snippetBpkbDokumen', values: [`No. Rangka: ${bpkbRangka || '-'}`, `No. Mesin: ${bpkbMesin || '-'}`] }
+            ];
+            bpkbSummaryParts.forEach(({ id, values }) => {
+                const el = document.getElementById(id);
+                if (el && !summaryBlocked(el.innerText) && (Object.keys(bpkbSummary).length || values.some(v => !/:-$/.test(v)))) {
+                    el.innerText = values.join(' | ');
                 }
-            }
+            });
             const stnkSummaryEl = document.getElementById('snippetStnk');
             const stnk1Summary = docOcrStore.stnk1 || {};
             const stnk2Summary = docOcrStore.stnk2 || {};
