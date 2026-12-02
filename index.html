@@ -396,6 +396,7 @@
             box-shadow: none !important;
         }
         #btnGlobalSaveDraft > svg { stroke: #64748B; }
+        #btnGlobalSaveDraft .draft-saving-icon { stroke: #64748B; flex-shrink: 0; }
         #btnGlobalSaveDraft .draft-save-time {
             font-size: 0.66rem;
             font-weight: 600;
@@ -7061,7 +7062,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             btns.forEach((b, idx) => {
                 origTexts[idx] = b.innerHTML;
                 b.disabled = true;
-                b.innerHTML = '<span style="display:inline-flex; align-items:center; gap:6px;">⏳ Menyimpan...</span>';
+                b.innerHTML = '<span style="display:inline-flex; align-items:center; gap:6px;"><svg class="draft-saving-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"></path><path d="M8 3c0 4 2 5 4 6 2 1 4 2 4 6M16 3c0 4-2 5-4 6-2 1-4 2-4 6"></path><path d="M9 5h6M9 19h6"></path></svg>Menyimpan...</span>';
             });
             try {
                 const success = await _runAutosave(true);
@@ -7092,7 +7093,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const origHtml = targetBtn ? targetBtn.innerHTML : '';
             if (targetBtn) {
                 targetBtn.disabled = true;
-                targetBtn.innerHTML = '<span style="display:inline-flex; align-items:center; gap:6px;">⏳ Menyimpan...</span>';
+                targetBtn.innerHTML = '<span style="display:inline-flex; align-items:center; gap:6px;"><svg class="draft-saving-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"></path><path d="M8 3c0 4 2 5 4 6 2 1 4 2 4 6M16 3c0 4-2 5-4 6-2 1-4 2-4 6"></path><path d="M9 5h6M9 19h6"></path></svg>Menyimpan...</span>';
             }
             try {
                 await _runAutosave();
@@ -7117,7 +7118,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const origHtml = targetBtn ? targetBtn.innerHTML : '';
             if (targetBtn) {
                 targetBtn.disabled = true;
-                targetBtn.innerHTML = '<span style="display:inline-flex; align-items:center; gap:6px;">⏳ Menyimpan...</span>';
+                targetBtn.innerHTML = '<span style="display:inline-flex; align-items:center; gap:6px;"><svg class="draft-saving-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"></path><path d="M8 3c0 4 2 5 4 6 2 1 4 2 4 6M16 3c0 4-2 5-4 6-2 1-4 2-4 6"></path><path d="M9 5h6M9 19h6"></path></svg>Menyimpan...</span>';
             }
             try {
                 await _runAutosave();
@@ -7142,7 +7143,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const origHtml = targetBtn ? targetBtn.innerHTML : '';
             if (targetBtn) {
                 targetBtn.disabled = true;
-                targetBtn.innerHTML = '<span style="display:inline-flex; align-items:center; gap:6px;">⏳ Menyimpan...</span>';
+                targetBtn.innerHTML = '<span style="display:inline-flex; align-items:center; gap:6px;"><svg class="draft-saving-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"></path><path d="M8 3c0 4 2 5 4 6 2 1 4 2 4 6M16 3c0 4-2 5-4 6-2 1-4 2-4 6"></path><path d="M9 5h6M9 19h6"></path></svg>Menyimpan...</span>';
             }
             try {
                 await _runAutosave();
