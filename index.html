@@ -377,12 +377,25 @@
             align-items: center;
             gap: 7px;
             min-height: 32px;
-            padding: 5px 10px;
-            border-radius: 9px;
-            box-shadow: 0 6px 16px rgba(0, 68, 124, 0.24);
-            font-size: 0.74rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: #EAF3FF !important;
+            color: #1267B1 !important;
+            border: 1.5px solid #C9DDF5 !important;
+            box-shadow: none !important;
+            font-size: 0.82rem;
+            font-weight: 800;
             white-space: nowrap;
         }
+        #btnGlobalSaveDraft:hover,
+        #btnGlobalSaveDraft:focus,
+        #btnGlobalSaveDraft:active {
+            background: #E1EEFF !important;
+            color: #1267B1 !important;
+            border-color: #B7D2F2 !important;
+            box-shadow: none !important;
+        }
+        #btnGlobalSaveDraft > svg { stroke: #64748B; }
         #btnGlobalSaveDraft .draft-save-time {
             font-size: 0.66rem;
             font-weight: 600;
@@ -608,6 +621,17 @@
 
         .preview-box:hover .click-upload-hint {
             opacity: 1;
+        }
+
+        /* Hint penggantian foto tetap ringkas di kiri-bawah dan tidak menutup ikon crop. */
+        #viewFormulir .bpkb-page-card .click-upload-hint,
+        #viewFormulir #accWrapStnk .click-upload-hint {
+            width: max-content;
+            max-width: calc(100% - 38px);
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .split-screen-grid {
@@ -5184,15 +5208,15 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                         </div>
 
                         <!-- Deskripsi dinamis BPKB / Leasing -->
-                        <div id="descOwnershipDoc" style="font-size:0.70rem; color:#64748B; margin-bottom:6px;">
+                        <div id="descOwnershipDoc" style="display:none; font-size:0.70rem; color:#64748B; margin-bottom:6px;">
                             Unggah Foto / Hasil Pindai BPKB asli berwarna: halaman identitas pemilik, halaman identitas kendaraan, dan halaman dokumen persyaratan registrasi pertama.
                         </div>
 
                         <!-- 3 Slot BPKB Klik Langsung -->
                         <div id="bpkbThreeSlotsWrap" style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-bottom:6px;">
                             <!-- Hal 1 -->
-                            <div class="scanner-card bpkb-page-card" style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:10px; box-sizing:border-box; margin-bottom:0; text-align:left;">
-                                <div style="font-weight:800; font-size:0.70rem; color:#0F172A; min-height:34px; display:flex; align-items:flex-start;">Halaman Identitas Pemilik <span id="badgeOwnershipStatus" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan halaman identitas pemilik" aria-label="Status pembacaan halaman identitas pemilik" style="margin-left:auto;">Menunggu Unggah</span></div>
+                            <div class="scanner-card bpkb-page-card" style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-left:3px solid #1D6FC2; border-radius:10px; padding:10px; box-sizing:border-box; margin-bottom:0; text-align:left;">
+                                <div style="font-weight:800; font-size:0.70rem; color:#0F172A; min-height:34px; display:flex; align-items:flex-start; gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D6FC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><line x1="14" y1="9" x2="18" y2="9"></line><line x1="14" y1="13" x2="18" y2="13"></line></svg>Halaman Identitas Pemilik <span id="badgeOwnershipStatus" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan halaman identitas pemilik" aria-label="Status pembacaan halaman identitas pemilik" style="margin-left:auto;">Menunggu Unggah</span></div>
                                 <div class="preview-box" id="previewOwnershipBox" onclick="pickFile('ownership')" title="Klik kotak ini untuk unggah BPKB: Halaman Identitas Pemilik" style="aspect-ratio:1.58/1; border-radius:7px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
                                     <div class="laser-line" id="laserOwnership" style="display:none;">
                                         <div class="reticle-bracket rb-tl"></div><div class="reticle-bracket rb-tr"></div>
@@ -5209,8 +5233,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                 <div id="snippetBpkbPemilik" class="ocr-snippet-box">Menunggu halaman identitas pemilik...</div>
                             </div>
                             <!-- Hal 2 -->
-                            <div class="scanner-card bpkb-page-card" style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:10px; box-sizing:border-box; margin-bottom:0; text-align:left;">
-                                <div style="font-weight:800; font-size:0.70rem; color:#0F172A; min-height:34px; display:flex; align-items:flex-start;">Halaman Identitas Kendaraan <span id="badgeOwnership2Status" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan halaman identitas kendaraan" aria-label="Status pembacaan halaman identitas kendaraan" style="margin-left:auto;">Menunggu Unggah</span></div>
+                            <div class="scanner-card bpkb-page-card" style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-left:3px solid #1D6FC2; border-radius:10px; padding:10px; box-sizing:border-box; margin-bottom:0; text-align:left;">
+                                <div style="font-weight:800; font-size:0.70rem; color:#0F172A; min-height:34px; display:flex; align-items:flex-start; gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D6FC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h2l2-5h8l2 5h4v4H3z"></path><circle cx="7" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>Halaman Identitas Kendaraan <span id="badgeOwnership2Status" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan halaman identitas kendaraan" aria-label="Status pembacaan halaman identitas kendaraan" style="margin-left:auto;">Menunggu Unggah</span></div>
                                 <div class="preview-box" id="previewOwnership2Box" onclick="document.getElementById('fileOwnership2Input').click()" title="Klik kotak ini untuk unggah BPKB: Halaman Identitas Kendaraan" style="aspect-ratio:1.58/1; border-radius:7px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
                                     <div id="phOwnership2" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#94A3B8; text-align:center; padding:4px;">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
@@ -5222,8 +5246,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                 <div id="snippetBpkbKendaraan" class="ocr-snippet-box">Menunggu halaman identitas kendaraan...</div>
                             </div>
                             <!-- Hal 3 -->
-                            <div class="scanner-card bpkb-page-card" style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:10px; box-sizing:border-box; margin-bottom:0; text-align:left;">
-                                <div style="font-weight:800; font-size:0.70rem; color:#0F172A; min-height:34px; display:flex; align-items:flex-start;">Halaman Dokumen Persyaratan Registrasi Pertama <span id="badgeOwnership3Status" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan dokumen registrasi pertama" aria-label="Status pembacaan dokumen registrasi pertama" style="margin-left:auto;">Menunggu Unggah</span></div>
+                            <div class="scanner-card bpkb-page-card" style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-left:3px solid #1D6FC2; border-radius:10px; padding:10px; box-sizing:border-box; margin-bottom:0; text-align:left;">
+                                <div style="font-weight:800; font-size:0.70rem; color:#0F172A; min-height:34px; display:flex; align-items:flex-start; gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D6FC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><polyline points="15 3 15 7 19 7"></polyline><line x1="9" y1="12" x2="16" y2="12"></line><line x1="9" y1="16" x2="16" y2="16"></line></svg>Halaman Dokumen Persyaratan Registrasi Pertama <span id="badgeOwnership3Status" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan dokumen registrasi pertama" aria-label="Status pembacaan dokumen registrasi pertama" style="margin-left:auto;">Menunggu Unggah</span></div>
                                 <div class="preview-box" id="previewOwnership3Box" onclick="document.getElementById('fileOwnership3Input').click()" title="Klik kotak ini untuk unggah BPKB: Halaman Dokumen Persyaratan Registrasi Pertama" style="aspect-ratio:1.58/1; border-radius:7px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
                                     <div id="phOwnership3" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:#94A3B8; text-align:center; padding:4px;">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
@@ -5481,7 +5505,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 <!-- SISI KIRI: Unggah STNK Lembar 1 & 2 (Klik Kotak Langsung) -->
                 <div style="display:flex; flex-direction:column; gap:12px;">
                     <div class="scanner-card" id="accWrapStnk" style="background:transparent; border:0; border-radius:0; padding:0; display:flex; flex-direction:column; gap:8px; box-sizing:border-box;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; min-height:24px;">
+                        <div style="display:none; justify-content:space-between; align-items:center; margin-bottom:4px; min-height:24px;">
                             <div style="font-weight:800; font-size:0.86rem; color:#0F172A; display:flex; align-items:center; gap:6px; cursor:default; user-select:none;">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#005FAC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><line x1="15" y1="8" x2="17" y2="8"></line><line x1="15" y1="12" x2="17" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line>
@@ -5497,14 +5521,10 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                             </div>
                         </div>
 
-                        <div style="font-size:0.70rem; color:#64748B; margin-bottom:6px;">
-                            Lembar 1: STNK • Lembar 2: TBPKP/pajak daerah (wajib berwarna)
-                        </div>
-
                         <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-bottom:6px;">
                             <!-- Lembar 1 -->
-                            <div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:10px; box-sizing:border-box;">
-                            <div style="font-weight:800; font-size:0.74rem; color:#0F172A; margin-bottom:6px;">Lembar STNK</div>
+                            <div class="scanner-card bpkb-page-card" style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-left:3px solid #1D6FC2; border-radius:10px; padding:10px; box-sizing:border-box; margin-bottom:0; text-align:left;">
+                            <div style="font-weight:800; font-size:0.70rem; color:#0F172A; min-height:34px; display:flex; align-items:flex-start; gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D6FC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15h2l2-5h8l2 5h2v4H4z"></path><circle cx="8" cy="19" r="1.5"></circle><circle cx="16" cy="19" r="1.5"></circle></svg>Halaman Surat Tanda Nomor Kendaraan Bermotor (Lembar 1)<span id="badgeStnkLembar1Status" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan STNK Lembar 1" aria-label="Status pembacaan STNK Lembar 1" style="margin-left:auto;">Menunggu Unggah</span></div>
                             <div class="preview-box" id="previewStnkBox" onclick="pickFile('stnk')" title="Klik kotak ini untuk unggah STNK Lembar 1" style="aspect-ratio:1.58/1; border-radius:8px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
                                 <div class="laser-line" id="laserStnk" style="display:none;">
                                     <div class="reticle-bracket rb-tl"></div><div class="reticle-bracket rb-tr"></div>
@@ -5519,10 +5539,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                 <img decoding="async" id="imgStnkPreview" src="" alt="STNK Lembar 1" style="display:none; border-radius:6px;">
                                 <span class="click-upload-hint" id="hintStnkBox" style="display:none; font-size:0.62rem;">Ganti Lbr 1</span>
                             </div>
+                            <div id="snippetStnkLembar1" class="ocr-snippet-box">Menunggu halaman STNK Lembar 1...</div>
                             </div>
                             <!-- Lembar 2 -->
-                            <div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:10px; box-sizing:border-box;">
-                            <div style="font-weight:800; font-size:0.74rem; color:#0F172A; margin-bottom:6px;">Lembar Tanda Bukti Pelunasan Kewajiban Pembayaran</div>
+                            <div class="scanner-card bpkb-page-card" style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1.5px solid #E2E8F0; border-left:3px solid #1D6FC2; border-radius:10px; padding:10px; box-sizing:border-box; margin-bottom:0; text-align:left;">
+                            <div style="font-weight:800; font-size:0.70rem; color:#0F172A; min-height:34px; display:flex; align-items:flex-start; gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1D6FC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><polyline points="15 3 15 7 19 7"></polyline><line x1="9" y1="12" x2="16" y2="12"></line><line x1="9" y1="16" x2="16" y2="16"></line></svg>Halaman Tanda Bukti Pelunasan Kewajiban Pembayaran (Lembar 2 / TBPKP)<span id="badgeStnkLembar2Status" class="pabean-badge-waiting upload-status-icon" title="Status pembacaan STNK Lembar 2" aria-label="Status pembacaan STNK Lembar 2" style="margin-left:auto;">Menunggu Unggah</span></div>
                             <div class="preview-box" id="previewStnk2Box" onclick="document.getElementById('fileStnk2Input').click()" title="Klik kotak ini untuk unggah STNK Lembar 2 (TBPKP/Pajak)" style="aspect-ratio:1.58/1; border-radius:8px; overflow:hidden; position:relative; background:#F8FAFC; border:1.5px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; cursor:pointer;">
                                 <div class="laser-line" id="laserStnk2" style="display:none;">
                                     <div class="reticle-bracket rb-tl"></div><div class="reticle-bracket rb-tr"></div>
@@ -5537,11 +5558,9 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                 <img decoding="async" id="imgStnk2Preview" src="" alt="STNK Lembar 2" style="display:none; border-radius:6px;">
                                 <span class="click-upload-hint" id="hintStnk2Box" style="display:none; font-size:0.62rem;">Ganti Lbr 2</span>
                             </div>
+                            <div id="snippetStnkLembar2" class="ocr-snippet-box">Menunggu halaman STNK Lembar 2 / TBPKP...</div>
                             </div>
                         </div>
-
-                        <!-- Cuplikan Data Hasil OCR STNK -->
-                        <div id="snippetStnk" class="ocr-snippet-box">Menunggu berkas STNK Lembar 1 &amp; 2 diunggah...</div>
 
                         <input type="file" id="fileStnkInput" accept="image/*,application/pdf,.pdf" style="display:none;" onchange="onFileSelected(event, 'stnk')">
                         <input type="file" id="fileStnk2Input" accept="image/*,application/pdf,.pdf" style="display:none;" onchange="onFileSelected(event, 'stnk_2')">
@@ -7422,7 +7441,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             if (title) title.textContent = leasing ? 'SURAT KETERANGAN DARI LEASING/BANK (DATA BPKB)' : 'BPKB';
             if (cardTitle) cardTitle.textContent = leasing
                 ? 'SURAT KETERANGAN DARI LEASING/BANK (DATA BPKB)'
-                : 'HALAMAN IDENTITAS PEMILIK, IDENTITAS KENDARAAN, & DOKUMEN PERSYARATAN REGISTRASI PERTAMA';
+                : 'BPKB';
         }
 
         function selectBpkbStatusMode(type, restoring = false) {
@@ -8262,10 +8281,12 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
 
             if (desc) {
                 if (type === 'bpkb') {
-                    desc.innerText = 'Unggah Foto / Hasil Pindai BPKB asli berwarna yang memuat nomor rangka, nomor mesin, dan data kepemilikan.';
+                    desc.innerText = '';
+                    desc.style.display = 'none';
                     if (lblSlot) lblSlot.innerText = '3. BPKB/Surat Keterangan';
                 } else {
                     desc.innerText = 'Unggah Foto / Hasil Pindai surat keterangan atau rekomendasi resmi dari perusahaan pembiayaan, bank, atau lembaga pembiayaan.';
+                    desc.style.display = '';
                     if (lblSlot) lblSlot.innerText = '3. BPKB/Surat Keterangan';
                 }
             }
@@ -9951,8 +9972,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 ownership: 'badgeOwnershipStatus',
                 ownership_2: 'badgeOwnership2Status',
                 ownership_3: 'badgeOwnership3Status',
-                stnk: 'badgeStnkStatus',
-                stnk_2: 'badgeStnk2Status'
+                stnk: 'badgeStnkLembar1Status',
+                stnk_2: 'badgeStnkLembar2Status'
             };
             const snippetMap = {
                 ktp: 'snippetKtp',
@@ -9960,8 +9981,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 ownership: 'snippetBpkbPemilik',
                 ownership_2: 'snippetBpkbKendaraan',
                 ownership_3: 'snippetBpkbDokumen',
-                stnk: 'snippetStnk',
-                stnk_2: 'snippetStnk'
+                stnk: 'snippetStnkLembar1',
+                stnk_2: 'snippetStnkLembar2'
             };
             const btnMap = {
                 ktp: { id: 'btnUploadKtp', replace: '↻ Ganti Berkas KTP' },
@@ -10254,7 +10275,8 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const snipOwn1 = document.getElementById('snippetBpkbPemilik'); if (snipOwn1) snipOwn1.innerText = 'Menunggu halaman identitas pemilik...';
             const snipOwn2 = document.getElementById('snippetBpkbKendaraan'); if (snipOwn2) snipOwn2.innerText = 'Menunggu halaman identitas kendaraan...';
             const snipOwn3 = document.getElementById('snippetBpkbDokumen'); if (snipOwn3) snipOwn3.innerText = 'Menunggu dokumen registrasi pertama...';
-            const snipStnk = document.getElementById('snippetStnk'); if (snipStnk) snipStnk.innerText = 'Menunggu berkas STNK Lembar 1 & 2 diunggah...';
+            const snipStnk1 = document.getElementById('snippetStnkLembar1'); if (snipStnk1) snipStnk1.innerText = 'Menunggu halaman STNK Lembar 1...';
+            const snipStnk2 = document.getElementById('snippetStnkLembar2'); if (snipStnk2) snipStnk2.innerText = 'Menunggu halaman STNK Lembar 2 / TBPKP...';
 
             document.querySelectorAll('.acc-save-status').forEach(s => { s.innerText = ''; });
 
@@ -13747,6 +13769,10 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const merek = document.getElementById('kbm_merek').value.trim();
             const nobpkb = (document.getElementById('kbm_nobpkb')?.value || '').trim();
             const nomesin = (document.getElementById('kbm_nomesin')?.value || '').trim();
+            const nostnk = (document.getElementById('kbm_nostnk')?.value || '').trim();
+            const tahun = (document.getElementById('kbm_tahun')?.value || '').trim();
+            const warna = (document.getElementById('kbm_warna')?.value || '').trim();
+            const njkb = (document.getElementById('kbm_njkb')?.value || '').trim();
             const rute = document.getElementById('rute_tujuan').value.trim();
             const tglKeluar = document.getElementById('tgl_keluar').value;
             const hari = Number(document.getElementById('jumlah_hari').value);
@@ -13837,19 +13863,28 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     el.innerText = values.join(' | ');
                 }
             });
-            const stnkSummaryEl = document.getElementById('snippetStnk');
+            const stnkSummaryEls = [
+                { id: 'snippetStnkLembar1', data: docOcrStore.stnk1 || {}, fallback: { no_polisi: nopol, nama_pemilik: nama, no_stnk: nostnk } },
+                { id: 'snippetStnkLembar2', data: docOcrStore.stnk2 || {}, fallback: { no_polisi: nopol, nama_pemilik: nama, njkb, tahun, warna } }
+            ];
             const stnk1Summary = docOcrStore.stnk1 || {};
             const stnk2Summary = docOcrStore.stnk2 || {};
             const firstValue = (key, ...sources) => sources.map(source => source && source[key]).find(value => String(value || '').trim()) || '';
-            if (stnkSummaryEl && (Object.keys(stnk1Summary).length || Object.keys(stnk2Summary).length) && !summaryBlocked(stnkSummaryEl.innerText)) {
-                const stnkPlate = firstValue('no_polisi', stnk1Summary, stnk2Summary);
-                const stnkOwner = firstValue('nama_pemilik', stnk1Summary, stnk2Summary);
-                const stnkBrand = firstValue('merk', stnk1Summary, stnk2Summary) || firstValue('merek', stnk1Summary, stnk2Summary);
-                const stnkType = firstValue('type', stnk1Summary, stnk2Summary) || firstValue('tipe', stnk1Summary, stnk2Summary);
-                if (stnkPlate || stnkOwner || stnkBrand || stnkType) {
-                    stnkSummaryEl.innerText = [`Nopol: ${stnkPlate || '-'}`, `Pemilik: ${stnkOwner || '-'}`, [stnkBrand, stnkType].filter(Boolean).join(' ') || '-'].join(' | ');
-                }
-            }
+            stnkSummaryEls.forEach(({ id, data, fallback }) => {
+                const el = document.getElementById(id);
+                if (!el || summaryBlocked(el.innerText)) return;
+                const merged = { ...fallback, ...data };
+                const plate = firstValue('no_polisi', data, fallback);
+                const owner = firstValue('nama_pemilik', data, fallback);
+                const noStnk = firstValue('no_stnk', data, fallback);
+                const valueNjkb = firstValue('njkb', data, fallback);
+                const valueTahun = firstValue('tahun', data, fallback);
+                const valueWarna = firstValue('warna', data, fallback);
+                const values = id === 'snippetStnkLembar1'
+                    ? [`Nopol: ${plate || '-'}`, `Pemilik: ${owner || '-'}`, noStnk ? `No. STNK: ${noStnk}` : '']
+                    : [plate ? `Nopol: ${plate}` : '', owner ? `Pemilik: ${owner}` : '', valueNjkb ? `NJKB: Rp ${String(valueNjkb).replace(/[^0-9]/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')}` : '', valueTahun ? `Tahun: ${valueTahun}` : '', valueWarna ? `Warna: ${valueWarna}` : ''];
+                if (Object.keys(data).length || values.some(v => v && !/:-$/.test(v))) el.innerText = values.filter(Boolean).join(' | ');
+            });
 
             if (typeof checkIdentitasMatch === 'function') checkIdentitasMatch();
             if (typeof scheduleAutosave === 'function') scheduleAutosave();
