@@ -4620,6 +4620,37 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                             if meta_doc:
                                 new_record["archived_files"].append(meta_doc)
 
+                # Hitung & simpan NJKB resmi Bapenda Kepri otomatis sebagai REFERENSI
+                # untuk petugas Jaminan — bukan angka final/mengikat. Petugas Jaminan
+                # tetap menentukan sendiri nilai jaminan PPN saat menerbitkan billing
+                # (lihat /api/jaminan/terbitkan-billing), jadi kegagalan lookup di sini
+                # tidak boleh menggagalkan pengiriman permohonan pemohon.
+                try:
+                    njkb_lookup = lookup_njkb_bapenda(
+                        merek=new_record.get('merek_tipe', ''),
+                        tipe=new_record.get('merek_tipe', ''),
+                        tahun=new_record.get('tahun_warna', '')
+                    )
+                    new_record['njkb_referensi_bapenda'] = {
+                        'status': njkb_lookup.get('status'),
+                        'njkb': njkb_lookup.get('njkb'),
+                        'merek_terdeteksi': njkb_lookup.get('merek'),
+                        'tipe_terdeteksi': njkb_lookup.get('tipe_resmi'),
+                        'tahun': njkb_lookup.get('tahun'),
+                        'historical_table': njkb_lookup.get('historical_table'),
+                        'source_url': njkb_lookup.get('source_url', BAPENDA_NJKB_URL),
+                        'message': njkb_lookup.get('message', ''),
+                        'diambil_at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+                        'catatan': 'Referensi otomatis untuk Petugas Jaminan, bukan nilai final/mengikat.'
+                    }
+                except Exception as exc_njkb:
+                    print(f'[!] NJKB Bapenda lookup saat submit gagal (diabaikan, tidak menggagalkan submit): {exc_njkb}')
+                    new_record['njkb_referensi_bapenda'] = {
+                        'status': 'error',
+                        'message': 'Data resmi Bapenda tidak dapat diambil otomatis saat ini. Perlu verifikasi manual petugas.',
+                        'diambil_at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+                    }
+
                 db.insert(0, new_record)
                 save_db_permohonan(db)
                 backup_sqlite_to_gdrive_async()

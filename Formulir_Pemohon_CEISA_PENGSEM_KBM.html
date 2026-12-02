@@ -518,6 +518,7 @@
         .acc-item.locked > .acc-lockhint { display: block; }
         .acc-item.done { box-shadow: inset 3px 0 0 #22C55E; }
         .acc-item.open { box-shadow: inset 3px 0 0 #005FAC; }
+        #accWrapBpkb.acc-item.open { box-shadow: none; }
 
         .scanner-btns {
             display: flex;
@@ -5663,10 +5664,14 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                                 </label>
                                 <div style="position:relative;">
                                     <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); font-weight:700; color:var(--text-muted); font-size:0.85rem;">Rp</span>
-                                    <input type="text" id="kbm_njkb" class="form-input mono" style="padding-left:36px; font-weight:700; color:var(--primary);" placeholder="Contoh: 58.000.000 (Terisi otomatis dari STNK atau ketik untuk sesuaikan)" oninput="onNjkbManualInput()">
+                                    <input type="text" id="kbm_njkb" class="form-input mono" readonly style="padding-left:36px; padding-right:38px; font-weight:700; color:var(--primary); background:#F1F5F9; cursor:not-allowed;" placeholder="Terisi otomatis dari basis data resmi Bapenda Kepri" oninput="onNjkbManualInput()">
+                                    <button type="button" id="btnNjkbEvidence" onclick="openNjkbEvidenceModal()" title="Lihat bukti data resmi Bapenda untuk kendaraan ini" aria-label="Lihat bukti data resmi Bapenda" style="position:absolute; right:6px; top:50%; transform:translateY(-50%); width:26px; height:26px; border-radius:50%; border:1px solid #BFDBFE; background:#EFF6FF; color:#005FAC; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                    </button>
                                 </div>
-                                <div style="font-size:0.68rem; color:#64748B; margin-top:3px;">
-                                    * DPP NJKB dihitung berdasarkan merek, tipe, dan tahun kendaraan dari data BPKB melalui basis data resmi Bapenda Kepri.
+                                <div style="font-size:0.68rem; color:#64748B; margin-top:3px; display:flex; align-items:center; gap:4px;">
+                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+                                    Nilai ini terkunci &mdash; dihitung otomatis dari merek, tipe, dan tahun kendaraan pada basis data resmi Bapenda Kepri dan tidak dapat diketik manual. Klik ikon mata untuk melihat bukti data resminya.
                                 </div>
                             </div>
                         </div>
@@ -6341,6 +6346,29 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             </div>
             <div class="modal-footer" style="padding:12px 18px; background:#F8FAFC; border-top:1px solid #E2E8F0; display:flex; justify-content:flex-end;">
                 <button type="button" class="btn btn-secondary" onclick="closeEmeteraiPortalModal()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL BUKTI DATA RESMI NJKB BAPENDA KEPRI -->
+    <div class="modal-overlay" id="njkbEvidenceModal" style="display:none; align-items:center; justify-content:center; background:rgba(15,23,42,0.7); z-index:9999;">
+        <div class="modal-card" style="max-width:480px; width:92%; background:#FFFFFF; border-radius:12px; overflow:hidden; box-shadow:0 25px 50px -12px rgba(0,0,0,0.35);">
+            <div class="modal-header" style="background:#005FAC; color:#FFFFFF; padding:14px 20px; display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
+                    <div>
+                        <h3 style="margin:0; font-size:0.95rem; font-weight:800;">Bukti Data Resmi NJKB</h3>
+                        <div style="font-size:0.7rem; color:#BFDBFE;">Diambil langsung dari sistem Bapenda Provinsi Kepulauan Riau</div>
+                    </div>
+                </div>
+                <button type="button" style="background:none; border:none; color:#FFFFFF; font-size:1.4rem; cursor:pointer;" onclick="closeNjkbEvidenceModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="njkbEvidenceBody" style="padding:18px; font-size:0.82rem; color:#334155;">
+                Memuat data...
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeNjkbEvidenceModal()">Tutup</button>
+                <a href="https://bapenda.kepriprov.go.id/info-njkb" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration:none;">Buka Situs Resmi Bapenda ↗</a>
             </div>
         </div>
     </div>
@@ -7075,7 +7103,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (success) {
                     const stamp = document.getElementById('globalDraftSaveTime');
                     if (stamp) stamp.textContent = 'Tersimpan ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                    showSuccessModal('Draf Tersimpan', 'Data dan berkas Anda tersimpan dan dapat dipulihkan saat Anda masuk kembali.', 'Lanjutkan');
+                    showSuccessModal('DRAF TERSIMPAN', 'Data dan berkas Anda tersimpan dan dapat dipulihkan saat Anda masuk kembali.', 'Lanjutkan');
                 } else {
                     showAppAlert('Gagal menyimpan draf ke database server. Mohon periksa koneksi internet Anda lalu coba lagi. JANGAN tutup atau muat ulang halaman sebelum draf berhasil disimpan.', 'error');
                 }
@@ -13018,6 +13046,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         }
 
         let officialNjkbLookupSeq = 0;
+        let lastNjkbEvidence = null;
         async function requestOfficialNjkbFromBpkb(data) {
             const merek = data?.merek || data?.merk || '';
             const tipe = data?.type || data?.tipe || data?.model || '';
@@ -13030,7 +13059,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     body: JSON.stringify({ merek, tipe, jenis: data?.jenis || data?.jenis_kendaraan || '', tahun })
                 });
                 const result = await response.json();
-                if (seq !== officialNjkbLookupSeq || !response.ok || result.status !== 'success' || !result.njkb) return;
+                if (seq !== officialNjkbLookupSeq || !response.ok) return;
+                if (result && (result.status === 'success' || result.status === 'partial')) {
+                    lastNjkbEvidence = Object.assign({}, result, { _fetched_at: new Date().toISOString(), _input: { merek, tipe, tahun } });
+                }
+                if (result.status !== 'success' || !result.njkb) return;
                 applyStnkData({ njkb: Number(result.njkb), njkb_source: 'bapenda' });
                 const tag = document.getElementById('tagNjkbAuto');
                 if (tag) {
@@ -13042,6 +13075,46 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             } catch (err) {
                 console.warn('NJKB Bapenda tidak dapat diambil:', err);
             }
+        }
+
+        function openNjkbEvidenceModal() {
+            const modal = document.getElementById('njkbEvidenceModal');
+            const body = document.getElementById('njkbEvidenceBody');
+            if (!modal || !body) return;
+            const ev = lastNjkbEvidence;
+            if (!ev) {
+                body.innerHTML = `
+                    <div style="background:#FEF3C7; border:1px solid #FDE68A; border-radius:8px; padding:12px; color:#92400E; font-weight:600;">
+                        ⚠️ Data resmi Bapenda belum berhasil diambil untuk kendaraan ini. Nilai NJKB yang tertera saat ini berasal dari estimasi tabel lokal dan perlu diverifikasi manual oleh petugas sebelum diproses lebih lanjut.
+                    </div>`;
+            } else {
+                const rows = Object.keys(ev.historical_table || {}).sort().map(yr => {
+                    const match = String(yr) === String(ev.tahun);
+                    return `<tr style="${match ? 'background:#EFF6FF; font-weight:800; color:#005FAC;' : ''}">
+                        <td style="padding:6px 10px; border-bottom:1px solid #E2E8F0;">${yr}</td>
+                        <td style="padding:6px 10px; border-bottom:1px solid #E2E8F0;">Rp ${Number(ev.historical_table[yr]).toLocaleString('id-ID')}</td>
+                    </tr>`;
+                }).join('');
+                const fetchedAt = ev._fetched_at ? new Date(ev._fetched_at).toLocaleString('id-ID') : '-';
+                body.innerHTML = `
+                    <div style="margin-bottom:10px;">
+                        <div style="font-size:0.72rem; color:#64748B;">Merek / Tipe resmi terdeteksi pada sistem Bapenda:</div>
+                        <div style="font-weight:800; color:#0F172A;">${ev.merek || '-'} ${ev.tipe_resmi || ''}</div>
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; font-size:0.78rem; margin-bottom:10px;">
+                        <thead><tr style="background:#F8FAFC;"><th style="text-align:left; padding:6px 10px; border-bottom:2px solid #E2E8F0;">Tahun Buat</th><th style="text-align:left; padding:6px 10px; border-bottom:2px solid #E2E8F0;">Nilai Jual (Rp)</th></tr></thead>
+                        <tbody>${rows || '<tr><td colspan="2" style="padding:8px 10px; color:#94A3B8;">Tidak ada data tahun pada sistem Bapenda.</td></tr>'}</tbody>
+                    </table>
+                    ${ev.status !== 'success' ? `<div style="background:#FEF3C7; border:1px solid #FDE68A; border-radius:8px; padding:10px; color:#92400E; font-size:0.76rem; margin-bottom:10px;">⚠️ ${ev.message || 'Tahun kendaraan ini tidak tersedia pada tabel resmi Bapenda — perlu verifikasi manual petugas.'}</div>` : ''}
+                    <div style="font-size:0.68rem; color:#94A3B8;">Diambil otomatis dari ${ev.source_url || 'bapenda.kepriprov.go.id/info-njkb'} pada ${fetchedAt}.</div>
+                `;
+            }
+            modal.style.display = 'flex';
+        }
+
+        function closeNjkbEvidenceModal() {
+            const modal = document.getElementById('njkbEvidenceModal');
+            if (modal) modal.style.display = 'none';
         }
 
         function onNjkbManualInput() {
