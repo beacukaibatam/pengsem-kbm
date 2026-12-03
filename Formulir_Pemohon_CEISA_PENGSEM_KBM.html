@@ -10421,8 +10421,6 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 uploadedOwnershipDataUrl = null;
                 docOcrStore.bpkb = {};
                 setDocCardState('ownership', 'initial', 'Menunggu halaman identitas pemilik...');
-                setDocCardState('ownership_2', 'initial', 'Menunggu halaman identitas kendaraan...');
-                setDocCardState('ownership_3', 'initial', 'Menunggu dokumen registrasi pertama...');
                 renderCrossValidationPanel();
             } else if (target === 'ownership_2') {
                 const img = document.getElementById('imgOwnership2Preview');
