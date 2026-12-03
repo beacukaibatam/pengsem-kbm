@@ -641,14 +641,6 @@
         #viewFormulir .bpkb-page-card > div:first-child .pabean-badge-waiting {
             text-transform: none;
         }
-        /* Sesuai mockup_revisi_bpkb_stnk: foto BPKB/STNK mengisi penuh kotak pratinjau
-           (tanpa celah kosong kiri-kanan), bukan contain seperti aturan global
-           .preview-box img. Scoped ke kartu BPKB/STNK saja, tidak menyentuh
-           KTP/NPWP/SIM yang sudah dikunci rasio 1.585:1 saat crop. */
-        #viewFormulir .bpkb-page-card .preview-box img {
-            object-fit: cover !important;
-        }
-
         .split-screen-grid {
             display: grid;
             grid-template-columns: 1.5fr 1fr;
@@ -8609,7 +8601,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         const CARD_LOCKED_RATIO = 1.585;
 
         function getLightboxLockedRatio(sourceImgId) {
-            if (!['imgKtpPreview', 'imgNpwpPreview', 'imgKtpWakilPreview'].includes(sourceImgId)) return null;
+            if (!['imgKtpPreview', 'imgNpwpPreview', 'imgKtpWakilPreview', 'imgOwnershipPreview', 'imgOwnership2Preview', 'imgOwnership3Preview', 'imgStnkPreview', 'imgStnk2Preview'].includes(sourceImgId)) return null;
             const srcEl = document.getElementById(sourceImgId);
             const box = srcEl ? srcEl.closest('.preview-box') : null;
             if (box && box.clientWidth > 40 && box.clientHeight > 30) {
@@ -8657,7 +8649,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 if (lightboxCropMode) {
                     hint.style.display = 'block';
                     hint.textContent = lightboxLockedRatio
-                        ? 'Rasio potong terkunci sesuai ukuran kolom KTP/NPWP (' + lightboxLockedRatio.toFixed(2) + ':1). Putar sudut bebas agar lurus, geser kotak/sudut, lalu klik Terapkan.'
+                        ? 'Rasio potong terkunci sesuai ukuran kolom unggah (' + lightboxLockedRatio.toFixed(2) + ':1). Putar sudut bebas agar lurus, geser kotak/sudut, lalu klik Terapkan.'
                         : 'Putar sudut bebas bila perlu, geser kotak/sudutnya untuk memilih area dokumen, lalu klik Terapkan.';
                 } else if (lightboxRotation !== 0) {
                     hint.style.display = 'block';
