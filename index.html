@@ -641,6 +641,13 @@
         #viewFormulir .bpkb-page-card > div:first-child .pabean-badge-waiting {
             text-transform: none;
         }
+        /* Sesuai mockup_revisi_bpkb_stnk: foto BPKB/STNK mengisi penuh kotak pratinjau
+           (tanpa celah kosong kiri-kanan), bukan contain seperti aturan global
+           .preview-box img. Scoped ke kartu BPKB/STNK saja, tidak menyentuh
+           KTP/NPWP/SIM yang sudah dikunci rasio 1.585:1 saat crop. */
+        #viewFormulir .bpkb-page-card .preview-box img {
+            object-fit: cover !important;
+        }
 
         .split-screen-grid {
             display: grid;
