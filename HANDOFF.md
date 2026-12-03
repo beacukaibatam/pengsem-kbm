@@ -81,6 +81,8 @@ Dokumen estafet bersama untuk **Antigravity** dan **Claude** (di Mac Mini maupun
 
 ## 5. Log Estafet Terbaru
 
+- **Perombakan Tahap 2 BPKB mengikuti mockup (Codex, 3 Des 2026):** `#page-2` kini memakai grid desktop `2.35fr/1fr` dengan tiga kartu BPKB terpisah yang sama tinggi, preview berasio seragam, snippet OCR hijau per halaman, serta panel data kanan dengan urutan Nomor BPKB + Nomor Polisi, Merek & Model, Nomor Rangka (VIN), lalu Nomor Mesin. Header/status lama, banner validasi silang, dan kotak komparasi disembunyikan pada mode BPKB standar; panel status kepemilikan tetap dipertahankan dan ditampilkan untuk cabang jual-beli/sewa. Navigasi bawah Tahap 2 tetap di luar split grid, dengan tombol Kembali di kiri dan Simpan Draf/Lanjut di kanan. Handler slot `ownership`, `ownership_2`, `ownership_3`, tombol crop/hapus, OCR gabungan, `restoreFormDraft()`, cabang leasing, dan validasi submit tidak diubah. `syncValues()` kini juga menyajikan nilai ringkasan BPKB dengan label normal dan nilai ter-escape dalam `<strong>`. Verifikasi sintaks, py_compile, zero-diff, dan diff check lulus.
+
 - **Penghilangan Bilah Stepper 3 Tahap (`.stepper-flat-bar`) & Perapatan Ruang Atas Formulir** (Antigravity — 1 Des 2026 ~22:07 WIB, atas instruksi langsung Bapak: *"hilangkan ini"* terhadap bilah `.stepper-flat-bar`):
   - `.stepper-flat-bar` disembunyikan bersih via `display: none !important` (node DOM `#stepBarBox1..3` tetap dipertahankan agar `renderStepBarStatus()` tidak error).
   - `--stepper-height` diset `0px` di `:root`, fallback CSS `#viewFormulir .main-container` / `.onboarding-combined`, dan pada kedua fungsi JS `updateHeaderHeight()` serta `syncHeaderHeight()`.
