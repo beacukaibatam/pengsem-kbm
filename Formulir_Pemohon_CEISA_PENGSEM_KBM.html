@@ -7117,79 +7117,38 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             }
         }
 
-        async function saveStep1AndContinue(btn) {
+        function saveStep1AndContinue(btn) {
             const res = validateStep(1);
             if (!res.isValid) {
                 showValidationModal(res.missing, res.firstId, 1, res.stepTitle);
                 return;
             }
-            const targetBtn = btn || (typeof event !== 'undefined' && event && event.currentTarget) || document.querySelector('button[onclick*="saveStep1AndContinue"]');
-            const origHtml = targetBtn ? targetBtn.innerHTML : '';
-            if (targetBtn) {
-                targetBtn.disabled = true;
-                targetBtn.innerHTML = '<span style="display:inline-flex; align-items:center; gap:6px;"><svg class="draft-saving-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"></path><path d="M8 3c0 4 2 5 4 6 2 1 4 2 4 6M16 3c0 4-2 5-4 6-2 1-4 2-4 6"></path><path d="M9 5h6M9 19h6"></path></svg>Menyimpan...</span>';
-            }
-            try {
-                await _runAutosave();
-            } catch (e) {
-                console.warn('[saveStep1AndContinue] Autosave error:', e);
-            } finally {
-                if (targetBtn) {
-                    targetBtn.disabled = false;
-                    targetBtn.innerHTML = origHtml;
-                }
-            }
+            // Navigasi langsung tanpa menunggu round-trip autosave ke server —
+            // autosave tetap jalan di belakang layar (fire-and-forget) supaya
+            // tombol "Lanjut" terasa instan. scheduleAutosave()/_runAutosave()
+            // lain yang sudah berjalan tetap jadi jaring pengaman kalau ini gagal.
             goToPage(2);
+            _runAutosave().catch(e => console.warn('[saveStep1AndContinue] Autosave error:', e));
         }
 
-        async function saveStep2AndContinue(btn) {
+        function saveStep2AndContinue(btn) {
             const res = validateStep(2);
             if (!res.isValid) {
                 showValidationModal(res.missing, res.firstId, 2, res.stepTitle);
                 return;
             }
-            const targetBtn = btn || (typeof event !== 'undefined' && event && event.currentTarget) || document.querySelector('button[onclick*="saveStep2AndContinue"]');
-            const origHtml = targetBtn ? targetBtn.innerHTML : '';
-            if (targetBtn) {
-                targetBtn.disabled = true;
-                targetBtn.innerHTML = '<span style="display:inline-flex; align-items:center; gap:6px;"><svg class="draft-saving-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"></path><path d="M8 3c0 4 2 5 4 6 2 1 4 2 4 6M16 3c0 4-2 5-4 6-2 1-4 2-4 6"></path><path d="M9 5h6M9 19h6"></path></svg>Menyimpan...</span>';
-            }
-            try {
-                await _runAutosave();
-            } catch (e) {
-                console.warn('[saveStep2AndContinue] Autosave error:', e);
-            } finally {
-                if (targetBtn) {
-                    targetBtn.disabled = false;
-                    targetBtn.innerHTML = origHtml;
-                }
-            }
             goToPage(3);
+            _runAutosave().catch(e => console.warn('[saveStep2AndContinue] Autosave error:', e));
         }
 
-        async function saveStep3AndContinue(btn) {
+        function saveStep3AndContinue(btn) {
             const res = validateStep(3);
             if (!res.isValid) {
                 showValidationModal(res.missing, res.firstId, 3, res.stepTitle);
                 return;
             }
-            const targetBtn = btn || (typeof event !== 'undefined' && event && event.currentTarget) || document.querySelector('button[onclick*="saveStep3AndContinue"]');
-            const origHtml = targetBtn ? targetBtn.innerHTML : '';
-            if (targetBtn) {
-                targetBtn.disabled = true;
-                targetBtn.innerHTML = '<span style="display:inline-flex; align-items:center; gap:6px;"><svg class="draft-saving-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"></path><path d="M8 3c0 4 2 5 4 6 2 1 4 2 4 6M16 3c0 4-2 5-4 6-2 1-4 2-4 6"></path><path d="M9 5h6M9 19h6"></path></svg>Menyimpan...</span>';
-            }
-            try {
-                await _runAutosave();
-            } catch (e) {
-                console.warn('[saveStep3AndContinue] Autosave error:', e);
-            } finally {
-                if (targetBtn) {
-                    targetBtn.disabled = false;
-                    targetBtn.innerHTML = origHtml;
-                }
-            }
             goToPage(4);
+            _runAutosave().catch(e => console.warn('[saveStep3AndContinue] Autosave error:', e));
         }
 
         // ================= VARIABEL & FUNGSI ONBOARDING STATUS & PANDUAN DOKUMEN (BAGIAN B, C, D) =================
@@ -10927,6 +10886,12 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
         // pemohon membuka kembali halaman formulir (termasuk setelah login ulang).
         let _draftAutosaveTimer = null;
         let _draftRestoring = false;
+        // Snapshot gambar yang TERAKHIR berhasil disinkronkan ke server, dipakai
+        // _collectDraftImagesSnapshot() untuk hanya mengirim gambar yang BARU
+        // berubah pada tiap autosave (bukan mengirim ulang semua base64 yang
+        // belum berubah) — mempercepat klik "Simpan Draf"/"Lanjut" secara nyata
+        // begitu pemohon sudah punya beberapa dokumen besar tersimpan.
+        let _lastSyncedImages = {};
 
         // Cache draf per akun di browser sebagai lapisan pemulihan terakhir.
         // Server tetap menjadi sumber utama; cache ini hanya dipakai jika respons
@@ -11024,7 +10989,9 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
             const out = {};
             imgIds.forEach(id => {
                 const el = document.getElementById(id);
-                if (el && el.src && el.src.startsWith('data:')) out[id] = el.src;
+                if (el && el.src && el.src.startsWith('data:') && el.src !== _lastSyncedImages[id]) {
+                    out[id] = el.src;
+                }
             });
             return out;
         }
@@ -11042,13 +11009,14 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 try { token = localStorage.getItem('kbm_session_token') || ''; } catch (e) {}
                 if (!token) return false;
                 if (!currentAuthSession || currentAuthSession.role !== 'pemohon') return false;
+                const changedImages = _collectDraftImagesSnapshot();
                 const patch = {
                     onboarding_state: onboardingState,
                     current_page: Number(currentPage) || 1,
                     fields: _collectDraftFieldsSnapshot(),
                     ownership_doc_type: currentOwnershipDocType,
                     ocr: docOcrStore,
-                    images: _collectDraftImagesSnapshot(),
+                    images: changedImages,
                     archive_to_drive: !!archiveToDrive,
                     saved_by: {
                         id: (currentAuthSession.user || {}).id || '',
@@ -11063,6 +11031,7 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                     body: JSON.stringify({ patch })
                 });
                 if (resp.ok) {
+                    Object.assign(_lastSyncedImages, changedImages);
                     _markAutosaved();
                     return true;
                 }
@@ -11262,6 +11231,11 @@ body:not(.landing-page) #viewFormulir #onboardingStep1{display:none!important}
                 onboardingState.bpkbStatus = restoredBpkbStatus;
                 selectBpkbStatusMode(restoredBpkbStatus, true);
                 if (draft.images) {
+                    // Tandai gambar hasil pemulihan draf sebagai SUDAH tersinkron,
+                    // supaya autosave berikutnya tidak langsung mengirim ulang semua
+                    // base64 yang baru saja dipulihkan dari server (lihat
+                    // _collectDraftImagesSnapshot()/_lastSyncedImages).
+                    Object.assign(_lastSyncedImages, draft.images);
                     Object.entries(draft.images).forEach(([id, src]) => {
                         const el = document.getElementById(id);
                         if (!el) return;

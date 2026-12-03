@@ -845,7 +845,14 @@ def load_form_draft(pemohon_identifier):
 def save_form_draft(pemohon_identifier, patch):
     """Gabungkan (merge dangkal per-key) `patch` ke draf formulir pemohon yang sudah
     tersimpan, lalu simpan. Dipanggil oleh autosave Tahap 2 — tiap panggilan hanya
-    membawa bagian yang baru saja diubah pemohon, bukan seluruh formulir."""
+    membawa bagian yang baru saja diubah pemohon, bukan seluruh formulir.
+
+    Kunci `images` digabung SATU TINGKAT LEBIH DALAM (per-id gambar), bukan
+    ditimpa utuh — supaya frontend boleh hanya mengirim gambar yang baru
+    berubah (percepatan autosave, hindari re-upload base64 berulang untuk
+    gambar yang belum berubah) tanpa menghapus gambar lama yang tidak
+    disertakan dalam patch kali ini.
+    """
     if not pemohon_identifier:
         return False
     conn = get_db_connection()
@@ -858,7 +865,14 @@ def save_form_draft(pemohon_identifier, patch):
             existing = json.loads(row[0]) or {}
         except Exception:
             existing = {}
-    existing.update(patch or {})
+    patch = patch or {}
+    patch_images = patch.get('images')
+    if isinstance(patch_images, dict):
+        merged_images = dict(existing.get('images') or {})
+        merged_images.update(patch_images)
+        patch = dict(patch)
+        patch['images'] = merged_images
+    existing.update(patch)
     now_str = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     cursor.execute('''
         INSERT INTO form_drafts (pemohon_identifier, data_json, updated_at) VALUES (?, ?, ?)
